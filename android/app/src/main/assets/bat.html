@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Motion Cricket - Bat</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  body{background:#0b1630;color:#fff;font-family:system-ui,sans-serif;padding:14px 14px calc(24px + env(safe-area-inset-bottom));min-height:100vh;overscroll-behavior:none}
+  .card{background:#17244a;border-radius:16px;padding:14px;margin-bottom:12px}
+  .status{display:flex;align-items:center;gap:10px;font-weight:700}
+  .dot{width:14px;height:14px;border-radius:50%;background:#e53935;flex:none}
+  .dot.on{background:#43e06b}.dot.half{background:#ffb300}
+  #score{font-size:34px;font-weight:900;color:#ffd54a;text-align:center}
+  #result{text-align:center;font-size:20px;font-weight:800;min-height:26px}
+  button{display:block;width:100%;border:0;border-radius:16px;font:inherit;font-weight:900;font-size:20px;padding:18px;margin-bottom:12px;background:#2f4486;color:#fff;touch-action:manipulation}
+  #calBtn{background:#00a884}
+  .pmr{display:flex;justify-content:space-between;gap:10px;padding:13px 14px;margin-bottom:6px;border-radius:12px;background:#0f1a38;font-weight:800;font-size:16px}
+  .pmr.on{background:#ffd54a;color:#222}.pmr .v{opacity:.85;font-size:14px}
+  .dpad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 8px}.dpad button{margin:0;padding:18px 0;font-size:22px}.dpad .ok{background:#00a884}
+  .mt{font-size:24px;font-weight:900;text-align:center;color:#ffd54a;margin-bottom:6px}
+  .selrow{display:flex;align-items:center;gap:10px;margin:12px 0}
+  .selmid{flex:1;text-align:center}.selmid small{display:block;font-size:11px;opacity:.7;letter-spacing:1px}.selmid b{display:block;font-size:30px;letter-spacing:2px}
+  button.sm{width:64px;margin:0;padding:16px 0;flex:none}
+  .ovrow{display:flex;gap:8px}.ovrow button{margin:0;font-size:18px;padding:14px 0}.ovrow button.on{background:#ffd54a;color:#222}
+  .alt2{font-size:14px;padding:12px;background:#26345f}
+  #bowlBtn{background:#ffd54a;color:#222;font-size:26px;padding:26px}
+  button:disabled{opacity:.4}
+  .meter{height:18px;background:#0b1630;border-radius:10px;overflow:hidden;margin:8px 0}
+  #fill{height:100%;width:0;background:linear-gradient(90deg,#43e06b,#ffd54a,#ff5252)}
+  .small{font-size:13px;opacity:.8;line-height:1.5}
+  #angles{font-family:ui-monospace,monospace;font-size:13px;margin-top:6px}
+  input[type=range]{width:100%;margin-top:6px}
+  #pad,.pad{height:150px;border:2px dashed #6d82c4;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:none;padding:12px}
+  #warn{background:#7a4a00;display:none}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+  .camrow{display:flex;gap:6px;margin:8px 0}
+  .cb{flex:1;padding:10px 4px;margin:0;font-size:13px;font-weight:800;border-radius:12px;border:2px solid #3b4f8f;background:#22325f;color:#dfe8ff}
+  .cb.on{background:#ffb400;border-color:#ffb400;color:#1a1a1a}
+  #lookpad{height:120px;border:2px dashed #6d82c4;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#9fb0e6;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+  summary{font-weight:800;padding:4px 0}
+  #gearBtn{width:50px;height:50px;padding:0;margin:0;border-radius:14px;background:#2f4486;display:flex;align-items:center;justify-content:center}
+  #settings{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#0b1630;overflow-y:auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+  #settings.open{display:block}
+  .sethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sethead b{font-size:26px}.sethead button{width:auto;margin:0;padding:12px 22px;font-size:17px;background:#ffd54a;color:#222}
+  .setsec{font-size:13px;letter-spacing:3px;opacity:.65;margin:16px 4px 8px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="card status"><span id="dot" class="dot"></span><span id="stat" style="flex:1">Connecting...</span><button id="gearBtn" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div id="warn" class="card small">This page is not secure (HTTP), so the browser blocks motion sensors. Open it through your HTTPS tunnel address. The swipe pad below still works.</div>
+<div id="menuCard" class="card" style="display:none">
+  <div class="mt" id="pmTitle">MAIN MENU</div>
+  <div id="pmList"></div>
+  <div class="dpad">
+    <span></span><button id="dUp">&#9650;</button><span></span>
+    <button id="dLeft">&#9664;</button><button id="dOk" class="ok">OK</button><button id="dRight">&#9654;</button>
+    <span></span><button id="dDown">&#9660;</button><span></span>
+  </div>
+  <button id="dBack" class="alt2">BACK</button>
+</div>
+<div id="finalCard" class="card" style="display:none">
+  <div id="pRes" class="mt"></div><div id="pSub" class="small" style="text-align:center;margin-bottom:12px"></div>
+  <button id="pAgain">PLAY AGAIN</button><button id="pMenu">TEAM MENU</button>
+</div>
+<div id="scoreCard" class="card"><div id="score">0 / 0</div><div id="result">Calibrate to begin</div></div>
+<button id="calBtn">CALIBRATE &amp; READY</button>
+<button id="bowlBtn" disabled>BOWL NEXT BALL</button>
+<div class="card"><div class="meter"><div id="fill"></div></div><div class="small" id="swinginfo">Swing power appears here</div></div>
+<div id="settings">
+  <div class="sethead"><b>Settings</b><button id="setClose">DONE</button></div>
+  <div class="setsec">CAMERA</div>
+<div id="camCard" class="card">
+  <div class="small" style="margin-bottom:8px"><b>Camera</b> &mdash; pick a view, then drag the pad to look around the field</div>
+  <div class="camrow"><button class="cb" data-v="0">Broadcast</button><button class="cb" data-v="1">First person</button><button class="cb" data-v="2">Sky cam</button></div>
+  <div id="lookpad">Drag here to look around</div>
+  <div class="camrow"><button class="cb" data-l="90">Off side</button><button class="cb" data-l="0">Straight</button><button class="cb" data-l="-90">Leg side</button><button class="cb" data-l="180">Behind</button></div>
+</div>
+  <div class="setsec">MATCH</div>
+  <button id="menuBtn2" class="alt2">MATCH MENU</button>
+  <div class="setsec">BAT AND SENSORS</div>
+  <div class="card">
+    <div class="small"><b>Grip:</b> hold the phone upright like a bat handle, screen facing you, back of the phone facing the TV. Hold still and tap Calibrate. Hold tight and use a wrist strap if you have one.</div>
+    <div id="angles">yaw 0&deg; &nbsp; roll 0&deg;<br>&alpha; 0 &nbsp; &beta; 0 &nbsp; &gamma; 0</div>
+  </div>
+<div class="card small">
+  <label><input id="flipSwing" type="checkbox"> Bat swings the wrong way (forward / back)</label><br><br>
+  <label><input id="flipSide" type="checkbox"> Shots go the wrong side (left / right)</label><br><br>
+  <label><input id="flipFront" type="checkbox"> The front of my bat is the SCREEN side</label><br><br>
+  <label><input id="usePath" type="checkbox"> Use only the direction my arm travels (ignore how the bat turns)</label>
+</div>
+<div class="card">
+  <div class="small">Swing sensitivity: <b id="sensval">1.0x</b> (raise it if big swings only score singles)</div>
+  <input id="sens" type="range" min="0.6" max="2" step="0.1" value="1">
+  <div class="small" style="margin-top:14px">Leg-side boost: <b id="legval">2.0x</b> (your wrist can only turn a little toward leg, so turning it a little counts for more. Raise it if you can't reach on-side shots)</div>
+  <input id="legGain" type="range" min="1" max="4" step="0.1" value="2">
+  <div class="small" style="margin-top:14px"><label><input id="boxOn" type="checkbox" checked> Backswing zone (invisible box): no shot is detected while the bat end is in it</label></div>
+  <div class="small">Zone edge: <b id="boxval">25&deg; behind</b> &mdash; the bat end counts as "in the zone" while it points further back than this (0&deg; = straight down). Take the bat back into the zone, then swing out of it. Watch "Bat end" in the angles above.</div>
+  <input id="boxAng" type="range" min="0" max="90" step="1" value="25">
+  <div class="small" style="margin-top:10px">Tip: for leg-side shots turn the phone a little inward OR sweep your arm across to the left as you swing. Either one counts.</div>
+</div>
+<div class="card">
+  <details><summary>No sensors? Swipe pad</summary>
+    <div id="pad" class="small">Swipe as the ball arrives.<br>Up = straight, right = off side, left = leg side.<br>Longer and faster = more power. Tap = block.</div>
+  </details>
+</div>
+</div>
+<div id="flash"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+$('gearBtn').onclick = () => $('settings').classList.add('open');
+$('setClose').onclick = () => $('settings').classList.remove('open');
+const DEG = Math.PI / 180;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+const qMul = (a, b) => [
+  a[3]*b[0] + a[0]*b[3] + a[1]*b[2] - a[2]*b[1],
+  a[3]*b[1] - a[0]*b[2] + a[1]*b[3] + a[2]*b[0],
+  a[3]*b[2] + a[0]*b[1] - a[1]*b[0] + a[2]*b[3],
+  a[3]*b[3] - a[0]*b[0] - a[1]*b[1] - a[2]*b[2]];
+const qConj = q => [-q[0], -q[1], -q[2], q[3]];
+const qRot = (q, v) => qMul(qMul(q, [v[0], v[1], v[2], 0]), qConj(q)).slice(0, 3);
+const dot3 = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const wrap = d => ((d + 540) % 360) - 180;
+function quatFromEuler(alpha, beta, gamma) {
+  const a = alpha * DEG / 2, b = beta * DEG / 2, g = gamma * DEG / 2;
+  return qMul(qMul([0, 0, Math.sin(a), Math.cos(a)], [Math.sin(b), 0, 0, Math.cos(b)]), [0, Math.sin(g), 0, Math.cos(g)]);
+}
+
+let cur = {alpha:0, beta:0, gamma:0, q:[0,0,0,1]};
+let zero = null, ref = null;
+let oriSeen = 0, motionSeen = 0, listening = false, calibrating = false;
+let latency = 0.03, canBowl = false, tvOn = false;
+
+function relative() {
+  if (!zero) return {yaw:0, roll:0, alpha:0, beta:0, gamma:0, q:[0,0,0,1]};
+  const f = qRot(cur.q, ref.axis);
+  let yaw = 0;
+  if (Math.hypot(f[0], f[1]) > 0.2) yaw = wrap(-(Math.atan2(f[1], f[0]) / DEG - ref.heading));
+  const up = qRot(cur.q, [0, 1, 0]);
+  let roll = Math.atan2(dot3(up, ref.right), dot3(up, ref.up)) / DEG;
+  const d = qMul(cur.q, qConj(zero.q));
+  const h = ref.heading * DEG, fwd = [Math.cos(h), Math.sin(h), 0], side = [Math.sin(h), -Math.cos(h), 0];
+  const q = [dot3(d, side), d[2], -dot3(d, fwd), d[3]];
+  if ($("flipSwing").checked) q[0] = -q[0];
+  if ($("flipSide").checked) { q[1] = -q[1]; q[2] = -q[2]; yaw = -yaw; roll = -roll; }
+  return {yaw, roll, q,
+          alpha:wrap(cur.alpha - zero.alpha), beta:wrap(cur.beta - zero.beta), gamma:wrap(cur.gamma - zero.gamma)};
+}
+
+function setZero() {
+  zero = {alpha:cur.alpha, beta:cur.beta, gamma:cur.gamma, q:cur.q.slice()};
+  let axis = [0, 0, -1], f = qRot(zero.q, axis);
+  if (Math.hypot(f[0], f[1]) < 0.5) { axis = [0, 1, 0]; f = qRot(zero.q, axis); }
+  ref = {axis, heading:Math.atan2(f[1], f[0]) / DEG, right:qRot(zero.q, [1,0,0]), up:qRot(zero.q, [0,1,0])};
+}
+
+let audio = null;
+function buzz(pattern) { if (navigator.vibrate) navigator.vibrate(pattern); }
+function click(freq, vol) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "square"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.12);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.13);
+}
+function flash(color) {
+  const f = $("flash"); f.style.transition = "none"; f.style.background = color; f.style.opacity = 0.75;
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = "opacity .35s"; f.style.opacity = 0; }));
+}
+
+let ws = null;
+function send(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+function status() {
+  const open = ws && ws.readyState === 1;
+  $("dot").className = "dot " + (open ? (tvOn ? "on" : "half") : "");
+  $("stat").textContent = open ? (tvOn ? "Connected to TV (" + Math.round(latency * 2000) + " ms)" : "Server OK, waiting for TV screen") : "Disconnected, reconnecting...";
+  $("bowlBtn").disabled = !(open && tvOn && canBowl);
+}
+let mode = "play", cfg = {};
+function applyMode(m) {
+  mode = m.mode || "play"; cfg = m;
+  $("menuCard").style.display = mode === "menu" ? "block" : "none";
+  $("finalCard").style.display = mode === "final" ? "block" : "none";
+  $("scoreCard").style.display = mode === "play" ? "block" : "none";
+    document.querySelectorAll(".cb[data-v]").forEach(b => b.classList.toggle("on", +b.dataset.v === m.cam));
+  $("bowlBtn").style.display = mode === "play" ? "block" : "none";
+  $("menuBtn2").style.display = mode === "play" ? "block" : "none";
+  if (mode === "menu" && m.menu) {
+    $("pmTitle").textContent = m.menu.title;
+    const list = $("pmList"); list.innerHTML = "";
+    m.menu.rows.forEach((r, i) => {
+      const d = document.createElement("div"); d.className = "pmr" + (i === m.menu.idx ? " on" : "");
+      d.innerHTML = "<span>" + r.l + "</span>" + (r.v ? '<span class="v">' + r.v + "</span>" : "");
+      d.onclick = () => menuSend("pick", i);
+      list.appendChild(d);
+    });
+  } else if (mode === "final") {
+    $("pRes").textContent = m.who || ""; $("pSub").textContent = m.sub || ""; $("pAgain").textContent = m.again || "PLAY AGAIN";
+    $("pRes").style.color = m.res === "win" ? "#69f0ae" : m.res === "tie" ? "#ffd54a" : m.res === "draw" ? "#b0bec5" : "#ff5252";
+  }
+}
+document.querySelectorAll(".cb[data-v]").forEach(b => b.onclick = () => { buzz(10); send({type:"cam", a:"view", v:+b.dataset.v}); });
+document.querySelectorAll(".cb[data-l]").forEach(b => b.onclick = () => { buzz(10); send({type:"cam", a:"face", yaw:+b.dataset.l}); });
+(() => {
+  const pad = $("lookpad"); let lp = null, accY = 0, accP = 0, lastS = 0;
+  const flush = () => { if (accY || accP) { send({type:"cam", a:"look", dy:accY, dp:accP}); accY = accP = 0; } lastS = performance.now(); };
+  pad.addEventListener("touchstart", e => { e.preventDefault(); const t = e.touches[0]; lp = {x:t.clientX, y:t.clientY}; }, {passive:false});
+  pad.addEventListener("touchmove", e => {
+    e.preventDefault(); if (!lp) return; const t = e.touches[0];
+    accY += (t.clientX - lp.x) * 0.45; accP += -(t.clientY - lp.y) * 0.35; lp = {x:t.clientX, y:t.clientY};
+    if (performance.now() - lastS > 40) flush();
+  }, {passive:false});
+  pad.addEventListener("touchend", () => { flush(); lp = null; });
+  pad.addEventListener("touchcancel", () => { lp = null; });
+  pad.addEventListener("dblclick", () => send({type:"cam", a:"reset"}));
+})();
+function menuSend(a, i) { buzz(15); send({type:"menu", a:a, i:i}); }
+$("dUp").onclick = () => menuSend("up"); $("dDown").onclick = () => menuSend("down");
+$("dLeft").onclick = () => menuSend("left"); $("dRight").onclick = () => menuSend("right");
+$("dOk").onclick = () => menuSend("ok"); $("dBack").onclick = () => menuSend("back");
+$("pAgain").onclick = () => menuSend("start"); $("pMenu").onclick = () => menuSend("menu");
+$("menuBtn2").onclick = () => menuSend("menu");
+function connect() {
+  // The Android app loads this page from its own storage and passes the PC address as ?server=ws://ip:port
+  const serverQ = new URLSearchParams(location.search).get("server");
+  ws = new WebSocket((serverQ ? serverQ.replace(/\/+$/, "") : (location.protocol === "https:" ? "wss://" : "ws://") + location.host) + "/ws/phone");
+  ws.onopen = () => { send({type:"ping", t:performance.now()}); status(); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === "pong") latency = clamp((performance.now() - m.t) / 2000, 0, 0.2);
+    else if (m.type === "peers") tvOn = m.tv;
+    else if (m.type === "state") {
+      canBowl = m.canBowl; applyMode(m);
+      $("score").textContent = m.runs + " / " + m.wkts + "  (" + Math.floor(m.balls / 6) + "." + (m.balls % 6) + ")";
+      $("bowlBtn").textContent = "BOWL NEXT BALL";
+    } else if (m.type === "impact") impact(m);
+    status();
+  };
+  ws.onclose = e => {
+    tvOn = false; status();
+    if (e.code === 4000) { $("stat").textContent = "Another phone took over. Reload to take it back."; return; }
+    setTimeout(connect, 1500);
+  };
+}
+function impact(m) {
+  if (m.kind === "hit") {
+    const strong = m.power === "six" || m.power === "four";
+    buzz(strong ? 180 : m.power === "block" ? 40 : 90); click(strong ? 190 : 320, 0.5); flash(strong ? "#ffd54a" : "#fff");
+    $("result").textContent = "Contact!";
+    return;
+  }
+  if (m.kind === "edge") { buzz([30, 40, 30]); click(900, 0.3); $("result").textContent = "Edged it!"; return; }
+  $("result").textContent = String(m.text || "");
+  if (m.kind === "bowled" || m.kind === "caught") { buzz([250, 100, 250]); click(90, 0.5); flash("#ff1744"); }
+  else if (m.kind === "six" || m.kind === "four") buzz([60, 50, 60, 50, 140]);
+}
+setInterval(() => send({type:"ping", t:performance.now()}), 2000);
+
+function onOrientation(e) {
+  if (e.beta === null && e.gamma === null) return;
+  const alpha = e.alpha || 0, beta = e.beta || 0, gamma = e.gamma || 0;
+  cur = {alpha, beta, gamma, q:quatFromEuler(alpha, beta, gamma)};
+  oriSeen = performance.now();
+  if (ref) {
+    const fa = faceAz(cur.q);
+    abuf.push({t:oriSeen, az:fa.az, hz:fa.hz});
+    while (abuf.length && oriSeen - abuf[0].t > 600) abuf.shift();
+  }
+}
+
+/* The bat's FRONT (its hitting face = the back of the phone, or the screen if the box is ticked) is a vector in space.
+   Its compass direction, measured from where it pointed when you calibrated, decides the shot:
+   0 = straight at the bowler, + = off side (right), - = leg side (left). hz = how horizontal the front is (1 = flat, 0 = pointing up/down). */
+const abuf = [];
+/* Where the bat END (bottom of the phone) points, as an angle from straight down in the calibrated frame:
+   0 = straight down, + = tip toward the bowler, - = tip back behind you (backswing). */
+function tipAngle(q) {
+  const w = qRot(q, [0, -1, 0]), h = ref.heading * DEG;
+  let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h);
+  if ($("flipSwing").checked) fwd = -fwd;
+  return Math.atan2(fwd, -w[2]) / DEG;
+}
+function inZone() {
+  if (!ref || !$("boxOn").checked) return false;
+  return tipAngle(cur.q) < -Number($("boxAng").value);
+}
+function faceAz(q) {
+  const w = qRot(q, $("flipFront").checked ? [0, 0, 1] : [0, 0, -1]);
+  const h = ref.heading * DEG;
+  let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h), side = w[0] * Math.sin(h) - w[1] * Math.cos(h);
+  if ($("flipSide").checked) side = -side;
+  return {az:Math.atan2(side, fwd) / DEG, hz:Math.hypot(side, fwd)};
+}
+function swingFace(fromT, toT) {
+  let sx = 0, sy = 0, hz = 0, n = 0;
+  for (const g of abuf) if (g.t >= fromT && g.t <= toT) { const w = g.hz * g.hz; sx += Math.sin(g.az * DEG) * w; sy += Math.cos(g.az * DEG) * w; hz += g.hz; n++; }
+  if (!n || Math.hypot(sx, sy) < 1e-3) return null;
+  return {az:Math.atan2(sx, sy) / DEG, hz:hz / n};
+}
+/* Where the bat faced just BEFORE the swing (your stance). The shot never depends on this: only on what the bat does from here. */
+function stanceAz(t0) {
+  let sx = 0, sy = 0, n = 0;
+  for (const g of abuf) if (g.t >= t0 - 260 && g.t <= t0 - 20 && g.hz >= 0.35) { sx += Math.sin(g.az * DEG); sy += Math.cos(g.az * DEG); n++; }
+  return n ? Math.atan2(sx, sy) / DEG : null;
+}
+function wrap180(a) { while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
+function fold(a) { return a > 90 ? 180 - a : a < -90 ? -180 - a : a; }   // a backwards-moving sample still tells us left or right
+function legScale(a) { return a >= 0 ? a : a * Number($("legGain").value || 2); }
+function shotLabel(a) {
+  return a > 70 ? "Cut" : a > 38 ? "Cover drive" : a > 12 ? "Off drive" : a >= -12 ? "Straight drive" : a >= -38 ? "On drive" : a >= -68 ? "Flick / pull" : a >= -105 ? "Pull / sweep" : "Leg glance";
+}
+
+const gbuf = [], amb = [];
+/* Direction the arm pushes during the first part of the swing (start -> peak), 0 = straight at the bowler. */
+function swingArm(t0, peakT) {
+  let s = 0, f = 0, n = 0;
+  for (const g of amb) if (g.t >= t0 - 40 && g.t <= peakT) { s += g.s; f += g.f; n++; }
+  if (n < 2 || Math.hypot(s, f) < 1.2 * n) return null;
+  return fold(Math.atan2(s, f) / DEG);
+}
+/* Horizontal velocity of the bat tip (= the bottom of the phone) from the gyroscope: v = w x r, r = (0,-1,0) in device axes.
+   Returned in the calibrated frame: fwd = toward the TV / bowler, side = to the batter's right (off side). */
+function tipVel(rr) {
+  const wx = (rr.beta || 0) * DEG, wz = (rr.alpha || 0) * DEG;
+  const w = qRot(cur.q, [wz, 0, -wx]);
+  const h = ref.heading * DEG;
+  let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h), side = w[0] * Math.sin(h) - w[1] * Math.cos(h);
+  if ($("flipSide").checked) side = -side;
+  if ($("flipSwing").checked) fwd = -fwd;
+  return {side, fwd};
+}
+function swingDir(peakT) {
+  let s = 0, f = 0, n = 0;
+  for (const g of gbuf) if (g.t >= peakT - 100 && g.t <= peakT + 40) { s += g.s; f += g.f; n++; }
+  if (n < 2 || Math.hypot(s, f) < 0.4 * n) return null;
+  return Math.atan2(s, f) / DEG;
+}
+let grav = null, swing = null, armed = true, readyAt = 0, swingSeq = 0;
+let lastMotionT = 0;
+const session = Math.random().toString(36).slice(2, 7);
+const START = 10;
+
+function onMotion(e) {
+  let a = e.acceleration;
+  if (!a || a.x === null) {
+    const g = e.accelerationIncludingGravity;
+    if (!g || g.x === null) return;
+    if (!grav) grav = {x:g.x, y:g.y, z:g.z};
+    for (const k of ["x","y","z"]) grav[k] = grav[k] * 0.92 + g[k] * 0.08;
+    a = {x:g.x - grav.x, y:g.y - grav.y, z:g.z - grav.z};
+  }
+  const t = performance.now();
+  lastMotionT = t;
+  motionSeen = t;
+
+  if (ref) {   // which way is the ARM accelerating? (earth frame -> calibrated: fwd = toward the TV, side = right / off side)
+    const sg = /iP(hone|ad|od)/.test(navigator.userAgent) && e.acceleration ? -1 : 1;   // iOS reports the opposite sign
+    const w = qRot(cur.q, [sg * (a.x || 0), sg * (a.y || 0), sg * (a.z || 0)]), h = ref.heading * DEG;
+    let f = w[0] * Math.cos(h) + w[1] * Math.sin(h), sd = w[0] * Math.sin(h) - w[1] * Math.cos(h);
+    if ($("flipSide").checked) sd = -sd;
+    if ($("flipSwing").checked) f = -f;
+    amb.push({t, s:sd, f});
+    while (amb.length && t - amb[0].t > 900) amb.shift();
+  }
+  const rr = e.rotationRate;
+  if (rr && ref && rr.alpha !== null && rr.alpha !== undefined) {
+    const v = tipVel(rr);
+    gbuf.push({t, s:v.side, f:v.fwd});
+    while (gbuf.length && t - gbuf[0].t > 500) gbuf.shift();
+  }
+  const rawX = a.x || 0;
+  const rawZ = a.z || 0;
+
+  processAccel(Math.hypot(rawX, a.y || 0, rawZ) * Number($("sens").value), t);
+}
+
+function processAccel(mag, t) {
+  $("fill").style.width = Math.min(100, mag / 45 * 100) + "%";
+  if (!zero) return;
+  if (!swing) {
+    if (mag < START * 0.6) armed = true;
+    if (armed && mag >= START && t >= readyAt) {
+      if (inZone()) return;   // bat end is inside the backswing zone: not a shot (stays armed, so leaving the zone with a swing triggers it)
+      swing = {id:session + (++swingSeq), t0:t, peak:mag, peakT:t, rel:relative()};
+      armed = false;
+      send({type:"swing_start", id:swing.id, lat:latency});
+      setTimeout(() => endSwing(swing && swing.id), 190);
+    }
+    return;
+  }
+  if (mag > swing.peak) { swing.peak = mag; swing.peakT = t; swing.rel = relative(); }
+  const age = t - swing.t0;
+  if (age > 180 || (age > 70 && mag < swing.peak * 0.65)) endSwing(swing.id);
+}
+
+function endSwing(id) {
+  if (!swing || swing.id !== id) return;
+  const s = swing; swing = null; readyAt = performance.now() + 280;
+  /* The shot comes from where the bat is facing as it comes THROUGH the ball, never from your stance.
+     The hardest push of the swing happens at the very start, while the phone still points the way it did in your stance,
+     so the bat face is read at the END of the swing (the last ~60 ms), when you have turned it into the shot. */
+  const nowT = performance.now();
+  const face = swingFace(nowT - 60, nowT), pathRaw = swingDir(s.peakT);
+  const path = pathRaw === null ? null : fold(pathRaw);
+  const st = stanceAz(s.t0);
+  const turn = face && face.hz >= 0.35 ? legScale(face.az) : null;      // (name kept for the readout) = face at the end of the swing
+  const arm = swingArm(s.t0, s.peakT);
+  let dir = null, how = "";
+  if ($("usePath").checked) {
+    dir = arm !== null ? arm : path; how = "arm direction only";
+  } else {
+    let sum = 0, wsum = 0;
+    const big = v => v !== null && (turn === null || Math.abs(v) > 8);
+    if (turn !== null) { sum += 0.6 * turn; wsum += 0.6; }
+    if (big(arm)) { sum += 0.25 * arm; wsum += 0.25; }
+    if (big(path)) { sum += 0.15 * path; wsum += 0.15; }
+    if (wsum > 0) { dir = sum / wsum; how = turn !== null ? "bat face at the end of the swing" : "arm"; }
+    const legs = [arm, path].filter(v => v !== null && v < -22);
+    if (dir !== null && legs.length) { const m = Math.min(...legs); if (m < dir) { dir = m; how = "arm sweep to leg"; } }
+  }
+  sendSwing(s.id, s.peak, s.rel.yaw, s.rel.roll, dir, how, path, turn, arm);
+}
+function sendSwing(id, peak, yaw, roll, dir, how, path, turn, arm) {
+  send({type:"swing", id, peak:+peak.toFixed(1), yaw:+yaw.toFixed(1), roll:+roll.toFixed(1), dir:dir == null ? null : +dir.toFixed(1), lat:latency});
+  $("swinginfo").textContent = "Last swing: " + peak.toFixed(0) + " m/s\u00B2 \u2192 " + (dir == null ? "no direction (using old method)" : shotLabel(dir) + " (" + Math.round(dir) + "\u00B0 from " + how + ")") +
+    "  [face at end " + (turn == null ? "-" : Math.round(turn)) + "\u00B0, arm " + (arm == null ? "-" : Math.round(arm)) + "\u00B0, path " + (path == null ? "-" : Math.round(path)) + "\u00B0]";
+}
+
+setInterval(() => {
+  const r = relative();
+  const fa = ref ? faceAz(cur.q) : null;
+  $("angles").innerHTML = (ref ? "<b>Bat end " + Math.round(tipAngle(cur.q)) + "&deg;" + (inZone() ? " (IN ZONE: no shot)" : "") + "</b><br>" : "") + (fa ? "<b>Bat front " + (fa.hz < 0.35 ? "points up/down" : Math.round(fa.az) + "&deg; (stance - not used for the shot)") + "</b><br>" : "") + "yaw " + Math.round(r.yaw) + "&deg; &nbsp; roll " + Math.round(r.roll) + "&deg;<br>&alpha; " +
+    Math.round(r.alpha) + " &nbsp; &beta; " + Math.round(r.beta) + " &nbsp; &gamma; " + Math.round(r.gamma) 
+}, 120);
+setInterval(() => {
+  if (zero && performance.now() - oriSeen < 500) send({type:"ori", q:r4(relative().q)});
+}, 33);
+const r4 = q => q.map(v => +v.toFixed(4));
+
+async function enableSensors() {
+  if (listening) return;
+  const requests = [];
+  for (const E of [window.DeviceOrientationEvent, window.DeviceMotionEvent]) {
+    if (E && typeof E.requestPermission === "function") requests.push(E.requestPermission());
+  }
+  const answers = await Promise.all(requests);
+  if (answers.some(a => a !== "granted")) throw new Error("Motion permission was denied. Close this tab, reopen it and allow access.");
+  addEventListener("deviceorientation", onOrientation);
+  addEventListener("devicemotion", onMotion);
+  listening = true;
+}
+
+$("calBtn").onclick = async () => {
+  if (calibrating) return;
+  calibrating = true;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    buzz(30);
+    await enableSensors();
+    if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});
+    $("result").textContent = "Hold still...";
+    await new Promise(r => setTimeout(r, 900));
+    if (!oriSeen || !motionSeen) throw new Error(window.isSecureContext ? "No sensor data from this device. Use the swipe pad." : "Sensors need HTTPS. Use the tunnel address.");
+    setZero(); lastMotionT = 0; swing = null; armed = false; readyAt = performance.now() + 400;
+    buzz([80, 60, 80]); click(660, 0.25);
+    send({type:"calibrated"});
+    $("result").textContent = "Calibrated. Ready!";
+    $("calBtn").textContent = "RE-CALIBRATE";
+  } catch (err) {
+    $("result").textContent = err.message || "Could not start sensors";
+  } finally { calibrating = false; }
+};
+
+$("bowlBtn").onclick = () => {
+  buzz(25); send({type:"bowl"});
+  canBowl = false; status(); $("result").textContent = "Here it comes...";
+};
+$("sens").oninput = () => { $("sensval").textContent = Number($("sens").value).toFixed(1) + "x"; try { localStorage.setItem("sens", $("sens").value); } catch (e) {} };
+try { const s = localStorage.getItem("sens"); if (s) { $("sens").value = s; $("sensval").textContent = Number(s).toFixed(1) + "x"; } } catch (e) {}
+
+$("boxAng").oninput = () => { $("boxval").textContent = $("boxAng").value + "\u00B0 behind"; try { localStorage.setItem("boxAng", $("boxAng").value); } catch (e) {} };
+try { const g = localStorage.getItem("boxAng"); if (g) { $("boxAng").value = g; $("boxval").textContent = g + "\u00B0 behind"; } } catch (e) {}
+$("legGain").oninput = () => { $("legval").textContent = Number($("legGain").value).toFixed(1) + "x"; try { localStorage.setItem("legGain", $("legGain").value); } catch (e) {} };
+try { const g = localStorage.getItem("legGain"); if (g) { $("legGain").value = g; $("legval").textContent = Number(g).toFixed(1) + "x"; } } catch (e) {}
+
+for (const id of ["flipSwing", "flipSide", "flipFront", "usePath", "boxOn"]) {
+  try { const v = localStorage.getItem(id); if (v !== null) $(id).checked = v === "1"; else if (id !== "boxOn") $(id).checked = false; } catch (e) {}
+  $(id).onchange = () => { try { localStorage.setItem(id, $(id).checked ? "1" : "0"); } catch (e) {} };
+}
+
+let touch = null;
+$("pad").addEventListener("pointerdown", e => {
+  $("pad").setPointerCapture(e.pointerId);
+  touch = {x:e.clientX, y:e.clientY, t:performance.now(), id:session + (++swingSeq), started:false};
+});
+$("pad").addEventListener("pointermove", e => {
+  if (touch && !touch.started && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) > 12) {
+    touch.started = true; send({type:"swing_start", id:touch.id, lat:latency});
+  }
+});
+$("pad").addEventListener("pointerup", e => {
+  if (!touch) return;
+  const dx = e.clientX - touch.x, dy = e.clientY - touch.y, dist = Math.hypot(dx, dy);
+  const speed = dist / Math.max(60, performance.now() - touch.t);
+  if (!touch.started) send({type:"swing_start", id:touch.id, lat:latency});
+  const yaw = dist < 12 ? 0 : Math.atan2(dx, -dy) / DEG * 0.7;
+  const peak = dist < 12 ? 12 : clamp(13 + speed * 14 + dist * 0.04, 13, 48);
+  sendSwing(touch.id, peak, clamp(yaw, -100, 80), 0, clamp(yaw, -100, 80));
+  touch = null;
+});
+$("pad").addEventListener("pointercancel", () => { touch = null; });
+
+if (!window.isSecureContext) $("warn").style.display = "block";
+connect(); status();
+</script>
+</body>
+</html>

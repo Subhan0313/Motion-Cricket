@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Motion Cricket Bat</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#0b1a2b;color:#e8f1ff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:420px}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:1px}
+p{margin:0 0 18px;color:#9db4d3;font-size:14px;line-height:1.4}
+input{width:100%;padding:14px;font-size:18px;border-radius:10px;border:2px solid #2c4a70;background:#10263f;color:#fff;margin-bottom:12px}
+button{width:100%;padding:15px;font-size:17px;font-weight:700;border:0;border-radius:10px;margin-bottom:10px;color:#fff;background:#2c4a70}
+button.go{background:#e9c46a;color:#222;font-size:19px}
+.row{display:flex;gap:10px}.row button{flex:1}
+#msg{min-height:22px;font-size:14px;color:#ffd54a;margin:2px 0 10px}
+.pc{background:#10263f;border:1px solid #2c4a70;color:#fff;text-align:left}
+</style></head><body><div class="card">
+<h1>MOTION CRICKET</h1>
+<p>Open the Motion Cricket app on your PC, press Start, then connect this phone to the same Wi-Fi.</p>
+<input id="addr" placeholder="PC address, e.g. 192.168.1.5:8000" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false">
+<div class="row"><button id="find">Find my PC</button><button id="scan">Scan QR</button></div>
+<div id="msg"></div>
+<div id="list"></div>
+<button class="go" id="go">CONNECT</button>
+</div>
+<script>
+var $ = function(i){ return document.getElementById(i); };
+var hasBridge = typeof Android !== "undefined";
+function msg(t){ $("msg").textContent = t || ""; }
+// Turns "192.168.1.5", "192.168.1.5:8000", "http://..." or "https://xyz.trycloudflare.com/bat" into ws://... or wss://...
+function toServer(a){
+  a = (a || "").replace(/^\s+|\s+$/g, "");
+  if (!a) return "";
+  var m = a.match(/^(wss?|https?):\/\/([^\/\s]+)/i);
+  if (m) { var sec = m[1].toLowerCase(); return (sec === "https" || sec === "wss" ? "wss://" : "ws://") + m[2]; }
+  a = a.replace(/\/.*$/, "");
+  if (a.indexOf(":") < 0) a += ":8000";
+  return "ws://" + a;
+}
+function go(){
+  var raw = $("addr").value, s = toServer(raw);
+  if (!s) { msg("Enter the PC address first, or press Find my PC."); return; }
+  if (hasBridge) Android.save(raw);
+  location.href = "bat.html?server=" + encodeURIComponent(s);
+}
+window.onFound = function(list){
+  $("find").disabled = false; $("find").textContent = "Find my PC";
+  var box = $("list"); box.innerHTML = "";
+  if (!list || !list.length) { msg("No PC found. Check that the PC app is started and both are on the same Wi-Fi, or type the address."); return; }
+  msg(list.length === 1 ? "Found your PC." : "Found " + list.length + " PCs, pick one.");
+  list.forEach(function(p){
+    var b = document.createElement("button"); b.className = "pc";
+    b.textContent = (p.name ? p.name + "  " : "") + p.ip + ":" + p.port;
+    b.onclick = function(){ $("addr").value = p.ip + ":" + p.port; go(); };
+    box.appendChild(b);
+  });
+  if (list.length === 1) { $("addr").value = list[0].ip + ":" + list[0].port; go(); }
+};
+window.onScan = function(t){ $("addr").value = t; msg("Scanned."); go(); };
+window.onScanError = function(t){ msg(t); };
+$("find").onclick = function(){
+  if (!hasBridge) { msg("Open this page inside the app."); return; }
+  msg("Searching the Wi-Fi network..."); $("find").disabled = true; $("find").textContent = "Searching...";
+  Android.discover();
+};
+$("scan").onclick = function(){ if (!hasBridge) { msg("Open this page inside the app."); return; } msg(""); Android.scan(); };
+$("go").onclick = go;
+$("addr").addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+if (hasBridge) { var saved = Android.getSaved(); if (saved) $("addr").value = saved; }
+</script></body></html>
