@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: motion-cricket
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: python server.py --online
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

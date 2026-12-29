@@ -51,9 +51,16 @@
 <body>
 <div class="card status"><span id="dot" class="dot"></span><span id="stat" style="flex:1">Connecting...</span><button id="gearBtn" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 <div id="warn" class="card small">This page is not secure (HTTP), so the browser blocks motion sensors. Open it through your HTTPS tunnel address. The swipe pad below still works.</div>
+<form id="joinCard" class="card" style="display:none">
+  <div class="mt">Enter the game code</div>
+  <div class="small" id="joinMsg" style="text-align:center;margin-bottom:10px">It is on the TV or computer screen.</div>
+  <input id="joinCode" aria-label="Game code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" style="display:block;width:100%;padding:14px;margin-bottom:12px;border:2px solid #6d82c4;border-radius:14px;background:#0b1630;color:#ffd54a;font:900 34px system-ui,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;-webkit-user-select:text;user-select:text">
+  <button style="margin:0;background:#00a884">CONNECT</button>
+</form>
 <div id="menuCard" class="card" style="display:none">
   <div class="mt" id="pmTitle">MAIN MENU</div>
   <div id="pmList"></div>
+  <input id="pmName" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type your name here" style="display:none;width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:12px;border:2px solid #ffd54a;background:#0f1a38;color:#fff;font-weight:800;font-size:18px">
   <div class="dpad">
     <span></span><button id="dUp">&#9650;</button><span></span>
     <button id="dLeft">&#9664;</button><button id="dOk" class="ok">OK</button><button id="dRight">&#9654;</button>
@@ -111,6 +118,18 @@
 
 <script>
 const $ = id => document.getElementById(id);
+/* Settings are read once here and when they change, never inside the sensor loop (DOM reads at 60+ Hz are what made the phone lag after calibration). */
+const OPT = {flipSwing:false, flipSide:false, flipFront:false, boxOn:false, boxAng:60, sens:1, legGain:2};
+function readOpts() {
+  for (const k of ["flipSwing", "flipSide", "flipFront", "boxOn"]) { const e = $(k); if (e) OPT[k] = !!e.checked; }
+  OPT.boxAng = Number($("boxAng").value) || 0; OPT.sens = Number($("sens").value) || 1; OPT.legGain = Number($("legGain").value || 2);
+}
+document.addEventListener("input", readOpts); document.addEventListener("change", readOpts);
+let fillW = 0, fillQ = false;
+function setFill(w) {   // the power bar is redrawn at most once per screen frame
+  fillW = w;
+  if (!fillQ) { fillQ = true; requestAnimationFrame(() => { fillQ = false; $("fill").style.width = fillW + "%"; }); }
+}
 $('gearBtn').onclick = () => $('settings').classList.add('open');
 $('setClose').onclick = () => $('settings').classList.remove('open');
 const DEG = Math.PI / 180;
@@ -145,8 +164,8 @@ function relative() {
   const d = qMul(cur.q, qConj(zero.q));
   const h = ref.heading * DEG, fwd = [Math.cos(h), Math.sin(h), 0], side = [Math.sin(h), -Math.cos(h), 0];
   const q = [dot3(d, side), d[2], -dot3(d, fwd), d[3]];
-  if ($("flipSwing").checked) q[0] = -q[0];
-  if ($("flipSide").checked) { q[1] = -q[1]; q[2] = -q[2]; yaw = -yaw; roll = -roll; }
+  if (OPT.flipSwing) q[0] = -q[0];
+  if (OPT.flipSide) { q[1] = -q[1]; q[2] = -q[2]; yaw = -yaw; roll = -roll; }
   return {yaw, roll, q,
           alpha:wrap(cur.alpha - zero.alpha), beta:wrap(cur.beta - zero.beta), gamma:wrap(cur.gamma - zero.gamma)};
 }
@@ -173,7 +192,14 @@ function flash(color) {
 }
 
 let ws = null;
-function send(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+function wsSend(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+function send(m) {
+  if (rtcUp()) try {
+    if (m.type !== "ori") { rtcE.send(JSON.stringify(m)); return; }
+    if (rtcO && rtcO.readyState === "open") { if (rtcO.bufferedAmount < 2000) rtcO.send(JSON.stringify(m)); return; }
+  } catch (e) {}
+  wsSend(m);
+}
 function status() {
   const open = ws && ws.readyState === 1;
   $("dot").className = "dot " + (open ? (tvOn ? "on" : "half") : "");
@@ -189,6 +215,9 @@ function applyMode(m) {
     document.querySelectorAll(".cb[data-v]").forEach(b => b.classList.toggle("on", +b.dataset.v === m.cam));
   $("bowlBtn").style.display = mode === "play" ? "block" : "none";
   $("menuBtn2").style.display = mode === "play" ? "block" : "none";
+  const nameRow = mode === "menu" && m.menu ? m.menu.rows.find(r => r.ed) : null, nameBox = $("pmName");
+  nameBox.style.display = nameRow ? "block" : "none";
+  if (nameRow && document.activeElement !== nameBox) nameBox.value = nameRow.v === "TYPE YOUR NAME" ? "" : nameRow.v;
   if (mode === "menu" && m.menu) {
     $("pmTitle").textContent = m.menu.title;
     const list = $("pmList"); list.innerHTML = "";
@@ -218,33 +247,89 @@ document.querySelectorAll(".cb[data-l]").forEach(b => b.onclick = () => { buzz(1
   pad.addEventListener("touchcancel", () => { lp = null; });
   pad.addEventListener("dblclick", () => send({type:"cam", a:"reset"}));
 })();
+$("pmName").oninput = () => send({type:"menu", a:"name", v:$("pmName").value});
+$("pmName").onkeydown = e => { if (e.key === "Enter") $("pmName").blur(); };
 function menuSend(a, i) { buzz(15); send({type:"menu", a:a, i:i}); }
 $("dUp").onclick = () => menuSend("up"); $("dDown").onclick = () => menuSend("down");
 $("dLeft").onclick = () => menuSend("left"); $("dRight").onclick = () => menuSend("right");
 $("dOk").onclick = () => menuSend("ok"); $("dBack").onclick = () => menuSend("back");
 $("pAgain").onclick = () => menuSend("start"); $("pMenu").onclick = () => menuSend("menu");
 $("menuBtn2").onclick = () => menuSend("menu");
+let roomCode = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+if (!roomCode) try { roomCode = sessionStorage.getItem("room") || ""; } catch (e) {}
+$("joinCard").onsubmit = e => {
+  e.preventDefault(); $("joinCode").blur();
+  const c = $("joinCode").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length !== 5) { $("joinMsg").textContent = "The code has 5 letters and numbers."; return; }
+  roomCode = c; $("joinCard").style.display = "none"; $("stat").textContent = "Connecting..."; connect();
+};
 function connect() {
   // The Android app loads this page from its own storage and passes the PC address as ?server=ws://ip:port
   const serverQ = new URLSearchParams(location.search).get("server");
-  ws = new WebSocket((serverQ ? serverQ.replace(/\/+$/, "") : (location.protocol === "https:" ? "wss://" : "ws://") + location.host) + "/ws/phone");
-  ws.onopen = () => { send({type:"ping", t:performance.now()}); status(); };
+  ws = new WebSocket((serverQ ? serverQ.replace(/\/+$/, "") : (location.protocol === "https:" ? "wss://" : "ws://") + location.host) + "/ws/phone" + (roomCode ? "?room=" + encodeURIComponent(roomCode) : ""));
+  ws.onopen = () => { send({type:"ping", t:performance.now()}); };
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
-    if (m.type === "pong") latency = clamp((performance.now() - m.t) / 2000, 0, 0.2);
-    else if (m.type === "peers") tvOn = m.tv;
-    else if (m.type === "state") {
-      canBowl = m.canBowl; applyMode(m);
-      $("score").textContent = m.runs + " / " + m.wkts + "  (" + Math.floor(m.balls / 6) + "." + (m.balls % 6) + ")";
-      $("bowlBtn").textContent = "BOWL NEXT BALL";
-    } else if (m.type === "impact") impact(m);
+    if (m.type === "pong") { if (!rtcUp()) latency = clamp((performance.now() - m.t) / 2000, 0, 0.2); }
+    else if (m.type === "peers") {
+      if (roomCode) try { sessionStorage.setItem("room", roomCode); } catch (er) {}
+      const was = tvOn; tvOn = m.tv;
+      if (tvOn && !was) { rtcTries = 0; rtcStart(); }
+      if (!tvOn) rtcStop();
+    } else if (m.type === "rtc") rtcAnswer(m);
+    else tvMsg(m);
     status();
   };
   ws.onclose = e => {
     tvOn = false; status();
     if (e.code === 4000) { $("stat").textContent = "Another phone took over. Reload to take it back."; return; }
+    if (e.code === 4004) {
+      $("stat").textContent = "Not in a game yet";
+      $("joinMsg").textContent = roomCode ? "No game found with code " + roomCode + ". Check the TV or computer screen." : "It is on the TV or computer screen.";
+      roomCode = ""; try { sessionStorage.removeItem("room"); } catch (er) {}
+      $("joinCode").value = ""; $("joinCard").style.display = "block"; return;
+    }
     setTimeout(connect, 1500);
   };
+}
+function tvMsg(m) {
+  if (m.type === "state") {
+    canBowl = m.canBowl; applyMode(m);
+    $("score").textContent = m.runs + " / " + m.wkts + "  (" + Math.floor(m.balls / 6) + "." + (m.balls % 6) + ")";
+    $("bowlBtn").textContent = "BOWL NEXT BALL";
+  } else if (m.type === "impact") impact(m);
+}
+/* Direct link to the TV page (WebRTC). "o" carries the bat position (late ones are dropped), "e" carries swings and buttons. */
+let rtc = null, rtcE = null, rtcO = null, rtcId = 0, rtcTries = 0, rtcT = 0;
+function rtcUp() { return !!(rtcE && rtcE.readyState === "open"); }
+function rtcStop() { clearTimeout(rtcT); if (rtc) { const p = rtc; rtc = null; try { p.close(); } catch (e) {} } rtcE = rtcO = null; }
+function rtcRetry(pc) { if (pc !== rtc) return; rtcStop(); if (tvOn && ++rtcTries < 4) rtcT = setTimeout(rtcStart, 3000 * rtcTries); }
+async function rtcStart() {
+  if (!window.RTCPeerConnection) return;
+  rtcStop();
+  const id = ++rtcId + "-" + Math.random().toString(36).slice(2, 8);
+  const pc = rtc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  pc.rid = id;
+  rtcE = pc.createDataChannel("e"); rtcO = pc.createDataChannel("o", {ordered:false, maxRetransmits:0});
+  rtcE.onmessage = e => {
+    if (pc !== rtc) return;
+    let m; try { m = JSON.parse(e.data); } catch (er) { return; }
+    if (m.type === "pong") latency = clamp((performance.now() - m.t) / 2000, 0, 0.2); else { tvMsg(m); status(); }
+  };
+  rtcE.onopen = () => { rtcTries = 0; send({type:"ping", t:performance.now()}); };
+  pc.onicecandidate = e => { if (e.candidate && pc === rtc) wsSend({type:"rtc", id, c:e.candidate}); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === "failed" || pc.connectionState === "closed") rtcRetry(pc); };
+  rtcT = setTimeout(() => { if (pc === rtc && !rtcUp()) rtcRetry(pc); }, 12000);
+  try { const o = await pc.createOffer(); await pc.setLocalDescription(o); wsSend({type:"rtc", id, sdp:o.sdp}); } catch (e) {}
+}
+let rtcWait = [];
+async function rtcAnswer(m) {
+  if (!rtc || rtc.rid !== m.id) return;
+  const pc = rtc;
+  try {
+    if (m.sdp) { rtcWait = rtcWait.filter(c => c.id === m.id); await pc.setRemoteDescription({type:"answer", sdp:m.sdp}); for (const c of rtcWait) await pc.addIceCandidate(c.c); rtcWait = []; }
+    else if (m.c) { if (pc.remoteDescription) await pc.addIceCandidate(m.c); else rtcWait.push(m); }
+  } catch (e) {}
 }
 function impact(m) {
   if (m.kind === "hit") {
@@ -265,6 +350,7 @@ function onOrientation(e) {
   const alpha = e.alpha || 0, beta = e.beta || 0, gamma = e.gamma || 0;
   cur = {alpha, beta, gamma, q:quatFromEuler(alpha, beta, gamma)};
   oriSeen = performance.now();
+  if (oriSeen - lastOriSend >= 15) sendOri(oriSeen);
   if (ref) {
     const fa = faceAz(cur.q);
     abuf.push({t:oriSeen, az:fa.az, hz:fa.hz});
@@ -281,18 +367,18 @@ const abuf = [];
 function tipAngle(q) {
   const w = qRot(q, [0, -1, 0]), h = ref.heading * DEG;
   let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h);
-  if ($("flipSwing").checked) fwd = -fwd;
+  if (OPT.flipSwing) fwd = -fwd;
   return Math.atan2(fwd, -w[2]) / DEG;
 }
 function inZone() {
-  if (!ref || !$("boxOn").checked) return false;
-  return tipAngle(cur.q) < -Number($("boxAng").value);
+  if (!ref || !OPT.boxOn) return false;
+  return tipAngle(cur.q) < -OPT.boxAng;
 }
 function faceAz(q) {
-  const w = qRot(q, $("flipFront").checked ? [0, 0, 1] : [0, 0, -1]);
+  const w = qRot(q, OPT.flipFront ? [0, 0, 1] : [0, 0, -1]);
   const h = ref.heading * DEG;
   let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h), side = w[0] * Math.sin(h) - w[1] * Math.cos(h);
-  if ($("flipSide").checked) side = -side;
+  if (OPT.flipSide) side = -side;
   return {az:Math.atan2(side, fwd) / DEG, hz:Math.hypot(side, fwd)};
 }
 function swingFace(fromT, toT) {
@@ -309,7 +395,7 @@ function stanceAz(t0) {
 }
 function wrap180(a) { while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 function fold(a) { return a > 90 ? 180 - a : a < -90 ? -180 - a : a; }   // a backwards-moving sample still tells us left or right
-function legScale(a) { return a >= 0 ? a : a * Number($("legGain").value || 2); }
+function legScale(a) { return a >= 0 ? a : a * OPT.legGain; }
 function shotLabel(a) {
   return a > 70 ? "Cut" : a > 38 ? "Cover drive" : a > 12 ? "Off drive" : a >= -12 ? "Straight drive" : a >= -38 ? "On drive" : a >= -68 ? "Flick / pull" : a >= -105 ? "Pull / sweep" : "Leg glance";
 }
@@ -329,8 +415,8 @@ function tipVel(rr) {
   const w = qRot(cur.q, [wz, 0, -wx]);
   const h = ref.heading * DEG;
   let fwd = w[0] * Math.cos(h) + w[1] * Math.sin(h), side = w[0] * Math.sin(h) - w[1] * Math.cos(h);
-  if ($("flipSide").checked) side = -side;
-  if ($("flipSwing").checked) fwd = -fwd;
+  if (OPT.flipSide) side = -side;
+  if (OPT.flipSwing) fwd = -fwd;
   return {side, fwd};
 }
 function swingDir(peakT) {
@@ -361,8 +447,8 @@ function onMotion(e) {
     const sg = /iP(hone|ad|od)/.test(navigator.userAgent) && e.acceleration ? -1 : 1;   // iOS reports the opposite sign
     const w = qRot(cur.q, [sg * (a.x || 0), sg * (a.y || 0), sg * (a.z || 0)]), h = ref.heading * DEG;
     let f = w[0] * Math.cos(h) + w[1] * Math.sin(h), sd = w[0] * Math.sin(h) - w[1] * Math.cos(h);
-    if ($("flipSide").checked) sd = -sd;
-    if ($("flipSwing").checked) f = -f;
+    if (OPT.flipSide) sd = -sd;
+    if (OPT.flipSwing) f = -f;
     amb.push({t, s:sd, f});
     while (amb.length && t - amb[0].t > 900) amb.shift();
   }
@@ -375,11 +461,11 @@ function onMotion(e) {
   const rawX = a.x || 0;
   const rawZ = a.z || 0;
 
-  processAccel(Math.hypot(rawX, a.y || 0, rawZ) * Number($("sens").value), t);
+  processAccel(Math.hypot(rawX, a.y || 0, rawZ) * OPT.sens, t);
 }
 
 function processAccel(mag, t) {
-  $("fill").style.width = Math.min(100, mag / 45 * 100) + "%";
+  setFill(Math.min(100, mag / 45 * 100));
   if (!zero) return;
   if (!swing) {
     if (mag < START * 0.6) armed = true;
@@ -388,13 +474,13 @@ function processAccel(mag, t) {
       swing = {id:session + (++swingSeq), t0:t, peak:mag, peakT:t, rel:relative()};
       armed = false;
       send({type:"swing_start", id:swing.id, lat:latency});
-      setTimeout(() => endSwing(swing && swing.id), 190);
+      setTimeout(() => endSwing(swing && swing.id), 165);
     }
     return;
   }
   if (mag > swing.peak) { swing.peak = mag; swing.peakT = t; swing.rel = relative(); }
   const age = t - swing.t0;
-  if (age > 180 || (age > 70 && mag < swing.peak * 0.65)) endSwing(swing.id);
+  if (age > 155 || (age > 70 && mag < swing.peak * 0.65)) endSwing(swing.id);
 }
 
 function endSwing(id) {
@@ -431,14 +517,19 @@ function sendSwing(id, peak, yaw, roll, dir, how, path, turn, arm) {
 }
 
 setInterval(() => {
+  if (!$("settings").classList.contains("open")) return;
   const r = relative();
   const fa = ref ? faceAz(cur.q) : null;
   $("angles").innerHTML = (ref ? "<b>Bat end " + Math.round(tipAngle(cur.q)) + "&deg;" + (inZone() ? " (IN ZONE: no shot)" : "") + "</b><br>" : "") + (fa ? "<b>Bat front " + (fa.hz < 0.35 ? "points up/down" : Math.round(fa.az) + "&deg; (stance - not used for the shot)") + "</b><br>" : "") + "yaw " + Math.round(r.yaw) + "&deg; &nbsp; roll " + Math.round(r.roll) + "&deg;<br>&alpha; " +
     Math.round(r.alpha) + " &nbsp; &beta; " + Math.round(r.beta) + " &nbsp; &gamma; " + Math.round(r.gamma) 
-}, 120);
-setInterval(() => {
-  if (zero && performance.now() - oriSeen < 500) send({type:"ori", q:r4(relative().q)});
-}, 33);
+}, 250);
+/* Orientation goes out as soon as the sensor reports it (up to ~65 a second), plus a heartbeat so the TV knows the bat is still live. */
+let lastOriSend = 0;
+function sendOri(t) {
+  if (!zero || (!rtcUp() && (!ws || ws.readyState !== 1 || ws.bufferedAmount > 4000))) return;   // link busy: skip, the next one is newer anyway
+  lastOriSend = t; send({type:"ori", q:r4(relative().q)});
+}
+setInterval(() => { const t = performance.now(); if (t - oriSeen < 500 && t - lastOriSend > 90) sendOri(t); }, 100);
 const r4 = q => q.map(v => +v.toFixed(4));
 
 async function enableSensors() {
@@ -516,6 +607,7 @@ $("pad").addEventListener("pointerup", e => {
 $("pad").addEventListener("pointercancel", () => { touch = null; });
 
 if (!window.isSecureContext) $("warn").style.display = "block";
+readOpts();
 connect(); status();
 </script>
 </body>
