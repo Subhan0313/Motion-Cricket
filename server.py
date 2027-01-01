@@ -29,6 +29,7 @@ import os
 import re
 import secrets
 import socket
+import threading
 import time
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
@@ -18833,6 +18834,9 @@ class Hub:
                 kind = msg.get("type")
                 if kind == "ping":
                     await self.send(ws, {"type": "pong", "t": msg.get("t")})
+                elif kind == "stat":
+                    if role == "tv" and msg.get("k") in ("started", "finished"):
+                        tally(msg["k"])
                 elif isinstance(kind, str) and kind in allowed and self.peers[role] is ws:
                     if role == "tv":
                         to = msg.get("pl")               # for one phone only, otherwise for both
@@ -18857,6 +18861,28 @@ class Hub:
             if self.peers[role] is ws:
                 self.peers[role] = None
                 await self.announce()
+
+
+# Plain totals for the owner of the website, nothing about who it was. Printed to the server log every ten minutes when something happened.
+COUNTS = dict.fromkeys(("home", "screens", "phones", "started", "finished"), 0)
+
+
+def tally(what):
+    if CONFIG["online"] and what in COUNTS:
+        COUNTS[what] += 1
+
+
+def print_counts():
+    if any(COUNTS.values()):
+        print("COUNT " + time.strftime("%Y-%m-%d %H:%M", time.gmtime()) + " UTC  " + "  ".join(f"{k}={v}" for k, v in COUNTS.items()), flush=True)
+        for k in COUNTS:
+            COUNTS[k] = 0
+
+
+def count_loop(every=600):
+    while True:
+        time.sleep(every)
+        print_counts()
 
 
 hub = Hub()                      # the one room used at home
@@ -22002,6 +22028,8 @@ HOME_HTML = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Motion Cricket: your phone is the bat</title>
 <meta name="description" content="A 3D cricket game for your TV or computer. Swing your phone to bat and bowl. Free to play in the browser.">
+<meta property="og:type" content="website"><meta property="og:title" content="Motion Cricket: your phone is the bat">
+<meta property="og:description" content="Open it on a TV or computer, swing your phone and play. No console, nothing to install.">__OG__
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cline x1='11' y1='37' x2='30' y2='9' stroke='%23f2c14e' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='35' cy='33' r='7' fill='%23e5484d'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -22130,7 +22158,8 @@ HOME_HTML = r"""<!DOCTYPE html>
 <header id="hero"><div class="in"><div id="say">
   <h1>Your phone<br>is the bat</h1>
   <p id="lead">A full 3D cricket game on your TV or computer. Swing your phone to hit the ball, then run in and bowl.</p>
-  <div id="cta"><a class="btn big play" id="play" href="/play">Play on this screen</a><a class="btn b2" href="#how">Learn how to play</a></div>
+  <div id="cta"><a class="btn big play" id="play" href="/play">Play on this screen</a><a class="btn b2" href="#how">Learn how to play</a><button class="btn b2 onl share" type="button">Share with a friend</button></div>
+  <p class="shMsg" role="status"></p>
   <form id="join">
     <label class="lab onl" for="code">Holding the phone? Enter the code on the big screen</label>
     <div id="joinRow"><input class="onl" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-describedby="err"><button class="btn"><span class="onl">Join</span><span class="hom">Use this phone as the bat</span></button></div>
@@ -22296,6 +22325,8 @@ HOME_HTML = r"""<!DOCTYPE html>
 <section id="end"><div class="in">
   <h2>Ready to bat?</h2>
   <p class="big"><a class="btn play" href="/play">Play on this screen</a></p>
+  <p class="onl" style="margin-top:12px"><button class="btn b2 share" type="button">Share with a friend</button></p>
+  <p class="shMsg" role="status"></p>
   <p>Hold your phone tight, and check that nobody is standing close to you.</p>
 </div></section>
 </main>
@@ -22306,6 +22337,15 @@ HOME_HTML = r"""<!DOCTYPE html>
   document.body.className = (ONLINE ? "online" : "home") + (PHONE ? " phone" : "");
   function each(q, f) { var a = document.querySelectorAll(q), k; for (k = 0; k < a.length; k++) f(a[k], k); }
   if (location.search) each(".play", function(a) { a.href = "/play" + location.search; });
+  each(".share", function(b, k) {
+    b.onclick = function() {
+      var u = location.protocol + "//" + location.host + "/", m = document.querySelectorAll(".shMsg")[k];
+      function show() { m.textContent = "Send this link: " + u; }
+      if (navigator.share) { navigator.share({title:"Motion Cricket", text:"Play cricket on the TV with your phone as the bat:", url:u}).then(null, function(e) { if (!e || e.name !== "AbortError") show(); }); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function() { m.textContent = "Link copied. Paste it in a chat."; }, show);
+      else show();
+    };
+  });
   if (PHONE) $("lead").innerHTML = "Open this website on a TV or computer, then join with this phone.";
   $("join").onsubmit = function(e) {
     e.preventDefault();
@@ -26851,7 +26891,7 @@ loadThreeWithFallback(0, function(THREE) {
     tourLaunch = false;
     forceIdle();
     saveSel(); menuOpen = false; finalOpen = false; hideMenu(); $("final").className = "";
-    setSquads();
+    setSquads(); if (!sel.practice && !sup && !(mt.on && mt.n > 1)) send({type:"stat", k:"started"});
     var bt = TEAMS[sel.bat], bw = TEAMS[sel.bowl];
     score.runs = 0; score.wkts = 0; score.balls = 0; score.last = "-"; score.over = []; score.done = false; score.result = "";
     var fmt = FORMATS[sel.fmt], dif = DIFFS[sel.diff];
@@ -26903,7 +26943,7 @@ loadThreeWithFallback(0, function(THREE) {
     $("fLine").textContent = line + (stLbl && tour.msg ? "  \u00B7  " + tour.msg : "");
     if (stLbl && tour.msg) $("fSub").textContent += "  \u00B7  " + tour.msg;
     if (career.on) crFinal();
-    finalOpen = true; $("final").className = "show"; sendState();
+    finalOpen = true; $("final").className = "show"; sendState(); if (!sel.practice) send({type:"stat", k:"finished"});
   }
   function resetField() {
     for (var i = 0; i < CK.FIELDERS.length; i++) {
@@ -28252,7 +28292,7 @@ BAT_HTML = r"""<!DOCTYPE html>
 </div>
 <div id="finalCard" class="card" style="display:none">
   <div id="pRes" class="mt"></div><div id="pSub" class="small" style="text-align:center;margin-bottom:12px"></div>
-  <button id="pAgain">PLAY AGAIN</button><button id="pMenu">TEAM MENU</button>
+  <button id="pAgain">PLAY AGAIN</button><button id="pMenu">TEAM MENU</button><button id="pShare" style="display:none">SHARE WITH A FRIEND</button>
 </div>
 <div id="scoreCard" class="card"><div id="score">0 / 0</div><div id="result">Calibrate to begin</div></div>
 <button id="calBtn">CALIBRATE &amp; READY</button>
@@ -28468,7 +28508,8 @@ function applyMode(m) {
       list.appendChild(d);
     });
   } else if (mode === "final") {
-    $("pRes").textContent = m.who || ""; $("pSub").textContent = m.sub || ""; $("pAgain").textContent = m.again || "PLAY AGAIN";
+    $("pShare").style.display = roomCode && /^https?:$/.test(location.protocol) && !new URLSearchParams(location.search).get("server") ? "" : "none";
+    $("pShare").textContent = "SHARE WITH A FRIEND"; $("pRes").textContent = m.who || ""; $("pSub").textContent = m.sub || ""; $("pAgain").textContent = m.again || "PLAY AGAIN";
     $("pRes").style.color = m.res === "win" ? "#69f0ae" : m.res === "tie" ? "#ffd54a" : m.res === "draw" ? "#b0bec5" : "#ff5252";
   }
 }
@@ -28558,6 +28599,13 @@ function menuSend(a, i) { buzz(15); send({type:"menu", a:a, i:i}); }
 $("dUp").onclick = () => menuSend("up"); $("dDown").onclick = () => menuSend("down");
 $("dLeft").onclick = () => menuSend("left"); $("dRight").onclick = () => menuSend("right");
 $("dOk").onclick = () => menuSend("ok"); $("dBack").onclick = () => menuSend("back");
+$("pShare").onclick = async () => {                          // only on the website: a home address is no use to a friend
+  const url = location.origin + "/", text = $("pSub").textContent.replace(/\s+/g, " ").trim() + ". I played with my phone as the bat. Try it:";
+  try {
+    if (navigator.share) await navigator.share({title:"Motion Cricket", text, url});
+    else { await navigator.clipboard.writeText(text + " " + url); $("pShare").textContent = "COPIED. PASTE IT IN A CHAT"; }
+  } catch (e) { if (e.name !== "AbortError") $("pShare").textContent = location.host; }
+};
 $("pAgain").onclick = () => menuSend("start"); $("pMenu").onclick = () => menuSend("menu");
 $("menuBtn2").onclick = () => menuSend("menu");
 /* a number for this phone, so it gets its own place back (player 1 or 2) */
@@ -28955,9 +29003,16 @@ def page(request: Request, name: str, build):
     return Response(raw, media_type="text/html; charset=utf-8", headers=head)
 
 
+def og_image():
+    """The picture chats show next to the link. It needs the full address, which Render gives us."""
+    site = (os.environ.get("RENDER_EXTERNAL_URL") or "").rstrip("/")
+    return f'<meta property="og:url" content="{site}/"><meta property="og:image" content="{site}/img/hero.jpg?v={IMG_VER}"><meta name="twitter:card" content="summary_large_image">' if site.startswith("https://") else ""
+
+
 @app.get("/")
 async def home_page(request: Request):
-    return page(request, "home", lambda: HOME_HTML.replace("__ONLINE__", "true" if CONFIG["online"] else "false").replace("__IMG_VER__", IMG_VER))
+    tally("home")
+    return page(request, "home", lambda: HOME_HTML.replace("__ONLINE__", "true" if CONFIG["online"] else "false").replace("__IMG_VER__", IMG_VER).replace("__OG__", og_image()))
 
 
 @app.get("/img/{name}.jpg")
@@ -29006,6 +29061,7 @@ PHONE_UA = re.compile(r"Android.*Mobile|iPhone|iPod")
 async def tv_page(request: Request, tv: str = ""):
     if not tv and PHONE_UA.search(request.headers.get("user-agent", "")):      # the game is too small on a phone: be the bat instead
         return Response(status_code=307, headers={"Location": "/bat", "Cache-Control": "no-store"})
+    tally("screens")
     lan_url = f"{CONFIG['scheme']}://{lan_ip()}:{CONFIG['port']}/bat"
     online = CONFIG["online"]
     return page(request, f"tv {online} {lan_url}", lambda: TV_PAGE
@@ -29151,6 +29207,8 @@ async def ws_phone(ws: WebSocket, room: str = "", pid: str = ""):
         await asyncio.sleep(0.4)     # slows down anyone guessing codes
         await ws.close(code=4004)    # no game with that code
         return
+    if pid[:24] not in r.pids.values():      # the same phone coming back is not a new one
+        tally("phones")
     await r.serve(ws, "phone", pid[:24])
 
 
@@ -29200,7 +29258,9 @@ def main():
         CONFIG["online"] = True
         CONFIG["port"] = args.port
         print(f"MOTION CRICKET online on port {args.port}", flush=True)
+        threading.Thread(target=count_loop, daemon=True).start()
         uvicorn.run(app, host=args.host, port=args.port, log_level="warning", ws_max_size=65536)
+        print_counts()
         return
 
     CONFIG["port"] = args.port

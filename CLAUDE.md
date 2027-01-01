@@ -74,4 +74,6 @@ A Wii Sports-style 3D cricket game. The laptop/TV shows the game, the phone is t
 ## Website
 Website: / is the home screen, /play is the game (phones are sent on to /bat, `?tv=1` stops that), /bat is the phone page. Hosted on Render using render.yaml. Every push to main updates the live site. python server.py --online gives every TV its own 5-character code; without --online there is one room and no code. Keep /tts off in online mode.
 
+Sharing: `.share` buttons on the home screen and `#pShare` on the phone after a match, online only. `og_image` adds the picture for link previews (needs `RENDER_EXTERNAL_URL`, which Render sets). Counter: `tally` adds to `COUNTS` (home, screens, phones, started, finished), `print_counts` writes a `COUNT` line to the server log every ten minutes. Totals only: never store who the visitors are.
+
 Home screen (`HOME_HTML`): a game website with modes, an 8-lesson tutorial (timing trainer, shot wheel, bowling meter), controls, stadiums and help. It also opens in TV browsers, so the same ES5 and CSS limits as the TV page apply. `HOME_IMG` holds its pictures (base64, taken in the game), served as `/img/<name>.jpg` and cached for good; never read those lines. If controls, shots, bowling zones (`REL`) or modes change in the game, change the lessons too.

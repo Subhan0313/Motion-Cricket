@@ -92,7 +92,7 @@
 </div>
 <div id="finalCard" class="card" style="display:none">
   <div id="pRes" class="mt"></div><div id="pSub" class="small" style="text-align:center;margin-bottom:12px"></div>
-  <button id="pAgain">PLAY AGAIN</button><button id="pMenu">TEAM MENU</button>
+  <button id="pAgain">PLAY AGAIN</button><button id="pMenu">TEAM MENU</button><button id="pShare" style="display:none">SHARE WITH A FRIEND</button>
 </div>
 <div id="scoreCard" class="card"><div id="score">0 / 0</div><div id="result">Calibrate to begin</div></div>
 <button id="calBtn">CALIBRATE &amp; READY</button>
@@ -308,7 +308,8 @@ function applyMode(m) {
       list.appendChild(d);
     });
   } else if (mode === "final") {
-    $("pRes").textContent = m.who || ""; $("pSub").textContent = m.sub || ""; $("pAgain").textContent = m.again || "PLAY AGAIN";
+    $("pShare").style.display = roomCode && /^https?:$/.test(location.protocol) && !new URLSearchParams(location.search).get("server") ? "" : "none";
+    $("pShare").textContent = "SHARE WITH A FRIEND"; $("pRes").textContent = m.who || ""; $("pSub").textContent = m.sub || ""; $("pAgain").textContent = m.again || "PLAY AGAIN";
     $("pRes").style.color = m.res === "win" ? "#69f0ae" : m.res === "tie" ? "#ffd54a" : m.res === "draw" ? "#b0bec5" : "#ff5252";
   }
 }
@@ -398,6 +399,13 @@ function menuSend(a, i) { buzz(15); send({type:"menu", a:a, i:i}); }
 $("dUp").onclick = () => menuSend("up"); $("dDown").onclick = () => menuSend("down");
 $("dLeft").onclick = () => menuSend("left"); $("dRight").onclick = () => menuSend("right");
 $("dOk").onclick = () => menuSend("ok"); $("dBack").onclick = () => menuSend("back");
+$("pShare").onclick = async () => {                          // only on the website: a home address is no use to a friend
+  const url = location.origin + "/", text = $("pSub").textContent.replace(/\s+/g, " ").trim() + ". I played with my phone as the bat. Try it:";
+  try {
+    if (navigator.share) await navigator.share({title:"Motion Cricket", text, url});
+    else { await navigator.clipboard.writeText(text + " " + url); $("pShare").textContent = "COPIED. PASTE IT IN A CHAT"; }
+  } catch (e) { if (e.name !== "AbortError") $("pShare").textContent = location.host; }
+};
 $("pAgain").onclick = () => menuSend("start"); $("pMenu").onclick = () => menuSend("menu");
 $("menuBtn2").onclick = () => menuSend("menu");
 /* a number for this phone, so it gets its own place back (player 1 or 2) */
