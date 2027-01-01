@@ -22030,132 +22030,145 @@ HOME_HTML = r"""<!DOCTYPE html>
 <meta name="description" content="A 3D cricket game for your TV or computer. Swing your phone to bat and bowl. Free to play in the browser.">
 <meta property="og:type" content="website"><meta property="og:title" content="Motion Cricket: your phone is the bat">
 <meta property="og:description" content="Open it on a TV or computer, swing your phone and play. No console, nothing to install.">__OG__
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cline x1='11' y1='37' x2='30' y2='9' stroke='%23f2c14e' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='35' cy='33' r='7' fill='%23e5484d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='22' fill='%23e4002b'/%3E%3C/svg%3E">
 <style>
+  /* Swiss poster: white, one sans family, hairlines, square corners, one red. The red is the cricket ball and the thing to press. */
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#06120c;scroll-behavior:smooth}
-  body{color:#f4f1e6;font-family:"Barlow","Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
-  h1,h2,h3,.btn,.lab,#code,#nav,.tabs button,th{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700}
-  a{color:#ffd54a}
+  html{background:#fff;scroll-behavior:smooth}
+  body{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+  h1,h2,h3,b,th,.btn{font-weight:700}
+  h1,h2,h3{letter-spacing:-.035em}
+  button,input{font-family:inherit}
   .in{max-width:1240px;margin:0 auto;padding:0 32px}
-  .btn{display:inline-block;border:0;border-radius:10px;cursor:pointer;text-decoration:none;font-size:24px;line-height:1;padding:18px 30px;background:#ffd54a;color:#14200f;transition:background .15s}
-  .btn:hover{background:#ffe48a}
-  .btn.b2{background:rgba(6,18,12,.6);color:#f4f1e6;border:2px solid #8fb39d;padding:16px 26px}
-  .btn.b2:hover{background:#1c4530}
-  a:focus,button:focus,input:focus,summary:focus,.sec:focus{outline:3px solid #fff;outline-offset:3px}
+  .btn{display:inline-block;border:2px solid #e4002b;border-radius:0;cursor:pointer;text-decoration:none;font-size:20px;line-height:1;padding:18px 26px;background:#e4002b;color:#fff;text-align:left}
+  .btn:hover{background:#111;border-color:#111}
+  .btn.b2{background:#fff;color:#111;border-color:#111}
+  .btn.b2:hover{background:#111;color:#fff}
+  a:focus,button:focus,input:focus,summary:focus,.sec:focus{outline:3px solid #111;outline-offset:3px}
   /* top bar */
-  #nav{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:rgba(6,18,12,.94);border-bottom:1px solid rgba(255,255,255,.1)}
-  #nav .in{display:flex;align-items:center;height:68px}
-  #logo{display:flex;align-items:center;font-size:27px;letter-spacing:.04em;text-transform:uppercase;color:#f4f1e6;text-decoration:none;margin-right:auto;white-space:nowrap}
-  #logo svg{margin-right:10px}#logo span{color:#ffd54a;margin-left:.25em}
-  #nav .l{color:#d5e3da;text-decoration:none;font-size:20px;font-weight:600;margin-left:28px;white-space:nowrap}
-  #nav .l:hover{color:#ffd54a}
-  #nav .btn{font-size:20px;padding:12px 22px;margin-left:30px}
-  /* hero */
-  #hero{position:relative;background:#0c1f15 url("/img/hero.jpg?v=__IMG_VER__") 70% 12%/cover no-repeat}
-  #hero:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(5,14,9,.95) 0,rgba(5,14,9,.86) 32%,rgba(5,14,9,.25) 60%,rgba(5,14,9,0) 75%)}
-  #hero .in{position:relative;display:flex;align-items:center;min-height:590px;padding-top:36px;padding-bottom:40px}
-  #say{width:100%;min-width:0;max-width:600px}
-  h1{font-size:104px;line-height:.9;text-transform:uppercase;margin-bottom:20px}
-  #lead{font-size:22px;color:#dbe7df;max-width:24em;margin-bottom:28px}
-  #cta .btn{margin:0 12px 12px 0}
-  #join{margin-top:18px}
-  .lab{display:block;font-size:21px;font-weight:600;margin-bottom:8px}
-  #joinRow{display:flex;max-width:380px}
-  #code{flex:1;width:100%;min-width:0;height:54px;border-radius:10px;border:2px solid #8fb39d;background:rgba(4,14,9,.85);color:#ffd54a;font-size:28px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
-  #code::placeholder{color:#9dbaa8;opacity:1}
-  #join .btn{font-size:21px;padding:0 24px;height:54px;margin-left:10px;background:#2c6a49;color:#fff}
-  #join .btn:hover{background:#38835b}
-  #err{min-height:26px;font-size:17px;color:#ffb3a8;margin-top:6px}
+  #nav{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #111}
+  #nav .in{display:flex;align-items:center;height:64px}
+  #logo{display:flex;align-items:center;font-size:22px;font-weight:700;letter-spacing:-.03em;color:#111;text-decoration:none;margin-right:auto;white-space:nowrap}
+  #logo svg{margin-right:10px}#logo span{margin-left:.25em}
+  #nav .l{color:#111;text-decoration:none;font-size:16px;margin-left:26px;white-space:nowrap}
+  #nav .l:hover{color:#e4002b}
+  #nav .btn{font-size:16px;padding:11px 18px;margin-left:28px}
+  /* hero: four columns with visible lines, the photo fills the right half to the edge of the screen */
+  #hero{position:relative;border-bottom:1px solid #111;overflow:hidden}
+  #hero .in{position:relative;min-height:650px;padding-top:52px;padding-bottom:36px;background:linear-gradient(90deg,#dcdce0 1px,transparent 1px) 32px 0/calc(25% - 16px) 100%}
+  #say{position:relative;z-index:2;width:50%;padding-right:36px}
+  #pic{position:absolute;left:50%;right:0;top:0;bottom:0;background:#f7f7f8 url("/img/hero.jpg?v=__IMG_VER__") 84% 50%/cover no-repeat}
+  #ball{position:absolute;left:50%;top:34px;width:250px;height:250px;margin-left:-26px;z-index:1;-webkit-animation:come .7s cubic-bezier(.2,.7,.2,1) both;animation:come .7s cubic-bezier(.2,.7,.2,1) both}
+  @-webkit-keyframes come{from{-webkit-transform:translate(420px,-90px) scale(.06)}to{-webkit-transform:none}}
+  @keyframes come{from{transform:translate(420px,-90px) scale(.06)}to{transform:none}}
+  h1{font-size:106px;line-height:.9;letter-spacing:-.055em;margin:0 0 30px -5px}
+  #lead{font-size:22px;line-height:1.35;max-width:22em;margin-bottom:28px}
+  #cta .btn{margin:0 10px 10px 0}
+  .shMsg{min-height:0;font-size:16px}
+  #join{margin-top:20px;border-top:1px solid #111;padding-top:14px;max-width:440px;background:#fff}
+  .lab{display:block;font-size:16px;margin-bottom:10px}
+  #joinRow{display:flex}
+  #code{flex:1;width:100%;min-width:0;height:52px;border-radius:0;border:2px solid #111;background:#fff;color:#111;font-size:26px;font-weight:700;letter-spacing:.2em;text-align:left;padding-left:16px;text-transform:uppercase}
+  #code::placeholder{color:#6b6b70;opacity:1;font-weight:400}
+  #join .btn{font-size:18px;padding:0 24px;height:52px;margin-left:-2px;background:#111;border-color:#111}
+  #join .btn:hover{background:#e4002b;border-color:#e4002b}
+  #err{min-height:24px;font-size:16px;color:#e4002b;margin-top:6px}
   /* sections */
-  section{padding:76px 0}
-  h2{font-size:58px;line-height:1;text-transform:uppercase;margin-bottom:12px}
-  .sub{font-size:20px;color:#bfd2c6;max-width:36em;margin-bottom:34px}
-  h3{font-size:30px;line-height:1.1}
+  section{padding:0 0 80px}#modes{padding-top:84px}
+  section+section>.in:before{content:"";display:block;border-top:1px solid #111;margin-bottom:84px}
+  h2{font-size:76px;line-height:.95;letter-spacing:-.05em;margin:0 0 16px -3px}
+  .sub{font-size:20px;line-height:1.4;max-width:30em;margin-bottom:40px}
+  h3{font-size:28px;line-height:1.1}
   /* modes */
-  .row{display:flex;margin:0 -10px}
-  .mode{flex:1;margin:0 10px 20px;background:#0f2a1c;border-radius:14px;overflow:hidden}
-  .mode img{display:block;width:100%;height:250px;object-fit:cover}
-  .row.s .mode img{height:180px}
-  .mode div{padding:18px 22px 22px}
-  .mode p{color:#c3d5c9;margin-top:6px}
-  /* tutorial */
-  #how{background:#0f2a1c}
+  .row{display:flex;margin:0 -12px}
+  .mode{flex:1;margin:0 12px 34px;border-top:1px solid #111;padding-top:12px}
+  .mode img{display:block;width:100%;height:300px;object-fit:cover}
+  .row.s .mode img{height:190px}
+  .mode div{padding:14px 20px 0 0}
+  .mode p{margin-top:6px;color:#333}
+  /* lessons */
+  #how{background:#f7f7f8}
   #tut{display:flex;align-items:flex-start}
-  .tabs{flex:none;width:260px;margin-right:36px;list-style:none;counter-reset:t}
-  .tabs button{display:flex;align-items:center;width:100%;border:0;border-radius:10px;background:none;color:#c3d5c9;font-size:23px;font-weight:600;text-align:left;padding:10px 14px;margin-bottom:4px;cursor:pointer}
-  .tabs button:before{counter-increment:t;content:counter(t);flex:none;width:30px;color:#7fa38e}
-  .tabs button:hover{background:#17402b;color:#fff}
-  .tabs button.on{background:#ffd54a;color:#14200f}.tabs button.on:before{color:#14200f}
-  #less{flex:1;min-width:0;background:#091b12;border-radius:16px;padding:32px 36px 26px}
-  .le{display:none;min-height:430px}.le.on{display:block}
-  .le h3{font-size:38px;margin-bottom:12px}
-  .le p{margin-bottom:14px;color:#d5e3da;max-width:40em}
+  .tabs{flex:none;width:25%;padding-right:36px;list-style:none;counter-reset:t}
+  .tabs button{display:flex;width:100%;border:0;border-top:1px solid #c9c9ce;border-radius:0;background:none;color:#111;font-size:18px;text-align:left;padding:12px 0;cursor:pointer}
+  .tabs button:before{counter-increment:t;content:counter(t);flex:none;width:34px}
+  .tabs button:hover{color:#e4002b}
+  .tabs button.on{color:#e4002b;font-weight:700;border-top-color:#e4002b}
+  #less{flex:1;min-width:0;background:#fff;border-top:1px solid #111;padding:22px 32px 26px}
+  .le{display:none;min-height:470px}.le.on{display:block}
+  .le h3{display:flex;align-items:flex-end;font-size:46px;line-height:1;letter-spacing:-.045em;margin-bottom:24px}
+  .le h3 i{font-style:normal;color:#e4002b;font-size:150px;line-height:.78;letter-spacing:-.07em;margin:0 22px 0 -6px}
+  .le p{margin-bottom:14px;max-width:38em}
   .two{display:flex;align-items:flex-start}
-  .two>.t{flex:1;min-width:0;padding-right:32px}.two>.v{flex:none;width:360px}
-  .le ol,.le ul{padding-left:24px;color:#d5e3da}.le li{margin-bottom:11px}
-  .le b,.mode b,td b{color:#fff;font-weight:600}
-  .tip{border-radius:10px;background:#17402b;padding:12px 16px;font-size:17px}
-  #pn{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;margin-top:20px}
-  #pn .btn{font-size:20px;padding:13px 22px}
+  .two>.t{flex:1;min-width:0;padding-right:32px}.two>.v{flex:none;width:350px}
+  .le ol,.le ul{padding-left:22px}.le li{margin-bottom:11px}
+  .tip{border-left:6px solid #e4002b;padding:2px 0 2px 14px;font-size:17px}
+  #pn{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #111;padding-top:18px;margin-top:20px}
+  #pn .btn{font-size:17px;padding:14px 20px}
   .v svg{display:block;width:100%;height:auto}
-  .say{min-height:58px;margin-top:12px;text-align:center;font-size:19px}
-  .say b{display:block;font:700 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
-  .v .btn{display:block;width:100%;margin-top:10px;text-align:center}
-  .sec{cursor:pointer}.sec path{fill:#1f6b41;stroke:#0b2217;stroke-width:3}.sec text{fill:#eaf4ee;font:600 14px "Barlow",sans-serif;text-anchor:middle;pointer-events:none}
-  .sec:hover path{fill:#2b8653}.sec.on path{fill:#ffd54a}.sec.on text{fill:#14200f}
+  .say{min-height:60px;margin-top:12px;font-size:18px}
+  .say b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}
+  .v .btn{display:block;width:100%;margin-top:10px}
+  .sec{cursor:pointer}.sec path{fill:#fff;stroke:#111;stroke-width:1}.sec text{fill:#111;font-weight:700;font-size:14px;text-anchor:middle;pointer-events:none}
+  .sec:hover path{fill:#e6e6e9}.sec.on path{fill:#e4002b}.sec.on text{fill:#fff}
+  #sInfo h3{display:block;font-size:34px;margin:18px 0 8px}
   table{width:100%;border-collapse:collapse}
-  th{text-align:left;font-size:21px;color:#ffd54a;padding:0 12px 8px 0}
-  td{padding:9px 12px 9px 0;border-top:1px solid rgba(255,255,255,.13);color:#d5e3da;vertical-align:top}
-  .pw td:first-child{width:30%}.pw i{display:block;height:12px;border-radius:6px;margin-top:9px}
-  kbd{display:inline-block;min-width:32px;padding:3px 8px;border-radius:6px;background:#1d4a33;border-bottom:3px solid #0d2a1b;color:#fff;font:600 16px "Barlow",sans-serif;text-align:center;white-space:nowrap}
-  #met{position:relative;height:34px;border-radius:17px;background:#38455f;overflow:hidden;margin-top:26px}
-  #met u{position:absolute;top:0;bottom:0}#mk{position:absolute;top:0;bottom:0;left:0;width:7px;margin-left:-3px;background:#fff}
-  /* controls */
-  .cols{display:flex;margin:0 -20px}.cols>div{flex:1;padding:0 20px}
+  th{text-align:left;font-size:22px;letter-spacing:-.02em;padding:0 12px 10px 0}
+  td{padding:10px 12px 10px 0;border-top:1px solid #c9c9ce;vertical-align:top}
+  .pw td:first-child{width:36%;padding-right:28px}.pw i{display:block;height:14px;margin-top:9px;background:#111}
+  kbd{display:inline-block;min-width:32px;padding:3px 8px;border:1px solid #111;background:#fff;color:#111;font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;white-space:nowrap}
+  #met{position:relative;height:38px;background:#d5d5da;overflow:hidden;margin-top:6px}
+  #met u{position:absolute;top:0;bottom:0}#mk{position:absolute;top:0;bottom:0;left:0;width:8px;margin-left:-4px;background:#111}
+  .cols{display:flex;margin:0 -16px}.cols>div{flex:1;padding:0 16px}
   /* stadiums */
-  #gr{background:#0f2a1c}
-  .gs{display:flex;flex-wrap:wrap;margin:0 -8px}
-  .gs figure{width:33.333%;padding:0 8px 18px}
-  .gs img{display:block;width:100%;height:auto;border-radius:10px}
-  .gs figcaption{font:600 22px "Barlow Condensed","Arial Narrow",sans-serif;margin-top:8px}
+  #gr{background:#fff}
+  .gs{display:flex;flex-wrap:wrap;margin:0 -12px}
+  .gs figure{width:33.333%;padding:0 12px 28px}
+  .gs img{display:block;width:100%;height:auto}
+  .gs figcaption{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:10px}
   /* help */
-  details{border-top:1px solid rgba(255,255,255,.16);padding:16px 0}
-  summary{cursor:pointer;font-weight:600;font-size:20px}
-  details p{color:#c9dacf;margin-top:10px;max-width:46em}
-  #end{background:#0c1f15 url("/img/cup.jpg?v=__IMG_VER__") 50% 30%/cover no-repeat;position:relative;text-align:center}
-  #end:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(5,14,9,.66)}
-  #end .in{position:relative}#end .btn{margin:14px 0 20px}
-  #end p{color:#dbe7df}
+  #help details:last-child{border-bottom:1px solid #111}
+  details{border-top:1px solid #111;padding:18px 0}
+  summary{cursor:pointer;font-weight:700;font-size:22px;letter-spacing:-.02em}
+  summary:hover{color:#e4002b}
+  details p{margin-top:10px;max-width:40em}
+  /* end */
+  #end{background:#e4002b;color:#fff;padding:64px 0 72px}
+  #end .in:before{display:none}
+  #end h2{font-size:132px;margin-bottom:34px;margin-left:-6px}
+  #end .btn{background:#fff;color:#111;border-color:#fff}#end .btn.b2{background:#e4002b;color:#fff}
+  #end .btn:hover{background:#111;color:#fff;border-color:#111}
+  #end .btn:focus{outline-color:#fff}
+  #end p{margin-bottom:12px}
   .home #join .btn{margin-left:0}
   .home .onl,.online .hom,.phone .big{display:none !important}
-  @media (min-width:861px) and (max-height:760px){#hero .in{min-height:520px}h1{font-size:84px;margin-bottom:14px}#lead{font-size:20px;margin-bottom:20px}}
-  @media (max-width:1060px){h1{font-size:80px}#nav .l{margin-left:20px;font-size:18px}.two{display:block}.two>.t{padding:0}.two>.v{width:100%;max-width:400px;margin:18px auto 0}}
+  @media (min-width:861px) and (max-height:760px){#hero .in{min-height:560px;padding-top:34px;padding-bottom:20px}h1{font-size:92px;margin-bottom:20px}#lead{font-size:20px;margin-bottom:20px}#join{margin-top:10px}#ball{width:210px;height:210px}}
+  @media (max-width:1180px){h1{font-size:80px}#end h2{font-size:100px}#ball{width:190px;height:190px;margin-left:-20px}.two{display:block}.two>.t{padding:0}.two>.v{width:100%;max-width:400px;margin:18px 0 0}}
+  @media (max-width:1060px){#nav .l{margin-left:18px;font-size:15px}h2{font-size:62px}}
   @media (max-width:860px){
-    .in{padding:0 20px}#nav .l{display:none}#nav .in{height:58px}#logo{font-size:23px}#nav .btn{font-size:18px;padding:10px 16px}
-    #hero{background-position:88% 0;background-size:auto 340px}
-    #hero:before{background:linear-gradient(180deg,rgba(5,14,9,0) 0,rgba(5,14,9,.1) 160px,#0c1f15 330px)}
-    #hero .in{min-height:0;padding-top:270px}
-    h1{font-size:62px}#lead{font-size:19px}
-    section{padding:52px 0}h2{font-size:44px}.sub{font-size:18px}
-    .row,.cols,#tut{display:block}.cols>div{padding:0 20px 26px}
+    .in{padding:0 20px}#nav .l{display:none}#nav .in{height:56px}#logo{font-size:20px}
+    #hero .in{min-height:0;padding-top:296px;background:none}#say{width:auto;padding:0}
+    #pic{left:0;bottom:auto;height:268px;background-position:90% 0;background-size:auto 330px}
+    #ball{left:20px;top:150px;width:150px;height:150px;margin-left:0}
+    h1{font-size:62px;padding-top:22px;margin-bottom:16px}#lead{font-size:19px}
+    section{padding:0 0 52px}#modes{padding-top:68px}section+section>.in:before{margin-bottom:68px}h2{font-size:48px}#end h2{font-size:60px}.sub{font-size:18px;margin-bottom:28px}
+    .row,.cols,#tut{display:block}.cols>div{padding:0 16px 26px}
     .mode img,.row.s .mode img{height:200px}
-    .tabs{width:auto;margin:0 0 16px;display:flex;flex-wrap:wrap}.tabs li{margin:0 6px 6px 0}.tabs button{font-size:18px;padding:8px 12px;background:#17402b;margin:0}.tabs button:before{width:20px}
-    #less{padding:22px 18px}.le{min-height:0}.le h3{font-size:32px}
-    .gs figure{width:50%}
+    .tabs{width:auto;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap}.tabs li{width:50%;padding-right:14px}.tabs button{font-size:16px;padding:10px 0}.tabs button:before{width:22px}
+    #less{padding:18px 18px 22px}.le{min-height:0}.le h3{font-size:30px}.le h3 i{font-size:96px;margin-right:14px}
+    .gs figure{width:50%}.gs figcaption{font-size:18px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ball{-webkit-animation:none;animation:none}}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="in">
-  <a id="logo" href="#top"><svg width="32" height="32" viewBox="0 0 46 46" aria-hidden="true"><line x1="11" y1="37" x2="30" y2="9" stroke="#f2c14e" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="33" r="6" fill="#e5484d"/></svg>Motion<span>Cricket</span></a>
+  <a id="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#e4002b"/></svg>Motion<span>Cricket</span></a>
   <a class="l" href="#modes">Game modes</a><a class="l" href="#how">How to play</a><a class="l" href="#keys">Controls</a><a class="l" href="#gr">Stadiums</a><a class="l" href="#help">Help</a>
   <a class="btn big play" href="/play">Play</a>
 </div></nav>
 
-<header id="hero"><div class="in"><div id="say">
+<header id="hero"><div id="pic"></div><div class="in"><svg id="ball" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="bc"><circle cx="100" cy="100" r="100"/></clipPath></defs><circle cx="100" cy="100" r="100" fill="#e4002b"/><g clip-path="url(#bc)" fill="none" stroke="#fff" stroke-width="2.4" transform="rotate(24 100 100)"><path d="M84 -10 Q116 100 84 210 M104 -10 Q136 100 104 210"/><path stroke-width="2" d="M84.3 2.0h-8M110.3 2.0h8M87.7 16.0h-8M113.7 16.0h8M90.5 30.0h-8M116.5 30.0h8M92.9 44.0h-8M118.9 44.0h8M94.7 58.0h-8M120.7 58.0h8M96.0 72.0h-8M122.0 72.0h8M96.7 86.0h-8M122.7 86.0h8M97.0 100.0h-8M123.0 100.0h8M96.7 114.0h-8M122.7 114.0h8M96.0 128.0h-8M122.0 128.0h8M94.7 142.0h-8M120.7 142.0h8M92.9 156.0h-8M118.9 156.0h8M90.5 170.0h-8M116.5 170.0h8M87.7 184.0h-8M113.7 184.0h8M84.3 198.0h-8M110.3 198.0h8"/></g></svg><div id="say">
   <h1>Your phone<br>is the bat</h1>
   <p id="lead">A full 3D cricket game on your TV or computer. Swing your phone to hit the ball, then run in and bowl.</p>
   <div id="cta"><a class="btn big play" id="play" href="/play">Play on this screen</a><a class="btn b2" href="#how">Learn how to play</a><button class="btn b2 onl share" type="button">Share with a friend</button></div>
@@ -22207,11 +22220,11 @@ HOME_HTML = r"""<!DOCTYPE html>
         </ol>
         <p class="tip">If the bat ever points the wrong way, hold the phone upright and tap Re-calibrate. Grip it tight, and use a wrist strap if you have one.</p></div>
         <div class="v"><svg viewBox="0 0 360 300" aria-label="Phone held upright, back facing the big screen" role="img">
-          <rect x="16" y="60" width="126" height="84" rx="8" fill="#0b0f14" stroke="#e9eef2" stroke-width="4"/><rect x="24" y="68" width="110" height="68" fill="#1f6b41"/><path d="M64 136 L74 92 H84 L94 136Z" fill="#d8c08a"/><path d="M79 146 V164 M54 166 H104" stroke="#e9eef2" stroke-width="5" stroke-linecap="round"/>
-          <path d="M222 112 H162 M176 98 L160 112 L176 126" fill="none" stroke="#ffd54a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="238" y="42" width="26" height="150" rx="9" fill="#0b0f14" stroke="#e9eef2" stroke-width="4"/><rect x="258" y="54" width="5" height="126" fill="#ffd54a"/>
-          <path d="M340 236 L272 178" stroke="#36ab6f" stroke-width="34" stroke-linecap="round"/><circle cx="256" cy="150" r="21" fill="#f4f1e6"/><circle cx="257" cy="178" r="21" fill="#f4f1e6"/>
-          <text x="80" y="200" fill="#c3d5c9" font-size="17" text-anchor="middle">Big screen</text><text x="205" y="28" fill="#c3d5c9" font-size="17" text-anchor="middle">Back of the phone</text><path d="M214 34 L234 56" stroke="#c3d5c9" stroke-width="2"/><text x="312" y="82" fill="#c3d5c9" font-size="17" text-anchor="middle">Screen</text><text x="312" y="102" fill="#c3d5c9" font-size="17" text-anchor="middle">to you</text>
+          <rect x="16" y="60" width="126" height="84" fill="#111" stroke="#111" stroke-width="4"/><rect x="24" y="68" width="110" height="68" fill="#e6e6e9"/><path d="M64 136 L74 92 H84 L94 136Z" fill="#fff"/><path d="M79 146 V164 M54 166 H104" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          <path d="M222 112 H162 M176 98 L160 112 L176 126" fill="none" stroke="#e4002b" stroke-width="6"/>
+          <rect x="238" y="42" width="26" height="150" rx="6" fill="#111"/><rect x="258" y="54" width="5" height="126" fill="#fff"/>
+          <path d="M340 236 L272 178" stroke="#8a8a90" stroke-width="34" stroke-linecap="round"/><circle cx="256" cy="150" r="21" fill="#c9c9ce"/><circle cx="257" cy="178" r="21" fill="#c9c9ce"/>
+          <text x="80" y="200" fill="#111" font-size="17" text-anchor="middle">Big screen</text><text x="205" y="28" fill="#111" font-size="17" text-anchor="middle">Back of the phone</text><path d="M214 34 L234 56" stroke="#111" stroke-width="1"/><text x="312" y="82" fill="#111" font-size="17" text-anchor="middle">Screen</text><text x="312" y="102" fill="#111" font-size="17" text-anchor="middle">to you</text>
         </svg></div></div></div>
 
       <div class="le"><h3>Time the ball</h3><div class="two"><div class="t">
@@ -22222,8 +22235,8 @@ HOME_HTML = r"""<!DOCTYPE html>
           <li><b>In the middle:</b> full power, right where you aimed.</li>
         </ul>
         <p>Fast bowlers give you less time. Spinners give you more, but the ball turns after it bounces.</p>
-        <p class="tip">Try it: press Swing when the ball reaches the yellow line.</p></div>
-        <div class="v"><svg viewBox="0 0 360 250" aria-hidden="true"><rect width="360" height="250" rx="12" fill="#1f6b41"/><polygon points="150,20 210,20 290,250 70,250" fill="#cdb684"/><g stroke="#efe3c2" stroke-width="3"><line x1="172" y1="16" x2="172" y2="36"/><line x1="180" y1="16" x2="180" y2="36"/><line x1="188" y1="16" x2="188" y2="36"/></g><line x1="70" y1="206" x2="290" y2="206" stroke="#ffd54a" stroke-width="7"/><circle id="tb" cx="180" cy="30" r="4" fill="#d8323a"/></svg>
+        <p class="tip">Try it: press Swing when the ball reaches the black line.</p></div>
+        <div class="v"><svg viewBox="0 0 360 250" aria-hidden="true"><rect width="360" height="250" fill="#e6e6e9"/><polygon points="150,20 210,20 290,250 70,250" fill="#fff"/><g stroke="#111" stroke-width="3"><line x1="172" y1="16" x2="172" y2="36"/><line x1="180" y1="16" x2="180" y2="36"/><line x1="188" y1="16" x2="188" y2="36"/></g><line x1="70" y1="206" x2="290" y2="206" stroke="#111" stroke-width="6"/><circle id="tb" cx="180" cy="30" r="4" fill="#e4002b"/></svg>
           <button class="btn" id="tGo">Bowl a ball</button><div class="say" id="tSay" role="status"></div></div></div></div>
 
       <div class="le"><h3>Aim your shot</h3><div class="two"><div class="t">
@@ -22236,11 +22249,11 @@ HOME_HTML = r"""<!DOCTYPE html>
       <div class="le"><h3>Choose your power</h3>
         <p>How hard you swing decides how far the ball goes. Bigger shots need better timing.</p>
         <table class="pw">
-          <tr><td><b>Gentle tap</b><i style="width:16%;background:#8fb39d"></i></td><td>A block. Safe against a ball at the stumps.</td></tr>
-          <tr><td><b>Soft swing</b><i style="width:32%;background:#5fc98a"></i></td><td>A push for one. Keeps the score moving with little risk.</td></tr>
-          <tr><td><b>Medium swing</b><i style="width:50%;background:#b9d25a"></i></td><td>Two, or three if you find a gap.</td></tr>
-          <tr><td><b>Hard swing</b><i style="width:72%;background:#ffd54a"></i></td><td>Along the ground for four.</td></tr>
-          <tr><td><b>Full swing</b><i style="width:100%;background:#e5484d"></i></td><td>In the air for six. If the timing is off, you will probably be caught.</td></tr>
+          <tr><td><b>Gentle tap</b><i style="width:16%"></i></td><td>A block. Safe against a ball at the stumps.</td></tr>
+          <tr><td><b>Soft swing</b><i style="width:32%"></i></td><td>A push for one. Keeps the score moving with little risk.</td></tr>
+          <tr><td><b>Medium swing</b><i style="width:50%"></i></td><td>Two, or three if you find a gap.</td></tr>
+          <tr><td><b>Hard swing</b><i style="width:72%"></i></td><td>Along the ground for four.</td></tr>
+          <tr><td><b>Full swing</b><i style="width:100%;background:#e4002b"></i></td><td>In the air for six. If the timing is off, you will probably be caught.</td></tr>
         </table>
         <p class="tip" style="margin-top:16px">Big swings only going for ones? Raise Power in the phone settings.</p></div>
 
@@ -22295,7 +22308,7 @@ HOME_HTML = r"""<!DOCTYPE html>
   <p class="sub">The phone shows a button for everything you need. These are the keys if you play on a keyboard.</p>
   <div class="cols">
     <div><table><tr><th>Batting</th><th></th></tr>
-      <tr><td><kbd>B</kbd></td><td>Next ball</td></tr><tr><td><kbd>D</kbd></td><td>Straight drive</td></tr><tr><td><kbd>E</kbd> <kbd>W</kbd> <kbd>Q</kbd></td><td>Off drive, cover drive, cut</td></tr><tr><td><kbd>S</kbd> <kbd>A</kbd></td><td>On drive, flick</td></tr><tr><td><kbd>Z</kbd> <kbd>X</kbd></td><td>Pull or sweep, leg glance</td></tr><tr><td><kbd>Shift</kbd> + shot</td><td>Lift it for six</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr><tr><td><kbd>F</kbd></td><td>Run one more</td></tr><tr><td><kbd>F</kbd> <kbd>P</kbd></td><td>Same team: player 1 runs, player 2 runs</td></tr></table></div>
+      <tr><td><kbd>B</kbd></td><td>Next ball</td></tr><tr><td><kbd>S</kbd></td><td>Swing. Hold arrows to choose where:</td></tr><tr><td><kbd>Down</kbd></td><td>Straight</td></tr><tr><td><kbd>Right</kbd> <kbd>Down</kbd></td><td>Covers</td></tr><tr><td><kbd>Right</kbd></td><td>Cut</td></tr><tr><td><kbd>Right</kbd> <kbd>Up</kbd></td><td>Late cut</td></tr><tr><td><kbd>Left</kbd> <kbd>Down</kbd></td><td>On drive</td></tr><tr><td><kbd>Left</kbd></td><td>Pull or sweep</td></tr><tr><td><kbd>Left</kbd> <kbd>Up</kbd></td><td>Leg glance</td></tr><tr><td><kbd>Shift</kbd> <kbd>S</kbd></td><td>Hold Shift for a lofted shot</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr><tr><td><kbd>F</kbd></td><td>Run one more</td></tr><tr><td><kbd>F</kbd> <kbd>P</kbd></td><td>Same team: player 1 runs, player 2 runs</td></tr></table></div>
     <div><table><tr><th>Bowling</th><th></th></tr>
       <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Swing, in the run-up</td></tr><tr><td><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></td><td>Speed, in the run-up</td></tr><tr><td><kbd>O</kbd></td><td>Side of the wicket</td></tr><tr><td><kbd>P</kbd></td><td>Next field</td></tr><tr><td>Arrows or mouse</td><td>Move the circle</td></tr><tr><td>Arrows in the run-up</td><td>Bend the ball a little</td></tr><tr><td><kbd>B</kbd></td><td>Run in, then again to let go</td></tr><tr><td><kbd>F</kbd></td><td>Skip this over</td></tr><tr><td><kbd>J</kbd></td><td>Skip the innings</td></tr></table></div>
     <div><table><tr><th>Any time</th><th></th></tr>
@@ -22358,6 +22371,7 @@ HOME_HTML = r"""<!DOCTYPE html>
 
   /* ---- lessons ---- */
   var les = document.querySelectorAll(".le"), tabs = document.querySelectorAll("#tabs button"), at = 0;
+  each(".le>h3", function(t, k) { t.innerHTML = "<i>" + (k + 1) + "</i>" + t.innerHTML; });
   function show(n, move) {
     stopAll(); at = n;
     for (var k = 0; k < les.length; k++) { les[k].className = "le" + (k === n ? " on" : ""); tabs[k].className = k === n ? "on" : ""; tabs[k].setAttribute("aria-current", k === n ? "step" : "false"); }
@@ -22377,26 +22391,26 @@ HOME_HTML = r"""<!DOCTYPE html>
   function tick() {
     if (!run) return;
     var p = (now() - run) / T;
-    if (p > 1.2) { stopAll(); hits = 0; say("tSay", "#ff9a8f", "Missed it", "Press Swing when the ball is on the line."); return; }
+    if (p > 1.2) { stopAll(); hits = 0; say("tSay", "#111", "Missed it", "Press Swing when the ball is on the line."); return; }
     ballAt(p); requestAnimationFrame(tick);
   }
   $("tGo").onclick = function() {
     if (!run) { T = 950 + Math.random() * 450; run = now(); $("tSay").innerHTML = ""; this.innerHTML = "Swing!"; requestAnimationFrame(tick); return; }
     var d = Math.round(now() - run - T), a = Math.abs(d), ms = a + " ms " + (d < 0 ? "early" : "late"); stopAll();
     hits = a < 45 ? hits + 1 : 0;
-    if (a < 45) say("tSay", "#ffd54a", "Perfect!", hits > 1 ? hits + " in a row" : ms); else if (a < 110) say("tSay", "#7fe0a3", "Good hit", ms); else say("tSay", "#ff9a8f", d < 0 ? "Too early" : "Too late", ms);
+    if (a < 45) say("tSay", "#e4002b", "Perfect!", hits > 1 ? hits + " in a row" : ms); else if (a < 110) say("tSay", "#111", "Good hit", ms); else say("tSay", "#111", d < 0 ? "Too early" : "Too late", ms);
   };
 
   /* ---- shot wheel: 0 = straight, + = off side (right) ---- */
-  var SH = [["Cut", 112, 74, "Turn the back of the phone square to the right.", "Best against a short, wide ball.", "Q"], ["Cover drive", 74, 40, "Point it well to the right of the bowler.", "Good for a full ball outside off stump.", "W"], ["Off drive", 40, 13, "Point it a little to the right.", "Good for a full ball on off stump.", "E"], ["Straight", 13, -13, "Point it straight at the bowler.", "The safest way to hit a full ball at the stumps.", "D"], ["On drive", -13, -40, "Point it a little to the left.", "Good for a full ball on middle or leg stump.", "S"], ["Flick", -40, -70, "Turn your wrists and swing across to the left.", "Good for a ball at your pads.", "A"], ["Pull", -70, -106, "Sweep your arm across your body to the left.", "A pull against a short ball, a sweep against spin.", "Z"], ["Glance", -106, -146, "Turn it round behind you on the left.", "Lets a leg-side ball run away fine.", "X"]];
+  var SH = [["Cut", 112, 74, "Turn the back of the phone square to the right.", "Best against a short, wide ball.", "Right S"], ["Cover drive", 74, 40, "Point it well to the right of the bowler.", "Good for a full ball outside off stump.", "Right Down S"], ["Off drive", 40, 13, "Point it a little to the right.", "Good for a full ball on off stump.", ""], ["Straight", 13, -13, "Point it straight at the bowler.", "The safest way to hit a full ball at the stumps.", "Down S"], ["On drive", -13, -40, "Point it a little to the left.", "Good for a full ball on middle or leg stump.", "Left Down S"], ["Flick", -40, -70, "Turn your wrists and swing across to the left.", "Good for a ball at your pads.", ""], ["Pull", -70, -106, "Sweep your arm across your body to the left.", "A pull against a short ball, a sweep against spin.", "Left S"], ["Glance", -106, -146, "Turn it round behind you on the left.", "Lets a leg-side ball run away fine.", "Left Up S"]];
   var NS = "http://www.w3.org/2000/svg", W = $("wheel"), secs = [];
   function el(n, at, par) { var e = document.createElementNS(NS, n), k; for (k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
   function pt(a, r) { a *= Math.PI / 180; return [(180 + r * Math.sin(a)).toFixed(1), (180 - r * Math.cos(a)).toFixed(1)]; }
   function pick(n) {
     for (var k = 0; k < secs.length; k++) { secs[k].setAttribute("class", "sec" + (k === n ? " on" : "")); secs[k].setAttribute("aria-pressed", k === n ? "true" : "false"); }
-    var s = SH[n]; $("sInfo").innerHTML = '<h3 style="margin:18px 0 8px;font-size:32px;color:#ffd54a">' + s[0] + "</h3><p>" + s[3] + " " + s[4] + "</p><p>On a keyboard: <kbd>" + s[5] + "</kbd></p>";
+    var s = SH[n]; $("sInfo").innerHTML = '<h3>' + s[0] + "</h3><p>" + s[3] + " " + s[4] + "</p><p>" + (s[5] ? "On a keyboard: <kbd>" + s[5].split(" ").join("</kbd> <kbd>") + "</kbd>" : "With the phone only. The keyboard has the shots on either side of it.") + "</p>";
   }
-  el("circle", {cx:180, cy:180, r:176, fill:"#14452b"}, W);
+  el("circle", {cx:180, cy:180, r:176, fill:"#f7f7f8"}, W);
   for (i = 0; i < SH.length; i++) (function(n) {
     var s = SH[n], g = el("g", {"class":"sec", tabindex:0, role:"button", "aria-label":s[0]}, W), a = pt(s[1], 174), b = pt(s[2], 174), m = pt((s[1] + s[2]) / 2, 128), w = s[0].split(" "), k, t;
     el("path", {d:"M180 180 L" + a[0] + " " + a[1] + " A174 174 0 0 0 " + b[0] + " " + b[1] + "Z"}, g);
@@ -22404,20 +22418,20 @@ HOME_HTML = r"""<!DOCTYPE html>
     g.onclick = function() { pick(n); }; g.onkeydown = function(e) { if (e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); pick(n); } };
     secs.push(g);
   })(i);
-  el("rect", {x:172, y:130, width:16, height:60, rx:2, fill:"#d8c08a", "pointer-events":"none"}, W); el("circle", {cx:180, cy:180, r:9, fill:"#fff", stroke:"#0b2217", "stroke-width":3, "pointer-events":"none"}, W);
+  el("rect", {x:172, y:130, width:16, height:60, fill:"#c9c9ce", "pointer-events":"none"}, W); el("circle", {cx:180, cy:180, r:8, fill:"#111", "pointer-events":"none"}, W);
 
   /* ---- bowling meter: the same zones as in the game ---- */
   var mrun = null, MT = 1500;
   function mpos() { return (now() - mrun) / MT; }
   function mtick() {
     if (!mrun) return; var p = mpos();
-    if (p >= 1) { stopAll(); say("mSay", "#ff9a8f", "Loose ball", "You never let go, so it was easy to hit."); return; }
+    if (p >= 1) { stopAll(); say("mSay", "#111", "Loose ball", "You never let go, so it was easy to hit."); return; }
     $("mk").style.left = p * 100 + "%"; requestAnimationFrame(mtick);
   }
   $("mGo").onclick = function() {
     if (!mrun) { mrun = now(); $("mSay").innerHTML = ""; this.innerHTML = "Let go!"; requestAnimationFrame(mtick); return; }
     var p = mpos(); stopAll(); $("mk").style.left = Math.min(99, p * 100) + "%";
-    if (p > 0.936) say("mSay", "#ff9a8f", "No ball!", "One run, and a free hit for the batter."); else if (p >= 0.63 && p <= 0.79) say("mSay", "#ffd54a", Math.abs(p - 0.71) < 0.036 ? "Perfect release" : "Good release", "The ball lands where you aimed."); else say("mSay", "#ffd98a", p < 0.63 ? "Too early" : "Too late", "The ball drifts away from your target.");
+    if (p > 0.936) say("mSay", "#111", "No ball!", "One run, and a free hit for the batter."); else if (p >= 0.63 && p <= 0.79) say("mSay", "#e4002b", Math.abs(p - 0.71) < 0.036 ? "Perfect release" : "Good release", "The ball lands where you aimed."); else say("mSay", "#111", p < 0.63 ? "Too early" : "Too late", "The ball drifts away from your target.");
   };
   pick(3); show(0);
   /* TV remotes: OK on the page starts the game */
@@ -22970,11 +22984,11 @@ TV_HTML = r"""<!DOCTYPE html>
 <div id="help" class="panel">
   <b>Keyboard testing</b><br>
   B / Enter: bowl<br>
-  Swing direction keys (off to leg):<br>
-  Q cut &middot; W cover &middot; E off drive &middot; D straight<br>
-  S on drive &middot; A flick/pull &middot; Z pull/sweep &middot; X leg glance<br>
-  Hold Shift: lofted six &middot; Space: block<br>
-  C: change camera (broadcast / first person / sky) &middot; drag mouse or arrows: look around<br>
+  S: swing. Hold the arrows to choose where:<br>
+  Down straight &middot; Right + Down covers &middot; Right cut &middot; Right + Up late cut<br>
+  Left + Down on drive &middot; Left pull/sweep &middot; Left + Up or Up leg glance<br>
+  Hold Shift: lofted shot &middot; Space: block<br>
+  C: change camera (broadcast / first person / sky) &middot; drag mouse: look around<br>
   V: reset look &middot; K: commentary (voice + text / text only / off)<br>
   N: day / evening / night &middot; G: next stadium<br>
   Two players in one team: F runs with player 1, P with player 2, again to turn back<br>
@@ -23570,15 +23584,33 @@ loadThreeWithFallback(0, function(THREE) {
   /* ================= GROUNDS AND TIME OF DAY =================
      Everything that never moves is collected in a Batch and drawn as one mesh, so a whole stadium costs a handful of draws. */
   function Batch() { this.p = []; this.c = []; this.u = []; }
-  Batch.prototype.quad = function(a, b, c, d, color, uv) {           // corners anti-clockwise seen from the front
-    var q = [a, b, c, a, c, d], w = uv ? [0, 1, 2, 0, 2, 3] : null, i; tint2.set(color);
-    for (i = 0; i < 6; i++) { this.p.push(q[i][0], q[i][1], q[i][2]); this.c.push(tint2.r, tint2.g, tint2.b); if (uv) this.u.push(uv[w[i]][0], uv[w[i]][1]); else this.u.push(0, 0); }
+  Batch.prototype.quad = function(a, b, c, d, color, uv, sh) {       // corners anti-clockwise seen from the front; sh = how much light reaches each corner
+    var q = [a, b, c, a, c, d], w = [0, 1, 2, 0, 2, 3], i, s; tint2.set(color);
+    for (i = 0; i < 6; i++) { s = sh ? sh[w[i]] : 1; this.p.push(q[i][0], q[i][1], q[i][2]); this.c.push(tint2.r * s, tint2.g * s, tint2.b * s); if (uv) this.u.push(uv[w[i]][0], uv[w[i]][1]); else this.u.push(0, 0); }
   };
   Batch.prototype.box = function(w, h, d, x, y, z, ry, color) {
     var s = Math.sin(ry || 0), c = Math.cos(ry || 0), v = [], i, me = this;
     for (i = 0; i < 8; i++) { var px = (i & 1 ? 0.5 : -0.5) * w, py = (i & 2 ? 0.5 : -0.5) * h, pz = (i & 4 ? 0.5 : -0.5) * d; v.push([x + px * c + pz * s, y + py, z - px * s + pz * c]); }
     [[4, 5, 7, 6], [1, 0, 2, 3], [5, 1, 3, 7], [0, 4, 6, 2], [6, 7, 3, 2], [0, 1, 5, 4]].forEach(function(f) { me.quad(v[f[0]], v[f[1]], v[f[2]], v[f[3]], color); });
   };
+  /* a rounded shape: rings of [height, half width, half depth, colour] joined together */
+  Batch.prototype.rings = function(list, n) {
+    for (var k = 0; k < list.length - 1; k++) for (var i = 0; i < n; i++) {
+      var a = i / n * 6.2832, b = (i + 1) / n * 6.2832, L = list[k], U = list[k + 1];
+      this.quad([Math.sin(a) * L[1], L[0], Math.cos(a) * L[2]], [Math.sin(b) * L[1], L[0], Math.cos(b) * L[2]], [Math.sin(b) * U[1], U[0], Math.cos(b) * U[2]], [Math.sin(a) * U[1], U[0], Math.cos(a) * U[2]], L[3]);
+    }
+  };
+  /* corners that nearly face the same way share one normal, so curved walls and bodies look round and boxes stay sharp */
+  function roundOff(g) {
+    var P = g.attributes.position.array, N = g.attributes.normal.array, M = {}, O = new Float32Array(N.length), i, j, k, l, x, y, z, s;
+    for (i = 0; i < P.length; i += 3) { k = Math.round(P[i] * 50) + "," + Math.round(P[i + 1] * 50) + "," + Math.round(P[i + 2] * 50); (M[k] = M[k] || []).push(i); }
+    for (k in M) for (l = M[k], i = 0; i < l.length; i++) {
+      x = y = z = 0;
+      for (j = 0; j < l.length; j++) if (N[l[i]] * N[l[j]] + N[l[i] + 1] * N[l[j] + 1] + N[l[i] + 2] * N[l[j] + 2] > 0.45) { x += N[l[j]]; y += N[l[j] + 1]; z += N[l[j] + 2]; }
+      s = Math.sqrt(x * x + y * y + z * z) || 1; O[l[i]] = x / s; O[l[i] + 1] = y / s; O[l[i] + 2] = z / s;
+    }
+    g.attributes.normal.array.set(O); return g;
+  }
   Batch.prototype.geo = function() {
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(this.p), 3)); g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(this.c), 3));
@@ -23589,7 +23621,7 @@ loadThreeWithFallback(0, function(THREE) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
     var t = new THREE.CanvasTexture(c); if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
     if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    if (renderer.capabilities && renderer.capabilities.getMaxAnisotropy) t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (renderer.capabilities && renderer.capabilities.getMaxAnisotropy) t.anisotropy = Math.min(LOW ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
     return t;
   }
   function flat(cfg) { return new THREE.MeshLambertMaterial(cfg); }
@@ -23610,11 +23642,11 @@ loadThreeWithFallback(0, function(THREE) {
       decks:[{r:84, y:1.4, n:5, d:0.95, h:0.5}]}
   ];
   var TIMES = [
-    {l:"DAY", sky:[[0, "#1f6cd0"], [0.28, "#3d93ec"], [0.44, "#7fc4f5"], [0.5, "#c4e3f3"], [0.56, "#b9cfc3"], [1, "#7f9a86"]], fog:0xb4d9f0, hemi:[0xd4e8ff, 0x4a7a38, 1.1], sun:[0xffefc8, 2.5], at:[25, 45, 20], rim:[0xbfdcff, 0.25],
+    {l:"DAY", sky:[[0, "#1f6cd0"], [0.28, "#3d93ec"], [0.44, "#7fc4f5"], [0.5, "#c4e3f3"], [0.56, "#b9cfc3"], [1, "#7f9a86"]], fog:0xb4d9f0, air:[62, 470, 0.34], hemi:[0xd4e8ff, 0x4a7a38, 1.1], sun:[0xffefc8, 2.5], at:[25, 45, 20], rim:[0xbfdcff, 0.25],
       stand:1, back:1, cloud:0xffffff, shade:0.42, len:0.75},
-    {l:"EVENING", sky:[[0, "#26386f"], [0.24, "#5a5596"], [0.38, "#c56f76"], [0.46, "#f59a55"], [0.5, "#ffd08a"], [0.56, "#8d6a62"], [1, "#4d4a48"]], fog:0xe0a57c, hemi:[0xf3d6d8, 0x5f7342, 1.25], sun:[0xffbd7d, 2.6], at:[42, 20, 22], rim:[0x9fb2ff, 0.5],
+    {l:"EVENING", sky:[[0, "#26386f"], [0.24, "#5a5596"], [0.38, "#c56f76"], [0.46, "#f59a55"], [0.5, "#ffd08a"], [0.56, "#8d6a62"], [1, "#4d4a48"]], fog:0xe9a877, air:[48, 330, 0.5], hemi:[0xf3d6d8, 0x5f7342, 1.25], sun:[0xffbd7d, 2.6], at:[42, 20, 22], rim:[0x9fb2ff, 0.5],
       stand:0.86, back:0.8, cloud:0xffb08a, shade:0.4, len:1.9},
-    {l:"NIGHT", sky:[[0, "#02040c"], [0.25, "#071026"], [0.42, "#0f1d40"], [0.5, "#24345c"], [0.56, "#10182a"], [1, "#0a0f1a"]], fog:0x101b33, hemi:[0xaebfe8, 0x2c5a34, 0.8], sun:[0xf2f6ff, 1.9], at:[-22, 46, 20], rim:[0xcfe0ff, 0.95],
+    {l:"NIGHT", sky:[[0, "#02040c"], [0.25, "#071026"], [0.42, "#0f1d40"], [0.5, "#24345c"], [0.56, "#10182a"], [1, "#0a0f1a"]], fog:0x1d2c50, air:[55, 400, 0.42], hemi:[0xaebfe8, 0x2c5a34, 0.8], sun:[0xf2f6ff, 1.9], at:[-22, 46, 20], rim:[0xcfe0ff, 0.95],
       stand:0.6, back:0.5, cloud:0x2a3556, shade:0.3, len:1.15, night:true}
   ];
   var hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1), rimL = new THREE.DirectionalLight(0xffffff, 0.3);
@@ -23630,7 +23662,6 @@ loadThreeWithFallback(0, function(THREE) {
     x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
     function disc(px, py, rad, a, b) { r = x.createRadialGradient(px, py, 0, px, py, rad); r.addColorStop(0, a); r.addColorStop(0.25, b); r.addColorStop(1, b.replace(/[\d.]+\)$/, "0)")); x.fillStyle = r; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); }
     if (T.night) {
-      for (i = 0; i < 420; i++) { r = Math.random(); x.fillStyle = "rgba(255,255,255," + (0.25 + r * 0.7) + ")"; x.fillRect(Math.random() * 1024, Math.random() * 235, r > 0.9 ? 2 : 1, r > 0.9 ? 2 : 1); }
       disc(716, 176, 46, "rgba(220,230,255,.5)", "rgba(170,190,255,.16)");
       x.fillStyle = "#f3f1e2"; x.beginPath(); x.arc(716, 176, 7, 0, 7); x.fill(); x.fillStyle = "rgba(150,150,140,.35)"; x.beginPath(); x.arc(714, 174, 2, 0, 7); x.arc(719, 178, 1.5, 0, 7); x.fill();
     } else if (T.l === "EVENING") { disc(690, 236, 130, "rgba(255,236,170,1)", "rgba(255,170,90,.5)"); x.fillStyle = "#fff3c8"; x.beginPath(); x.arc(690, 236, 9, 0, 7); x.fill(); }
@@ -23655,7 +23686,7 @@ loadThreeWithFallback(0, function(THREE) {
 
   /* ---------- grass, square and pitch ---------- */
   var grassTex = canvasTex(LOW ? 1024 : 2048, LOW ? 1024 : 2048, function(x) { if (!LOW) x.scale(2, 2); });
-  function paintGrass(G) {
+  function paintGrass(G, T) {
     var x = grassTex.image.getContext("2d"), i, j, a = G.grass[0], b = G.grass[1];
     x.fillStyle = a; x.fillRect(0, 0, 1024, 1024); x.fillStyle = b;
     if (G.cut === "rings") for (i = 16; i > 0; i--) { x.fillStyle = i % 2 ? a : b; x.beginPath(); x.arc(512, 512, i * 32, 0, 7); x.fill(); }
@@ -23663,6 +23694,10 @@ loadThreeWithFallback(0, function(THREE) {
     if (G.cut === "check") { x.globalAlpha = 0.45; for (j = 0; j < 16; j += 2) { x.fillStyle = b; x.fillRect(0, j * 64, 1024, 64); } x.globalAlpha = 1; }
     for (j = 0; j < 20000; j++) { x.fillStyle = j % 3 ? "rgba(0,45,0,.10)" : "rgba(200,255,150,.08)"; x.fillRect(Math.random() * 1024, Math.random() * 1024, 1 + Math.random() * 2, 2 + Math.random() * 4); }
     var g = x.createRadialGradient(512, 512, 330, 512, 512, 512); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,25,0,.30)"); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+    if (!T.night && G.roof !== "house") {                  // never as far as the pitch
+      var D = G.decks[G.decks.length - 1], h = D.y + D.n * D.h + 6, fl = Math.sqrt(T.at[0] * T.at[0] + T.at[2] * T.at[2]), m = 512 / (CK.BOUNDARY + 13), far = Math.min(50, h * fl / T.at[1]) * m, cx = 512 - T.at[0] / fl * far, cz = 512 - T.at[2] / fl * far;
+      for (i = 0; i < 6; i++) { x.fillStyle = "rgba(8,22,40,.085)"; x.beginPath(); x.rect(0, 0, 1024, 1024); x.arc(cx, cz, 83 * m + (i - 2.5) * 5, 0, 6.2832, true); x.fill(); }
+    }
     grassTex.needsUpdate = true;
   }
   /* blades of grass close up, patches further away and slow cloud shadows, all from one small texture (red = blades, green = soft blotches) */
@@ -23685,7 +23720,7 @@ loadThreeWithFallback(0, function(THREE) {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
   /* tiny blades of real grass, 2 to 5 cm high. One patch that travels with the camera: the graphics card wraps each blade round, so it never runs out.
      They take their colour from the painted grass under them, and there are none on the pitch. */
-  var BLADES = LOW ? 14000 : 60000, bladeT = {value:0}, bladeSets = [];
+  var BLADES = LOW ? 9000 : 60000, bladeT = {value:0}, bladeSets = [];
   function bladeMat(size, big, inner) {                    // size = width of the patch, big = how much larger its blades are, inner = none closer than this
     var U = {bF:{value:new THREE.Vector3(0, 0, 0)}, bOn:{value:1}, bS:{value:new THREE.Vector3(size, big, inner)}}, m = flat({color:0xffffff, map:grassTex});
     m.onBeforeCompile = function(sh) {
@@ -23723,14 +23758,16 @@ loadThreeWithFallback(0, function(THREE) {
     var i, r, g;
     for (i = 0; i < 26000; i++) { r = Math.random(); x.fillStyle = r < 0.55 ? "rgba(12,60,8,.20)" : r < 0.9 ? "rgba(190,235,120,.16)" : "rgba(235,220,150,.14)"; x.fillRect(Math.random() * 1024, Math.random() * 1024, 1.5, 3 + Math.random() * 6); }
     for (i = -3; i <= 3; i++) if (i) { x.fillStyle = "rgba(222,205,140," + (0.2 - Math.abs(i) * 0.035) + ")"; x.fillRect(512 + i * 104 - 46, 170, 92, 684); }
+    x.clearRect(466, 165, 92, 694);
     x.globalCompositeOperation = "destination-in"; g = x.createRadialGradient(512, 512, 300, 512, 512, 510); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
   })}), 0, 0.006, 0, null, false);
   square.rotation.x = -Math.PI / 2; square.receiveShadow = !LOW; square.renderOrder = -1;
-  var pitch = mesh(box(3.05, 0.02, 23), flat({map:canvasTex(256, 1024, function(p) {
-    var i, k, px, py, g; p.fillStyle = "#d6ba84"; p.fillRect(0, 0, 256, 1024);
-    for (i = 0; i < 9000; i++) { p.fillStyle = i % 2 ? "rgba(90,60,20,.09)" : "rgba(255,242,205,.11)"; p.fillRect(Math.random() * 256, Math.random() * 1024, 1 + Math.random() * 4, 1 + Math.random() * 3); }
+  var pitch = mesh(box(3.05, 0.02, 23), flat({map:canvasTex(512, 2048, function(p) {
+    var i, k, px, py, g; p.scale(2, 2); p.fillStyle = "#d6ba84"; p.fillRect(0, 0, 256, 1024);
+    for (i = 0; i < 60; i++) { px = Math.random() * 256; py = Math.random() * 1024; k = 24 + Math.random() * 60; g = p.createRadialGradient(px, py, 0, px, py, k); g.addColorStop(0, i % 2 ? "rgba(120,86,40,.11)" : "rgba(255,240,200,.13)"); g.addColorStop(1, "rgba(160,120,70,0)"); p.fillStyle = g; p.fillRect(px - k, py - k, k * 2, k * 2); }
+    for (i = 0; i < 16000; i++) { p.fillStyle = i % 2 ? "rgba(90,60,20,.10)" : "rgba(255,242,205,.12)"; p.fillRect(Math.random() * 256, Math.random() * 1024, 0.5 + Math.random() * 1.2, 0.5 + Math.random() * 1.6); }
     for (i = 0; i < 2; i++) for (k = 0; k < 5; k++) { px = 70 + Math.random() * 116; py = i ? 60 + Math.random() * 70 : 894 + Math.random() * 70; g = p.createRadialGradient(px, py, 2, px, py, 46); g.addColorStop(0, "rgba(105,72,34,.30)"); g.addColorStop(1, "rgba(105,72,34,0)"); p.fillStyle = g; p.fillRect(0, py - 50, 256, 100); }
-    p.strokeStyle = "rgba(80,52,22,.30)"; p.lineWidth = 1;
+    p.strokeStyle = "rgba(80,52,22,.26)"; p.lineWidth = 0.6;
     for (i = 0; i < 34; i++) { px = Math.random() * 256; py = 150 + Math.random() * 720; p.beginPath(); p.moveTo(px, py); for (k = 0; k < 5; k++) { px += Math.random() * 22 - 11; py += 6 + Math.random() * 16; p.lineTo(px, py); } p.stroke(); }
     g = p.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, "rgba(90,130,50,.35)"); g.addColorStop(0.09, "rgba(90,130,50,0)"); g.addColorStop(0.91, "rgba(90,130,50,0)"); g.addColorStop(1, "rgba(90,130,50,.35)"); p.fillStyle = g; p.fillRect(0, 0, 256, 1024);
   })}), 0, 0, 0, null, false);
@@ -23760,23 +23797,61 @@ loadThreeWithFallback(0, function(THREE) {
     for (var i = 0; i < 8; i++) { var ax = (i % 4) * 256, ay = i < 4 ? 0 : 128; x.fillStyle = ADS[i][1]; x.fillRect(ax, ay, 256, 128); x.fillStyle = ADS[i][2]; x.font = "bold 50px Arial Narrow, Arial, sans-serif"; x.fillText(ADS[i][0], ax + 128, ay + 68, 236); }
   }, true);
   var adMat = new THREE.MeshBasicMaterial({map:adTex}), wallMat = flat({vertexColors:true, side:THREE.DoubleSide}), lampMat = new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide});
-  var fansA = canvasTex(2048, 512, function(x) { x.scale(2, 2); }, true), fansB = canvasTex(2048, 512, function(x) { x.scale(2, 2); }, true), fansMat = flat({map:fansA, side:THREE.DoubleSide});
+  var fansA = canvasTex(2048, 512, function(x) { x.scale(2, 2); }, true), fansB = canvasTex(2048, 512, function(x) { x.scale(2, 2); }, true), fansMat = flat({map:fansA, vertexColors:true, side:THREE.DoubleSide});
+  /* rows of lit rooms between the decks, flags, and the air itself */
+  var roomTex = canvasTex(512, 64, function(x) {
+    var i, k, g; for (i = 0; i < 16; i++) {
+      g = x.createLinearGradient(0, 0, 0, 64); k = (i * 7) % 5; g.addColorStop(0, k ? "#ffe2ac" : "#5b6b7e"); g.addColorStop(0.35, k ? "#b98f5c" : "#3b4859"); g.addColorStop(1, "#1a1d24"); x.fillStyle = g; x.fillRect(i * 32, 0, 32, 64);
+      x.fillStyle = "rgba(20,20,26,.75)"; for (k = 0; k < 2; k++) { var hx = i * 32 + 7 + k * 14 + (i * 5) % 6, hy = 34 + (i * 3 + k * 5) % 8; x.beginPath(); x.arc(hx, hy, 4, 0, 7); x.fill(); x.beginPath(); x.arc(hx, hy + 15, 8, 0, 7); x.fill(); }
+      x.fillStyle = "#2a2f38"; x.fillRect(i * 32, 0, 2, 64);
+    }
+    x.fillStyle = "#2a2f38"; x.fillRect(0, 0, 512, 4); x.fillRect(0, 56, 512, 8); x.fillStyle = "rgba(255,255,255,.10)"; x.fillRect(0, 12, 512, 2);
+  }, true), roomMat = new THREE.MeshBasicMaterial({map:roomTex, side:THREE.DoubleSide});
+  var flagTex = canvasTex(256, 64, function() {}), flagMat = flat({map:flagTex, side:THREE.DoubleSide});
+  flagMat.onBeforeCompile = function(sh) {
+    sh.uniforms.bT = bladeT;
+    sh.vertexShader = "uniform float bT;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nfloat fw = fract(uv.x * 4.0 + 0.0001); transformed.y += sin(fw * 5.0 - bT * 5.0 + position.x) * fw * 0.22 - fw * 0.18; transformed.xz *= 1.0 + sin(fw * 6.0 - bT * 6.0 + position.z) * fw * 0.004;");
+  };
+  var hazeTex = canvasTex(4, 128, function(x) { var g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.45, "rgba(255,255,255,.28)"); g.addColorStop(1, "rgba(255,255,255,1)"); x.fillStyle = g; x.fillRect(0, 0, 4, 128); });
+  var haze = new THREE.Mesh(new THREE.CylinderGeometry(82.4, 82.4, 26, 48, 1, true), new THREE.MeshBasicMaterial({map:hazeTex, transparent:true, opacity:0.4, side:THREE.BackSide, fog:false, depthWrite:false}));
+  haze.position.y = 13; haze.renderOrder = 2; scene.add(haze);
+  var beamTex = canvasTex(64, 128, function(x) { var d = x.createImageData(64, 128), i, k, e, o; for (k = 0; k < 128; k++) for (i = 0; i < 64; i++) { e = 1 - Math.abs(i - 31.5) / 32; o = (k * 64 + i) * 4; d.data[o] = d.data[o + 1] = d.data[o + 2] = 255; d.data[o + 3] = 255 * e * e * (3 - 2 * e) * Math.pow(1 - k / 128, 1.6); } x.putImageData(d, 0, 0); });
+  var beamMat = new THREE.MeshBasicMaterial({map:beamTex, transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, depthWrite:false, fog:false, toneMapped:false});
   var backTex = canvasTex(4096, 512, function(x) { x.scale(2, 2); }), backdrop = new THREE.Mesh(new THREE.CylinderGeometry(330, 330, 120, 48, 1, true), new THREE.MeshBasicMaterial({map:backTex, transparent:true, side:THREE.BackSide, fog:false, depthWrite:false, toneMapped:false}));
   backdrop.position.y = 52; backdrop.renderOrder = -9; scene.add(backdrop);
+  /* shirts: mostly the two teams, in groups, never two quite the same shade */
+  var fanPal = ["#1565c0", "#f2b705"], FAN_ODD = ["#e9e6df", "#d8d5cf", "#2b3340", "#47505e", "#8a3b34", "#3f5f86", "#8d8376", "#b9b2a6"];
+  function fanCol(t, side) {
+    var q = Math.random(), k = 0.62 + Math.random() * 0.5; t.set(q < 0.58 ? fanPal[side] : q < 0.68 ? fanPal[1 - side] : FAN_ODD[Math.floor(Math.random() * FAN_ODD.length)]);
+    q = (t.r + t.g + t.b) / 3; t.r += (q - t.r) * 0.18; t.g += (q - t.g) * 0.18; t.b += (q - t.b) * 0.18; t.r = Math.min(1, t.r * k); t.g = Math.min(1, t.g * k); t.b = Math.min(1, t.b * k); return t;
+  }
   function paintFans(G, c1, c2) {                         // 85 seats x 16 rows; a second picture has them on their feet
-    var pal = [c1, c1, c1, c2, c2, "#f4f4f4", "#e8e8e8", "#263238", "#c62828", "#f2b705", "#1565c0", "#ef6c00", "#6d4c41"], skins = ["#f0c39c", "#c98f62", "#8d5a38", "#5c3a24"], A = fansA.image.getContext("2d"), B = fansB.image.getContext("2d"), r, c;
-    [A, B].forEach(function(x) { x.fillStyle = G.seat; x.fillRect(0, 0, 1024, 256); for (r = 0; r < 16; r++) { x.fillStyle = "rgba(0,0,0,.34)"; x.fillRect(0, r * 16 + 12, 1024, 4); } });
+    var skins = ["#d9a985", "#b57f55", "#83543a", "#573826"], hair = ["#17110d", "#2a1c12", "#3d2a1a", "#0e0e12"], A = fansA.image.getContext("2d"), B = fansB.image.getContext("2d"), r, c; fanPal = [c1, c2];
+    [A, B].forEach(function(x) {
+      for (r = 0; r < 16; r++) {
+        var y = r * 16, g = x.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, "rgba(0,0,0,.25)"); g.addColorStop(0.6, "rgba(0,0,0,.45)"); g.addColorStop(1, "rgba(0,0,0,.72)");
+        x.fillStyle = G.seat; x.fillRect(0, y, 1024, 16); x.fillStyle = g; x.fillRect(0, y, 1024, 16);
+      }
+    });
     for (r = 0; r < 16; r++) for (c = 0; c < 85; c++) {
-      if (c % 28 === 0) { [A, B].forEach(function(x) { x.fillStyle = "#8b919c"; x.fillRect(c * 12, r * 16, 11, 16); }); continue; }
-      if (Math.random() < 0.1) continue;
-      var px = c * 12 + 2 + Math.random() * 2, py = r * 16 + 5 + Math.random() * 1.5, col = pal[Math.floor(Math.random() * pal.length)], sk = skins[Math.floor(Math.random() * 4)], up = Math.random() < 0.75 ? 3 : 0;
+      if (c % 28 === 0) { [A, B].forEach(function(x) { x.fillStyle = "#6d727b"; x.fillRect(c * 12, r * 16, 11, 16); x.fillStyle = "#9a9fa8"; x.fillRect(c * 12, r * 16 + 2, 11, 3); x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(c * 12, r * 16 + 12, 11, 4); }); continue; }
+      if (Math.random() < 0.07) continue;
+      var side = Math.sin(c * 0.11 + Math.sin(r * 0.5)) > 0.35 ? 1 : 0, px = c * 12 + 6 + Math.random() * 3 - 1.5, py = r * 16 + 6.5 + Math.random() * 2.4, s = 0.9 + Math.random() * 0.2, col = "#" + fanCol(tint2, side).getHexString(), sk = skins[Math.floor(Math.random() * 4)], hr = hair[Math.floor(Math.random() * 4)], up = Math.random() < 0.75 ? 3 : 0, cap = Math.random() < 0.16, ln = Math.random() * 1.6 - 0.8;
       [A, B].forEach(function(x, k) {
-        var y = py - k * up; x.fillStyle = col; x.fillRect(px, y, 8, 9); x.fillStyle = sk; x.beginPath(); x.arc(px + 4, y - 1.5, 2.9, 0, 7); x.fill();
-        if (k && up) { x.fillRect(px - 1, y - 5, 2, 7); x.fillRect(px + 7, y - 5, 2, 7); } x.fillStyle = "rgba(20,12,8,.8)"; x.fillRect(px + 1.5, y - 4.4, 5, 2);
+        var y = py - k * up; x.lineCap = "round";
+        if (k && up) { x.strokeStyle = sk; x.lineWidth = 1.7; x.beginPath(); x.moveTo(px - 4, y + 2); x.lineTo(px - 4.6 + ln, y - 6); x.moveTo(px + 4, y + 2); x.lineTo(px + 4.6 + ln, y - 6); x.stroke(); }
+        x.fillStyle = col; x.beginPath(); x.moveTo(px - 5 * s, y + 11); x.quadraticCurveTo(px - 5.6 * s, y + 1.2, px - 1.8, y + 0.6); x.lineTo(px + 1.8, y + 0.6); x.quadraticCurveTo(px + 5.6 * s, y + 1.2, px + 5 * s, y + 11); x.fill();
+        x.fillStyle = "rgba(0,0,0,.20)"; x.beginPath(); x.moveTo(px + 1.5, y + 1); x.quadraticCurveTo(px + 5.6 * s, y + 1.4, px + 5 * s, y + 11); x.lineTo(px + 1.5, y + 11); x.fill();
+        x.fillStyle = sk; x.beginPath(); x.arc(px + ln * 0.5, y - 1.8, 2.5 * s, 0, 7); x.fill();
+        x.fillStyle = cap ? col : hr; x.beginPath(); x.arc(px + ln * 0.5, y - 2.5, 2.6 * s, Math.PI, 0); x.fill();
       });
     }
     fansA.needsUpdate = fansB.needsUpdate = true;
+    var f = flagTex.image.getContext("2d");
+    for (c = 0; c < 4; c++) { f.fillStyle = [c1, c2, "#f2f0ea", c1][c]; f.fillRect(c * 64, 0, 64, 64); f.fillStyle = [c2, "#f2f0ea", c1, "#f2f0ea"][c]; if (c % 2) f.fillRect(c * 64, 22, 64, 20); else { f.beginPath(); f.arc(c * 64 + 32, 32, 13, 0, 7); f.fill(); } }
+    flagTex.needsUpdate = true;
   }
+  function dressCrowd() { for (var i = 0; i < crowd.length; i++) { for (var q = 0; q < crowd[i].seats.length; q++) crowd[i].m.setColorAt(q, fanCol(tint, Math.sin(crowd[i].seats[q].a * 15) > 0.35 ? 1 : 0)); crowd[i].m.instanceColor.needsUpdate = true; } }
   function paintBack(kind, T) {
     var x = backTex.image.getContext("2d"), i, k, w, h, px, base = 228, n = T.night, ev = T.l === "EVENING"; x.clearRect(0, 0, 2048, 256);
     function ridge(y, amp, f, col, ph) { x.fillStyle = col; x.beginPath(); x.moveTo(0, 256); for (i = 0; i <= 2048; i += 8) { var a = i / 2048 * Math.PI * 2; x.lineTo(i, y - amp * (0.5 + 0.28 * Math.sin(a * f + ph) + 0.16 * Math.sin(a * f * 2 + ph * 2) + 0.1 * Math.sin(a * f * 5 + ph))); } x.lineTo(2048, 256); x.fill(); }
@@ -23825,19 +23900,34 @@ loadThreeWithFallback(0, function(THREE) {
   var SLICES = 24, crowd = [], dummy = new THREE.Object3D(), tint = new THREE.Color(), venue = null, glowTex = canvasTex(64, 64, function(x) {
     var g = x.createRadialGradient(32, 32, 1, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.18, "rgba(255,252,235,.75)"); g.addColorStop(0.45, "rgba(235,240,255,.18)"); g.addColorStop(1, "rgba(220,230,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   });
+  var sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(128, 128, function(x) { var g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,226,160,.95)"); g.addColorStop(0.2, "rgba(255,186,104,.5)"); g.addColorStop(0.55, "rgba(255,140,70,.14)"); g.addColorStop(1, "rgba(255,120,60,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }), transparent:true, opacity:0.62, blending:THREE.AdditiveBlending, depthWrite:false, fog:false, toneMapped:false}));
+  sunGlow.position.set(37, 21, -71); sunGlow.scale.set(130, 84, 1); sunGlow.renderOrder = 3; scene.add(sunGlow);
+  var motes = (function() { var l = [], i; for (i = 0; i < (LOW ? 90 : 200); i++) l.push(Math.random() * 44 - 22, 0.4 + Math.random() * 7, Math.random() * 44 - 22); var m = dots(l, 0.07, 0.5); m.frustumCulled = false; scene.add(m); return m; })();
+  var starSky = new THREE.Group(); scene.add(starSky);                  // soft round stars, three sizes
+  [[260, 2.6, 0.5], [120, 4, 0.75], [34, 6.5, 0.95]].forEach(function(s) { var l = [], i, a, e; for (i = 0; i < s[0]; i++) { a = Math.random() * 6.2832; e = 0.1 + Math.random() * 1.3; l.push(Math.sin(a) * Math.cos(e) * 470, Math.sin(e) * 470, Math.cos(a) * Math.cos(e) * 470); } var m = dots(l, s[1], s[2]); m.frustumCulled = false; m.renderOrder = -9.5; starSky.add(m); });
+  function moveAir(time) { motes.rotation.y = time * 0.012; motes.position.set(Math.sin(time * 0.11) * 1.5, Math.sin(time * 0.23) * 0.5, 0); }
   function dots(list, size, op) {
     var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(list), 3));
     return new THREE.Points(g, new THREE.PointsMaterial({map:glowTex, size:size, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false, fog:false, toneMapped:false}));
   }
   function buildGround(G) {
-    var root = new THREE.Group(), W = new Batch(), F = new Batch(), A = new Batch(), L = new Batch(), N = 96, i, j, k, glow = [], phones = [], seats = [], topY = 0, topR = 0, w = Math.PI * 2 / N;
+    var root = new THREE.Group(), W = new Batch(), F = new Batch(), A = new Batch(), L = new Batch(), R = new Batch(), K = new Batch(), Q = new Batch(), N = 96, i, j, k, glow = [], phones = [], seats = [], topY = 0, topR = 0, w = Math.PI * 2 / N;
     if (venue) { scene.remove(venue.g); venue.g.traverse(function(o) { if (o.geometry) o.geometry.dispose(); }); }
     crowd.length = 0;
     function at(a, r, y) { return [Math.sin(a) * r, y, Math.cos(a) * r]; }
     function isOpen(a) { var d = a * 180 / Math.PI; return (G.open || []).some(function(o) { return (d > o[0] && d < o[1]) || (d - 360 > o[0] && d - 360 < o[1]); }); }
-    function ring(a0, a1, r0, y0, r1, y1, c) { W.quad(at(a0, r0, y0), at(a1, r0, y0), at(a1, r1, y1), at(a0, r1, y1), c); }      // faces the middle
+    function ring(a0, a1, r0, y0, r1, y1, c, s0, s1) { W.quad(at(a0, r0, y0), at(a1, r0, y0), at(a1, r1, y1), at(a0, r1, y1), c, null, s0 ? [s0, s0, s1, s1] : null); }      // faces the middle
     /* advertising boards */
     for (i = 0; i < 72; i++) { var a = i / 72 * 6.2832, b = (i + 1) / 72 * 6.2832, u = (i % 4) / 4, v = i % 8 < 4 ? 0.5 : 0, q = CK.BOUNDARY + 4; A.quad(at(b, q, 0.02), at(a, q, 0.02), at(a, q - 0.12, 1.1), at(b, q - 0.12, 1.1), 0xffffff, [[u, v], [u + 0.25, v], [u + 0.25, v + 0.5], [u, v + 0.5]]); }
+    /* a flag on a stick: six strips, so it can wave */
+    function flag(a, r0, y, fw, fh, n) {
+      var k, m = fw / r0 / 6, u = n % 4 / 4; W.box(0.07, fh + 1.5, 0.07, Math.sin(a) * r0, y + fh / 2 - 0.5, Math.cos(a) * r0, a, 0xc9ccd2);
+      for (k = 0; k < 6; k++) K.quad(at(a + k * m, r0, y), at(a + (k + 1) * m, r0, y), at(a + (k + 1) * m, r0, y + fh), at(a + k * m, r0, y + fh), 0xffffff, [[u + k * 0.0413, 0], [u + (k + 1) * 0.0413, 0], [u + (k + 1) * 0.0413, 1], [u + k * 0.0413, 1]]);
+    }
+    /* a soft shaft of light from a lamp down to the grass */
+    function beam(a, r0, y0, r1, w0, w1) {
+      for (var k = 0; k < 8; k++) { var u = k / 8, v = (k + 1) / 8, p = function(t, r, y, ww) { var c = at(a, r, y), o = (t - 0.5) * ww; return [c[0] + Math.cos(a) * o, c[1], c[2] - Math.sin(a) * o]; }; Q.quad(p(u, r1, 0.5, w1), p(v, r1, 0.5, w1), p(v, r0, y0, w0), p(u, r0, y0, w0), 0xffffff, [[u, 0], [v, 0], [v, 1], [u, 1]]); }
+    }
     for (i = 0; i < N; i++) {
       var a0 = i * w, a1 = a0 + w, mid = a0 + w / 2, open = isOpen(mid);
       if (open) {
@@ -23847,10 +23937,14 @@ loadThreeWithFallback(0, function(THREE) {
       }
       for (j = 0; j < G.decks.length; j++) {
         var D = G.decks[j], r1 = D.r + D.n * D.d, y1 = D.y + D.n * D.h, u0 = i * 512 / 85 / 8, u1 = u0 + 512 / 85 / 8; u0 = i * 0.1667; u1 = u0 + 0.1667;
-        F.quad(at(a1, D.r, D.y), at(a0, D.r, D.y), at(a0, r1, y1), at(a1, r1, y1), 0xffffff, [[u1, 0], [u0, 0], [u0, D.n / 16], [u1, D.n / 16]]);
-        ring(a0, a1, D.r, D.y - (j ? 1.9 : 1.6), D.r, D.y + 0.75, j ? G.band : G.wall);
-        if (j) { ring(a1, a0, D.r, D.y - 1.9, r1, D.y - 1.2, 0x5b6474); ring(a0, a1, D.r + 0.6, D.y - 3.6, D.r + 0.6, D.y - 1.9, i % 3 ? 0x2b3a52 : G.wall); }        // the shadowed underside and a row of glass boxes
-        ring(a0, a1, r1, y1, r1, y1 + 1.4, G.wall);
+        F.quad(at(a1, D.r, D.y), at(a0, D.r, D.y), at(a0, r1, y1), at(a1, r1, y1), 0xffffff, [[u1, 0], [u0, 0], [u0, D.n / 16], [u1, D.n / 16]], G.roof === "house" || G.roof === "arches" ? [1, 1, 0.72, 0.72] : [1, 1, 0.4, 0.4]);      // darker under the deck above
+        if (j) {                                            // concrete lip, coloured strip, glass rail, the shadowed underside and a row of lit rooms
+          ring(a0, a1, D.r, D.y - 1.9, D.r - 0.05, D.y - 1.35, G.wall, 0.42, 0.62); ring(a0, a1, D.r - 0.12, D.y - 1.35, D.r - 0.2, D.y - 0.35, G.band, 0.5, 0.95); ring(a0, a1, D.r - 0.2, D.y - 0.35, D.r - 0.05, D.y - 0.25, 0xffffff, 0.9, 0.9);
+          ring(a0, a1, D.r - 0.05, D.y - 0.25, D.r, D.y + 0.68, 0x8fa4b4, 0.42, 0.72); ring(a0, a1, D.r - 0.03, D.y + 0.68, D.r - 0.03, D.y + 0.76, 0xe8edf2);
+          ring(a1, a0, D.r, D.y - 1.9, r1, D.y - 1.2, 0x5b6474, 0.55, 0.2); k = (D.r + 0.6) * w / 5.8; R.quad(at(a0, D.r + 0.6, D.y - 3.6), at(a1, D.r + 0.6, D.y - 3.6), at(a1, D.r + 0.6, D.y - 1.9), at(a0, D.r + 0.6, D.y - 1.9), 0xffffff, [[i / 4, 0], [(i + 1) / 4, 0], [(i + 1) / 4, 1], [i / 4, 1]]);
+        } else { ring(a0, a1, D.r, D.y - 1.6, D.r, D.y + 0.5, G.wall, 0.5, 0.85); ring(a0, a1, D.r - 0.06, D.y + 0.5, D.r - 0.06, D.y + 0.75, G.band, 0.8, 1); }
+        ring(a0, a1, r1, y1, r1, y1 + 1.4, G.wall, 0.35, 0.5);
+        if ((i * 5 + j * 3) % 11 === 0) { row = 1 + Math.floor(Math.random() * (D.n - 3)); flag(a0, D.r + row * D.d, D.y + row * D.h + 1.9, 2.3, 1.45, i + j); }
         for (k = 0; k < (LOW ? 10 : 18) / G.decks.length; k++) { var row = Math.floor(Math.random() * D.n); seats.push([a0 + Math.random() * w, D.r + (row + 0.35) * D.d, D.y + (row + 0.35) * D.h + 0.34]); }
         if (Math.random() < 0.9) { row = Math.random() * D.n; var ph = at(mid, D.r + row * D.d - 0.3, D.y + row * D.h + 1); phones.push(ph[0], ph[1], ph[2]); row = Math.random() * D.n; ph = at(a0, D.r + row * D.d - 0.3, D.y + row * D.h + 1); phones.push(ph[0], ph[1], ph[2]); }
         topY = y1 + 1.4; topR = r1;
@@ -23858,8 +23952,8 @@ loadThreeWithFallback(0, function(THREE) {
       ring(a1, a0, topR + 1, 0, topR + 1, topY, G.wall);
       var hi = topY + 5, inR = G.decks[G.decks.length - 1].r + 1;
       if (G.roof === "ring") {
-        W.quad(at(a0, inR, hi), at(a1, inR, hi), at(a1, topR + 6, hi + 2.2), at(a0, topR + 6, hi + 2.2), i % 2 ? 0xe7ebf1 : 0xd3d9e3); ring(a0, a1, inR, hi - 0.9, inR, hi + 0.15, G.band); if (i % 4 === 0) W.box(0.5, 6.5, 0.5, Math.sin(a0) * topR, topY + 2.4, Math.cos(a0) * topR, a0, 0x9aa3b2);
-        if (G.lamps === "ring") { L.quad(at(a0 + w * 0.15, inR - 0.1, hi - 1.7), at(a1 - w * 0.15, inR - 0.1, hi - 1.7), at(a1 - w * 0.15, inR + 0.1, hi - 0.8), at(a0 + w * 0.15, inR + 0.1, hi - 0.8), 0xffffff); if (i % 3 === 1) { ph = at(mid, inR - 0.6, hi - 1.2); glow.push(ph[0], ph[1], ph[2]); } }
+        W.quad(at(a0, inR, hi), at(a1, inR, hi), at(a1, topR + 6, hi + 2.2), at(a0, topR + 6, hi + 2.2), 0xdfe4ec, null, [0.95, 0.95, 0.6, 0.6]); ring(a0, a1, inR, hi - 0.75, inR - 0.1, hi + 0.15, G.band, 0.6, 1); if (i % 6 === 2) flag(a0, inR + 0.5, hi + 1.6, 3, 1.8, i / 6); if (i % 4 === 0) W.box(0.5, 6.5, 0.5, Math.sin(a0) * topR, topY + 2.4, Math.cos(a0) * topR, a0, 0x9aa3b2);
+        if (G.lamps === "ring") { L.quad(at(a0 + w * 0.15, inR - 0.1, hi - 1.7), at(a1 - w * 0.15, inR - 0.1, hi - 1.7), at(a1 - w * 0.15, inR + 0.1, hi - 0.8), at(a0 + w * 0.15, inR + 0.1, hi - 0.8), 0xffffff); if (i % 3 === 1) { ph = at(mid, inR - 0.6, hi - 1.2); glow.push(ph[0], ph[1], ph[2]); } if (i % 12 === 4) beam(mid, inR - 1, hi - 1.2, 46, 3, 30); }
       } else if (G.roof === "sails") {
         if (i % 6 === 0) { var m = a0 + 3 * w, e = a0 + 6 * w, t = at(m, topR - 3, hi + 7); if (!isOpen(e - w / 2)) { W.quad(at(a0, inR - 1, hi - 1), at(m, inR + 1, hi + 1.5), t, t, 0xffffff); W.quad(at(m, inR + 1, hi + 1.5), at(e, inR - 1, hi - 1), t, t, 0xeaf0f6); W.quad(t, t, at(a0, topR + 5, hi - 1), at(a0, inR - 1, hi - 1), 0xdde5ee); W.quad(at(e, inR - 1, hi - 1), at(e, topR + 5, hi - 1), t, t, 0xe4ebf3); W.box(0.45, topY + 12, 0.45, Math.sin(m) * (topR - 3), (topY + 12) / 2, Math.cos(m) * (topR - 3), m, 0x8d97a6); } }
       } else if (G.roof === "arches") {
@@ -23877,37 +23971,44 @@ loadThreeWithFallback(0, function(THREE) {
     if (G.lamps !== "ring") for (i = 0; i < 4; i++) {
       a = Math.PI / 4 + i * Math.PI / 2; var far = Math.max(topR + 7, 106), ht = G.lamps === "pole" ? 24 : Math.max(38, topY + 20), P = at(a, far, 0); W.box(1, ht, 1, P[0], ht / 2, P[2], a, 0xaab3c2); W.box(0.4, ht, 2.4, P[0], ht / 2 - 2, P[2], a, 0x8b95a6); W.box(10, 6, 0.6, P[0], ht + 2, P[2], a, 0x3b4454);
       for (j = 0; j < 6; j++) for (k = 0; k < 4; k++) { var o = (j - 2.5) * 1.55, cx = P[0] + Math.cos(a) * o - Math.sin(a) * 0.4, cz = P[2] - Math.sin(a) * o - Math.cos(a) * 0.4; L.box(1.15, 1.05, 0.1, cx, ht + (k - 1.5) * 1.35 + 2, cz, a, 0xffffff); }
-      glow.push(P[0] * 0.985, ht + 2, P[2] * 0.985);
+      glow.push(P[0] * 0.985, ht + 2, P[2] * 0.985); beam(a, far - 1, ht + 2, 42, 9, 46);
     }
     /* sight screen and the two big screens */
     W.box(13, 6.5, 0.4, 0, 3.4, -(CK.BOUNDARY + 8), 0, 0xf4f4f4);
     var sb = new Batch(), sy = Math.max(topY + 1.5, 9);
     [Math.PI - 0.36, 0.5].forEach(function(sa) { var R = G.roof === "house" ? 92 : topR - 4, C = at(sa, R, sy), dx = Math.cos(sa) * 7.4, dz = -Math.sin(sa) * 7.4; W.box(16, 8.6, 0.8, Math.sin(sa) * (R + 0.6), sy, Math.cos(sa) * (R + 0.6), sa, 0x20262f); if (G.roof === "house" || isOpen(sa)) { W.box(0.7, sy, 0.7, C[0] + dx * 0.7, sy / 2, C[2] + dz * 0.7, 0, 0x20262f); W.box(0.7, sy, 0.7, C[0] - dx * 0.7, sy / 2, C[2] - dz * 0.7, 0, 0x20262f); }
       sb.quad([C[0] + dx, sy - 3.7, C[2] + dz], [C[0] - dx, sy - 3.7, C[2] - dz], [C[0] - dx, sy + 3.7, C[2] - dz], [C[0] + dx, sy + 3.7, C[2] + dz], 0xffffff, [[0, 0], [1, 0], [1, 1], [0, 1]]); });
-    function add(b, m) { if (!b.p.length) return null; var o = new THREE.Mesh(b.geo(), m); root.add(o); return o; }
-    add(W, wallMat); add(F, fansMat); add(A, adMat); add(L, lampMat); add(sb, screenMat);
+    function add(b, m) { if (!b.p.length) return null; var o = new THREE.Mesh(roundOff(b.geo()), m); root.add(o); return o; }
+    add(W, wallMat); add(F, fansMat); add(A, adMat); add(L, lampMat); add(R, roomMat); add(K, flagMat); add(sb, screenMat); var bm = add(Q, beamMat); if (bm) bm.renderOrder = 3;
     var gl = dots(glow, G.lamps === "ring" ? 16 : 46, 0.95), pn = dots(phones.length ? phones : [0, -50, 0], 1.5, 0.9); root.add(gl); root.add(pn);
     /* 3D spectators */
-    var body = new Batch(); body.box(0.46, 0.62, 0.3, 0, 0, 0, 0, 0xffffff); body.box(0.24, 0.26, 0.24, 0, 0.46, 0, 0, 0x8a5c40); body = body.geo();
-    var cm = flat({vertexColors:true}), per = [], sw = Math.PI * 2 / SLICES;
+    var body = new Batch(); 
+    body.rings([[-0.34, 0.17, 0.13, 0xffffff], [0.17, 0.225, 0.13, 0xffffff], [0.31, 0.06, 0.06, 0xffffff]], LOW ? 5 : 8);
+    body.rings([[0.31, 0.06, 0.06, 0xb07a55], [0.45, 0.11, 0.12, 0x1c130e], [0.6, 0.03, 0.03, 0x1c130e]], LOW ? 5 : 8); body = roundOff(body.geo());
+    var cm = flat({vertexColors:true});
+    cm.onBeforeCompile = function(sh) { sh.vertexShader = sh.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\nif (color.r < 0.9) vColor.xyz = color.xyz * (0.45 + 0.9 * fract(instanceColor.g * 37.0 + instanceColor.r * 11.0));\n#endif"); };      // faces and hair keep their own colour
+    var per = [], sw = Math.PI * 2 / SLICES;
     for (i = 0; i < SLICES; i++) per.push([]);
     seats.forEach(function(s) { per[Math.min(SLICES - 1, Math.floor(s[0] / sw))].push({x:Math.sin(s[0]) * s[1], y:s[2], z:Math.cos(s[0]) * s[1], a:s[0] + Math.PI, p:Math.random() * 7}); });
     per.forEach(function(list, i) {
       if (!list.length) return;
       var im = new THREE.InstancedMesh(body, cm, list.length), m = (i + 0.5) * sw, q; im.frustumCulled = false;
-      for (q = 0; q < list.length; q++) { tint.setHSL(Math.random(), 0.6, 0.35 + Math.random() * 0.4); im.setColorAt(q, tint); }
+      for (q = 0; q < list.length; q++) im.setColorAt(q, tint);
       root.add(im); crowd.push({m:im, seats:list, moved:true, ball:new THREE.Sphere(new THREE.Vector3(Math.sin(m) * 91, topY / 2, Math.cos(m) * 91), 17 + topY / 2)});
     });
-    scene.add(root); venue = {g:root, glow:gl, phones:pn, crowdMat:cm, def:G};
+    scene.add(root); venue = {g:root, glow:gl, phones:pn, beams:bm, crowdMat:cm, def:G};
   }
   var world = {g:-1, t:-1, fans:""}, NOW_T = TIMES[0], fanFlip = 0;
   function setWorld() {                                   // makes the ground and the light match the menu choice
-    var G = GROUNDS[sel.ground], T = TIMES[sel.time], bt = TEAMS[sel.bat], fk = sel.ground + "|" + bt.css + "|" + TEAMS[sel.bowl].css, S3;
-    if (world.g !== sel.ground) { buildGround(G); paintGrass(G); }
-    if (world.fans !== fk) { paintFans(G, bt.css, TEAMS[sel.bowl].css); world.fans = fk; }
+    var G = GROUNDS[sel.ground], T = TIMES[sel.time], bt = TEAMS[sel.bat], fk = sel.ground + "|" + bt.css + "|" + TEAMS[sel.bowl].css, S3, k;
+    if (world.g !== sel.ground) buildGround(G);
+    if (world.g !== sel.ground || world.t !== sel.time) paintGrass(G, T);
+    if (world.fans !== fk) { paintFans(G, bt.css, TEAMS[sel.bowl].css); dressCrowd(); world.fans = fk; }
     if (world.g !== sel.ground || world.t !== sel.time) {
       paintSky(T); paintBack(G.back, T); NOW_T = T; S3 = T.stand;
-      scene.fog.color.setHex(T.fog); scene.background.setHex(T.fog); hemi.color.setHex(T.hemi[0]); hemi.groundColor.setHex(T.hemi[1]); hemi.intensity = T.hemi[2] * LI;
+      scene.fog.color.setHex(T.fog); scene.fog.near = T.air[0]; scene.fog.far = T.air[1]; haze.material.color.setHex(T.fog); haze.material.opacity = T.air[2]; sunGlow.visible = T.l === "EVENING"; starSky.visible = !!T.night;
+      k = T.night ? 1 : T.l === "DAY" ? 0.62 : 0.95; roomMat.color.setRGB(k, k, k); motes.material.color.setHex(T.night ? 0xdfe8ff : T.l === "DAY" ? 0xfffbe0 : 0xffc98a); motes.material.opacity = T.l === "DAY" ? 0.3 : 0.55; beamMat.opacity = T.night ? 0.42 : 0.12; if (venue.beams) venue.beams.visible = T.l !== "DAY";
+      scene.background.setHex(T.fog); hemi.color.setHex(T.hemi[0]); hemi.groundColor.setHex(T.hemi[1]); hemi.intensity = T.hemi[2] * LI;
       sun.color.setHex(T.sun[0]); sun.intensity = T.sun[1] * LI; sun.position.set(T.at[0], T.at[1], T.at[2]); rimL.color.setHex(T.rim[0]); rimL.intensity = T.rim[1] * LI;
       wallMat.color.setRGB(S3, S3, S3); fansMat.color.setRGB(S3, S3, S3); venue.crowdMat.color.setRGB(S3, S3, S3); adMat.color.setRGB(T.night ? 1 : 0.82, T.night ? 1 : 0.82, T.night ? 1 : 0.82);
       if (T.l === "DAY") lampMat.color.setHex(0xb9c2cc); else lampMat.color.setHex(0xffffff);
@@ -24973,7 +25074,7 @@ loadThreeWithFallback(0, function(THREE) {
   }
   function aimTick(dt) {
     var k, b;
-    if (bowlTurn() && !menuOpen) for (k in held) if (held[k] && now() - held[k] > 0.22) arrow(k, 0.8 * dt, 5 * dt);
+    if (arrowsBowl() && !menuOpen) for (k in held) if (held[k] && now() - held[k] > 0.22) arrow(k, 0.8 * dt, 5 * dt);
     if (S.phase === "runup" && bowlTurn() && !S.rel && S.tiltH) { S.tiltH.push([now(), S.tilt.x, S.tilt.z]); if (S.tiltH.length > 60) S.tiltH.shift(); }
     if (!aimMark.visible) return;
     b = bend(); aimMark.position.set(plan.x + b.x, 0.03, plan.z + b.z); k = CK.lenOf(plan.z + b.z);
@@ -27738,7 +27839,7 @@ loadThreeWithFallback(0, function(THREE) {
   }
 
   /* auto quality: if the screen can't hold about 36 fps, lower the render resolution (then the shadow size) a step at a time */
-  var aq = {lvl:0, acc:0, n:0, start:0}, AQ_PR = LOW ? [0.9, 0.78, 0.66, 0.55, 0.46] : [2, 1.5, 1.25, 1, 0.8];
+  var aq = {lvl:0, acc:0, n:0, start:0}, AQ_PR = LOW ? [0.9, 0.9, 0.85, 0.78] : [2, 1.5, 1.25, 1, 0.85];      // low mode gives up grass first, then shadows, and sharpness last: much below 0.8 everything looks blocky
   function applyQ() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, AQ_PR[aq.lvl]));
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -27765,6 +27866,33 @@ loadThreeWithFallback(0, function(THREE) {
   var DEG2 = Math.PI / 180;
   var prevTime = now(), stateTimer = 0, bounced = false;
   var menuAt = now(), drawn = 0;
+  /* low mode: the finished picture is copied and its jagged edges are blended in one pass (FXAA). Much cheaper on old graphics chips than the browser's own smoothing. */
+  var fx = null;
+  function smoothEdges() {
+    var s = renderer.getDrawingBufferSize(new THREE.Vector2()), rev = parseInt(THREE.REVISION, 10);
+    try {
+      if (!fx) {
+        fx = {cam:new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc:new THREE.Scene(), at:new THREE.Vector2(0, 0), U:{t:{value:null}, px:{value:new THREE.Vector2()}}};
+        fx.sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms:fx.U, depthTest:false, depthWrite:false, toneMapped:false,
+          vertexShader:"varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+          fragmentShader:"uniform sampler2D t; uniform vec2 px; varying vec2 v; const vec3 L = vec3(0.299, 0.587, 0.114);\n" +
+            "void main() { vec3 m = texture2D(t, v).rgb; float a = dot(texture2D(t, v + vec2(-px.x, px.y)).rgb, L), b = dot(texture2D(t, v + px).rgb, L), c = dot(texture2D(t, v - px).rgb, L), d = dot(texture2D(t, v + vec2(px.x, -px.y)).rgb, L), e = dot(m, L);\n" +
+            "float lo = min(e, min(min(a, b), min(c, d))), hi = max(e, max(max(a, b), max(c, d)));\n" +
+            "if (hi - lo < max(0.05, hi * 0.15)) { gl_FragColor = vec4(m, 1.0); return; }\n" +
+            "vec2 g = vec2(-((a + b) - (c + d)), (a + c) - (b + d)); float q = max((a + b + c + d) * 0.03, 0.008); g = clamp(g / (min(abs(g.x), abs(g.y)) + q), -6.0, 6.0) * px;\n" +
+            "vec3 A = 0.5 * (texture2D(t, v - g * 0.1667).rgb + texture2D(t, v + g * 0.1667).rgb), B = A * 0.5 + 0.25 * (texture2D(t, v - g * 0.5).rgb + texture2D(t, v + g * 0.5).rgb); float k = dot(B, L);\n" +
+            "gl_FragColor = vec4(k < lo || k > hi ? A : B, 1.0); }"})));
+        fx.sc.children[0].frustumCulled = false;
+      }
+      if (fx.w !== s.x || fx.h !== s.y) {
+        if (fx.tex) fx.tex.dispose();
+        fx.w = s.x; fx.h = s.y; fx.tex = THREE.FramebufferTexture ? rev >= 152 ? new THREE.FramebufferTexture(s.x, s.y) : new THREE.FramebufferTexture(s.x, s.y, THREE.RGBAFormat) : new THREE.DataTexture(new Uint8Array(s.x * s.y * 4), s.x, s.y, THREE.RGBAFormat);
+        fx.tex.minFilter = fx.tex.magFilter = THREE.LinearFilter; fx.tex.generateMipmaps = false; fx.tex.needsUpdate = true; fx.U.t.value = fx.tex; fx.U.px.value.set(1 / s.x, 1 / s.y);
+      }
+      if (rev >= 165) renderer.copyFramebufferToTexture(fx.tex); else renderer.copyFramebufferToTexture(fx.at, fx.tex);
+      renderer.autoClear = false; renderer.shadowMap.needsUpdate = false; renderer.render(fx.sc, fx.cam); renderer.autoClear = true;
+    } catch (e) { renderer.autoClear = true; fx = {off:true}; }
+  }
   function frame() {
     requestAnimationFrame(frame);
     var time = now(), step = Math.min(0.25, time - prevTime), dt = Math.min(0.05, step); autoQ(time - prevTime); prevTime = time;
@@ -27938,7 +28066,7 @@ loadThreeWithFallback(0, function(THREE) {
     if (Math.abs(camera.fov - tFov) > 0.05) { camera.fov += (tFov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
     camera.position.lerp(camPos, camEase); look.lerp(camLook, lookEase); camera.lookAt(look); drawTrail();
     skyDome.position.copy(camera.position); cloudGroup.position.copy(camera.position); cloudGroup.rotation.y += dt * 0.004;
-    windU.value = time * 0.0035 % 1; moveShadows(S.phase === "hit" || S.phase === "result" ? follow : null); moveBlades(time);
+    windU.value = time * 0.0035 % 1; moveAir(time); moveShadows(S.phase === "hit" || S.phase === "result" ? follow : null); moveBlades(time);
     stateTimer += dt;
     if (stateTimer > 1) { stateTimer = 0; sendState(); }
     /* the menu covers the whole screen: once it has faded in, there is no point drawing the ground behind it */
@@ -27947,6 +28075,7 @@ loadThreeWithFallback(0, function(THREE) {
     cullUnseen(); syncRigs(dt); holdRunBat(); updateBlobs();
     if (LOW) { renderer.shadowMap.autoUpdate = false; if (drawn % 2 || drawn < 4) renderer.shadowMap.needsUpdate = true; }      // low mode: shadows are redrawn every other frame
     renderer.render(scene, camera);
+    if (LOW && THREE.FramebufferTexture && !(fx && fx.off)) smoothEdges();      // not with the old library on old TVs: it cannot copy the picture
   }
 
   var ws = null;
@@ -28113,7 +28242,13 @@ loadThreeWithFallback(0, function(THREE) {
   };
 
   var keyId = 0;
-  var keyShots = {KeyQ:[95], KeyW:[55], KeyE:[25], KeyD:[0], KeyS:[-25], KeyA:[-55], KeyZ:[-85], KeyX:[-125], Space:[0]};
+  /* batting: S swings, the arrows held at that moment choose where. Down = straight, right = off side, left = leg side (as seen on the screen), up = behind the batter. Shift held = lofted.
+     Key = left/right (-1, 0, 1) and down/up (-1, 0, 1). Nothing held = straight. */
+  var KEY_DIR = {"0,0":0, "0,-1":0, "1,-1":55, "1,0":95, "1,1":125, "-1,-1":-28, "-1,0":-85, "-1,1":-120, "0,1":-140}, keyAim = {d:0, at:-9};
+  function arrowsBowl() { return bowlTurn() && !(mt.vs && phones[bowlPl()]); }      // the bowler has a phone: the arrows are for the batter
+  function heldDir() { return KEY_DIR[(held.ArrowRight ? 1 : 0) - (held.ArrowLeft ? 1 : 0) + "," + ((held.ArrowUp ? 1 : 0) - (held.ArrowDown ? 1 : 0))]; }
+  function anyArrow() { return !!(held.ArrowLeft || held.ArrowRight || held.ArrowUp || held.ArrowDown); }
+  function keyDir() { return anyArrow() ? heldDir() : now() - keyAim.at < 0.35 ? keyAim.d : 0; }      // arrows let go a moment too early still count
   window.addEventListener("keydown", function(e) {
     if (e.repeat) return;
     if (menuOpen) {
@@ -28126,17 +28261,13 @@ loadThreeWithFallback(0, function(THREE) {
       if (e.code === "Enter" || e.code === "KeyB") finalAgain(); else if (e.code === "KeyM") showMenu();
       return;
     }
-    if (bowlTurn() && /^Arrow/.test(e.code)) {               // you bowl: the arrows move the mark on the pitch
-      e.preventDefault();
-      held[e.code] = now(); arrow(e.code, 0.06, 0.4); sendState();
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.code)) {
+      e.preventDefault(); held[e.code] = now(); keyAim.d = heldDir();
+      if (arrowsBowl()) { arrow(e.code, 0.06, 0.4); sendState(); }      // you bowl: the arrows move the mark on the pitch
       return;
     }
     if (e.code === "KeyC") setCam(camMode + 1);
     else if (e.code === "KeyV") camMsg({a:"reset"});
-    else if (e.code === "ArrowLeft") lookBy(-8, 0);
-    else if (e.code === "ArrowRight") lookBy(8, 0);
-    else if (e.code === "ArrowUp") lookBy(0, 5);
-    else if (e.code === "ArrowDown") lookBy(0, -5);
     else if (e.code === "KeyM") showMenu();
     else if (e.code === "KeyN") { sel.time = (sel.time + 1) % TIMES.length; saveSel(); setWorld(); }
     else if (e.code === "KeyG") { sel.ground = (sel.ground + 1) % GROUNDS.length; saveSel(); setWorld(); }
@@ -28151,16 +28282,16 @@ loadThreeWithFallback(0, function(THREE) {
     else if (e.code === "KeyP" && coOn()) { coKeys = true; coPress(2); }
     else if (e.code === "KeyO") planSet("side", plan.side > 0 ? 1 : 0);
     else if (e.code === "KeyH") $("helpBtn").click();
-    else if (keyShots[e.code]) {
+    else if (e.code === "KeyS" || e.code === "Space") {
       e.preventDefault();
       var id = "k" + (++keyId);
       var peak = e.code === "Space" ? 12 : e.shiftKey ? 43 : CK.rand(19, 36);
       swingStart(id, 0);
-      swingData({id:id, peak:peak, yaw:0, roll:0, dir:keyShots[e.code][0]});
+      swingData({id:id, peak:peak, yaw:0, roll:0, dir:e.code === "Space" ? 0 : keyDir()});
     }
   });
 
-  window.addEventListener("keyup", function(e) { if (held[e.code]) { held[e.code] = 0; sendState(); } });
+  window.addEventListener("keyup", function(e) { if (held[e.code]) { held[e.code] = 0; if (!anyArrow()) keyAim.at = now(); sendState(); } });
   window.addEventListener("blur", function() { held = {}; });
   var mdrag = null, maim = false;
   window.addEventListener("mousedown", function(e) { if (!menuOpen && !finalOpen && e.target && e.target.tagName === "CANVAS") { maim = aimAt(e); if (!maim) mdrag = {x:e.clientX, y:e.clientY}; } });
