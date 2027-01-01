@@ -22292,6 +22292,7 @@ HOME_HTML = r"""<!DOCTYPE html>
           <li>Choose <b>Quick match</b> and set Players to <b>2 players</b>.</li>
           <li>Connect the first phone, then the second one with the <b>same QR code</b><span class="onl"> or code</span>. Each phone shows whether it is Player 1 or Player 2.</li>
           <li>Each of you picks a team on your own phone.</li>
+          <li><b>The toss:</b> one of you calls heads or tails on the phone. Against each other, the winner picks bat or bowl. In the same team, the one who called picks, if you win it.</li>
           <li><b>Different teams:</b> one bats, the other bowls. The bowler picks the ball on the phone, so the batter cannot see it coming. At the break you swap.</li>
           <li><b>Same team:</b> you bat together. One faces the ball, the other waits at the far end, and each phone has a big <b>Run</b> button. Tap to run, tap again to turn back. A run counts when you have both crossed. If only one of you goes, somebody is run out.</li>
           <li>Do not leave too early: the bowler can run you out before the ball is bowled. When you bowl, you take turns by the over.</li>
@@ -24899,7 +24900,11 @@ loadThreeWithFallback(0, function(THREE) {
   }
   function tag(t, ms) { $("camTag").textContent = t; $("camTag").className = "show"; clearTimeout(camTagTimer); camTagTimer = setTimeout(function() { $("camTag").className = ""; }, ms || 2600); }
   /* ---- toss ---- */
-  function openToss(isTour) { toss = {st:"call", tour:!!isTour, spin:0}; finalOpen = false; $("final").className = ""; menuOpen = true; openMenu("toss"); sendState(); }
+  var tossBy = 2;
+  /* two players: they take turns to call (by). Against each other the winner picks bat or bowl, in one team the caller does both */
+  function tossPl() { return !toss.by ? 0 : toss.st === "pick" && !sel.co ? toss.w + 1 : toss.by; }
+  function tossNo(pl) { var w = menuOpen && menu.screen === "toss" ? tossPl() : 0; return !!(pl && w && pl !== w && phones[w]); }      // true = not this phone's turn
+  function openToss(isTour) { if (sel.vs && !isTour) tossBy = 3 - tossBy; toss = {st:"call", tour:!!isTour, spin:0, by:sel.vs && !isTour ? tossBy : 0}; finalOpen = false; $("final").className = ""; menuOpen = true; openMenu("toss"); sendState(); }
   function tossRows() {
     if (toss.st === "call") return [{l:"HEADS", act:"tcall", c:0}, {l:"TAILS", act:"tcall", c:1}];
     if (toss.st === "pick") return [{l:"BAT FIRST", act:"tbat", b:toss.w}, {l:"BOWL FIRST", act:"tbat", b:1 - toss.w}];
@@ -24907,7 +24912,7 @@ loadThreeWithFallback(0, function(THREE) {
   }
   function tossAct(r) {
     if (r.act === "tcall") {
-      toss.c = Math.floor(Math.random() * 2); toss.w = toss.c === r.c ? 0 : 1; toss.spin = 1;      // w: 0 = your side won, 1 = the other side
+      toss.c = Math.floor(Math.random() * 2); toss.w = toss.c === r.c ? 0 : 1; if (toss.by === 2 && !sel.co) toss.w = 1 - toss.w; toss.spin = 1;      // w: 0 = your side (player 1) won, 1 = the other side
       if (toss.w === 0 || (sel.vs && !sel.co)) toss.st = "pick"; else { toss.st = "lost"; toss.b = Math.random() < 0.5 ? 0 : 1; }
       menu.idx = 0; renderMenu("rebuild"); sendState(); return;
     }
@@ -24921,8 +24926,8 @@ loadThreeWithFallback(0, function(THREE) {
   function tossHTML() {
     var A = TEAMS[sel.bat], B = TEAMS[sel.bowl], W = toss.w ? B : A, h = '<h3>THE TOSS</h3><div class="coin' + (toss.spin ? " go" : "") + '"><b>' + (toss.st === "call" ? "?" : toss.c ? "T" : "H") + '</b></div>';
     toss.spin = 0;
-    if (toss.st === "call") return h + "<p>" + A.name + " v " + B.name + "</p><p>" + (sel.vs && !sel.co ? "Player 1, call it." : "Call it: heads or tails?") + "</p>";
-    return h + "<p>It is " + (toss.c ? "tails" : "heads") + ". <b>" + W.name + " won the toss</b>" + (toss.st === "pick" ? ". " + (sel.vs && !sel.co ? (toss.w ? "Player 2" : "Player 1") + ", bat or bowl?" : "Bat or bowl?") : " and will " + (toss.b === 1 ? "bat" : "bowl") + " first.") + "</p>";
+    if (toss.st === "call") return h + "<p>" + A.name + " v " + B.name + "</p><p>" + (toss.by ? "<b>Player " + toss.by + "</b>, heads or tails?" : "Call it: heads or tails?") + "</p>";
+    return h + "<p>It is " + (toss.c ? "tails" : "heads") + ". <b>" + W.name + " won the toss</b>" + (toss.st === "pick" ? ". " + (toss.by ? "<b>Player " + tossPl() + "</b>, bat or bowl?" : "Bat or bowl?") : " and will " + (toss.b === 1 ? "bat" : "bowl") + " first.") + "</p>";
   }
   /* ---- between innings, and before each side's super over ---- */
   function openBreak(k) { brk = k; forceIdle(); finalOpen = false; menuOpen = true; openMenu("break"); sendState(); }
@@ -25894,11 +25899,16 @@ loadThreeWithFallback(0, function(THREE) {
     K = planKinds(); return {kinds:K, k:plan.k < K.length ? plan.k : 0, sps:SPEEDS, sp:plan.sp, spin:CK.BOWL_TYPES[bowlerType()].spin ? 1 : 0, lines:LINES, line:lineIdx(), lens:LENS, len:lenIdx(), x:plan.x, z:plan.z, side:plan.side > 0 ? 0 : 1, on:CK.lineOf(stumpX(plan.x, plan.z)) + ", " + CK.lenOf(plan.z), field:plan.field, fields:CK.FIELDS.map(function(f) { return f.l; }), men:CK.FIELDERS.map(function(f) { return [Math.round(f.x * 10) / 10, Math.round(f.z * 10) / 10, f.name]; }), who:score.bstats[curBowlerIdx()].n};
   }
   function sendState() {
-    send({type:"state", canBowl:canBowl(), runs:score.runs, wkts:score.wkts, balls:score.balls, last:score.last, done:score.done,
+    var st = {type:"state", canBowl:canBowl(), runs:score.runs, wkts:score.wkts, balls:score.balls, last:score.last, done:score.done,
       mode:menuOpen ? "menu" : finalOpen ? "final" : "play", cam:camMode,
       vs:two() ? 1 : 0, co:coState(), sides:menuOpen && !pairOpen && menu.screen === "setup" ? {t:[TEAMS[menu.tl].name, TEAMS[menu.tr].name], p:[menu.mine, menu.mine2], two:sel.vs ? 1 : 0} : null, bat:batPl(), bowl:bowlPl(), plan:planState(), rel:S.phase === "runup" && bowlTurn() && !S.rel ? 1 : 0, run:S.canRun ? 1 : 0, skip:aiBat() ? 1 : 0,
       menu:menuOpen && pairOpen ? {title:"PHONE CONNECTED", idx:0, rows:[{l:"CONTINUE", v:"", ed:0}]} : menuOpen ? {title:MENU_TITLES[menu.screen], idx:menu.idx, rows:menuRows().map(function(r) { return {l:r.l, v:r.v || "", ed:r.t === "cname" ? 1 : 0}; })} : null,
-      res:score.result, target:score.target, again:career.on || tour.active ? "CONTINUE" : "PLAY AGAIN", who:finalOpen ? $("fRes").textContent : "", sub:finalOpen ? $("fSub").textContent : ""});
+      res:score.result, target:score.target, again:career.on || tour.active ? "CONTINUE" : "PLAY AGAIN", who:finalOpen ? $("fRes").textContent : "", sub:finalOpen ? $("fSub").textContent : ""}, tw = menuOpen && !pairOpen && menu.screen === "toss" ? tossPl() : 0;
+    if (tw && phones[tw]) {                                  // the toss: only one phone gets the buttons, the other one waits
+      st.pl = tw; send(st);
+      st.pl = 3 - tw; st.menu = {title:"TOSS", idx:0, rows:[{l:"PLAYER " + tw + (toss.st === "call" ? " CALLS HEADS OR TAILS" : toss.st === "pick" ? " PICKS BAT OR BOWL" : " STARTS THE MATCH"), v:"", ed:0}]};
+    }
+    send(st);
     $("bowlBtn").disabled = !canBowl();
     $("bowlBtn").textContent = menuOpen ? "SELECT (B)" : score.done ? "NEW MATCH (B)" : bowlTurn() ? (S.phase === "runup" ? "LET GO (B)" : "RUN IN (B)") : "BOWL (B)";
     if (S.phase === "runup" && bowlTurn()) $("bowlBtn").disabled = false;
@@ -26956,6 +26966,7 @@ loadThreeWithFallback(0, function(THREE) {
     renderMenu(); sendState();
   }
   function menuAction(m) {
+    if (m.a !== "menu" && tossNo(m.pl)) return;
     if (m.a === "menu") showMenu();
     else if (m.a === "start") finalAgain();
     else if (m.a === "side" || m.a === "team") {             // each phone picks its own side on the team page
@@ -27293,6 +27304,14 @@ loadThreeWithFallback(0, function(THREE) {
     if (co.r[0].last === -co.base && co.r[1].last === co.base) { co.runs++; co.base = -co.base; tag(co.runs + (co.runs === 1 ? " RUN" : " RUNS"), 900); sendState(); }
     drawCo();
   }
+  /* the camera in one team: it goes with the batters (most of all the striker) and turns around them, so the ball is seen behind them */
+  function coCam(dt, pos, at) {
+    var j = S.flight, q = j ? j.path[j.outcome.i] : null, a = q ? CK.clamp(Math.atan2(q.x, CK.CONTACT_Z - q.z), -2.4, 2.4) : 0, z, sx, sz, d, b = ball.position;
+    co.ca = (co.ca || 0) + (a - (co.ca || 0)) * (1 - Math.exp(-dt * 2.6));
+    z = (co.r[co.s].z * 0.65 + co.r[1 - co.s].z * 0.35) * 8.95; sx = Math.sin(co.ca); sz = -Math.cos(co.ca); d = 13 + 5 * Math.abs(sz);
+    pos.set(-sx * d, 5.2, z - sz * d);
+    at.set(sx * 3 + CK.clamp(b.x * 0.12, -5, 5), 0.8 + CK.clamp(b.y * 0.25, 0, 5), z + sz * 3 + CK.clamp((b.z - z) * 0.12, -5, 5));
+  }
   function coLeft(b) { var d = Math.abs(b.to - b.z); return d ? d / CO_V + (b.v * (b.to - b.z) > 0.2 ? 0 : 0.3) : 0; }
   function coHome() { return co.r[0].z === co.r[0].to && co.r[1].z === co.r[1].to && co.r[0].z !== co.r[1].z; }
   function coPick(ta, tb) {                                  // the end where the ball will be furthest ahead of the batter
@@ -27354,7 +27373,7 @@ loadThreeWithFallback(0, function(THREE) {
     coPose(batter, b, -1.2 + 0.58 * Math.max(0, b.z * 8 - 7), time); batInHand(false, 0.5); return true;
   }
   function drawCo() {
-    var on = coOn() && !menuOpen && !finalOpen && co && S.phase !== "idle" && S.phase !== "cine", i, b, d; $("coP").className = on ? "panel show" : ""; if (!on) return;
+    var on = coOn() && !menuOpen && !finalOpen && co && (S.phase === "hit" || S.phase === "throw" || (S.phase === "result" && (S.flight || co.bye))), i, b, d; $("coP").className = on ? "panel show" : ""; if (!on) return;
     for (i = 0; i < 2; i++) { b = co.r[i]; d = $("coD" + (i + 1)); d.style.left = (7 + (b.z + 1) * 43) + "%"; d.className = (b.z !== b.to ? "go" : "") + (b.want ? " want" : ""); }
     $("coH").style.display = score.balls < 6 ? "" : "none"; $("coE1").className = S.phase === "throw" && co.end < 0 ? "hot" : ""; $("coE2").className = S.phase === "throw" && co.end > 0 ? "hot" : "";
   }
@@ -27962,6 +27981,7 @@ loadThreeWithFallback(0, function(THREE) {
         camPos.set(hp.x - out.x * 11, Math.max(5, hp.y * 0.7 + 4.5), behind ? Math.min(30, hp.z + 11) : hp.z - out.z * 11);
         camLook.set(hp.x, Math.max(0.5, hp.y * 0.97), hp.z);
       } else camLook.set(hp.x * 0.5, 0.8, hp.z * 0.5);
+      if (co && coOn()) coCam(dt, camPos, camLook);
       if (o.net) { camPos.copy(HOME_POS); camLook.set(hp.x * 0.35, 0.9 + hp.y * 0.15, Math.max(-6, hp.z * 0.5 - 1)); }
       var done = o.type === "fielded" ? S.ft >= Math.max(o.t, (o.i / 120)) : S.ft >= o.i / 120;
       if (done || S.ft > 8) {
@@ -27977,7 +27997,7 @@ loadThreeWithFallback(0, function(THREE) {
         }
       }
     } else if (S.phase === "throw" && co && coOn()) {
-      follow = ball.position; camLook.set(ball.position.x * 0.3, 0.8, CK.clamp(ball.position.z * 0.3, -6, 3)); coStep(step);
+      follow = ball.position; coCam(dt, camPos, camLook); coStep(step);
     } else if (S.phase === "throw") {                          // a run out: the ball comes in and breaks the wicket
       S.roT += step; follow = ball.position; camLook.set(ball.position.x * 0.4, 0.8, Math.min(2, ball.position.z * 0.5));
       if (!loose || S.roT > 3.4) {
@@ -28069,7 +28089,7 @@ loadThreeWithFallback(0, function(THREE) {
     if (Math.abs(camera.fov - tFov) > 0.05) { camera.fov += (tFov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
     camera.position.lerp(camPos, camEase); look.lerp(camLook, lookEase); camera.lookAt(look); drawTrail();
     skyDome.position.copy(camera.position); cloudGroup.position.copy(camera.position); cloudGroup.rotation.y += dt * 0.004;
-    windU.value = time * 0.0035 % 1; moveAir(time); moveShadows(S.phase === "hit" || S.phase === "result" ? follow : null); moveBlades(time);
+    windU.value = time * 0.0035 % 1; moveAir(time); moveShadows((S.phase === "hit" || S.phase === "result") && !(co && coOn()) ? follow : null); moveBlades(time);
     stateTimer += dt;
     if (stateTimer > 1) { stateTimer = 0; sendState(); }
     /* the menu covers the whole screen: once it has faded in, there is no point drawing the ground behind it */
@@ -28178,6 +28198,7 @@ loadThreeWithFallback(0, function(THREE) {
         return;
       }
       if (m.type === "swing_start" || m.type === "bowl" || m.type === "calibrated") actPl = m.pl || 1;
+      if (m.type === "bowl" && tossNo(m.pl)) return;
       if (m.type === "bowl") { if (!bowlTurn() || okPl(m.pl, bowlPl())) { if (S.phase === "runup" && bowlTurn()) releaseBall(latencyOf(m.lat) + tvLatency); else bowl(); } }
       else if (m.type === "plan") { if (okPl(m.pl, bowlPl()) && (m.w === "k" || m.w === "line" || m.w === "len" || m.w === "side" || m.w === "sp" || m.w === "field") && isFiniteNum(m.v)) planSet(m.w, m.v); else if (okPl(m.pl, bowlPl()) && m.w === "man" && isFiniteNum(m.i) && isFiniteNum(m.x) && isFiniteNum(m.z)) moveMan(m.i, m.x, m.z); else if (okPl(m.pl, bowlPl()) && m.w === "aim" && isFiniteNum(m.x) && isFiniteNum(m.z) && planOk()) { setAim(m.x, m.z); sendState(); } }
       else if (m.type === "run") { if (coOn()) coPress(m.pl || 1); else if (okPl(m.pl, batPl())) runMore(); }
