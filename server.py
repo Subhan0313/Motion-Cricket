@@ -22205,6 +22205,7 @@ HOME_HTML = r"""<!DOCTYPE html>
         <ol>
           <li><b>Big screen:</b> open this website on a computer or a TV browser and press Play.</li>
           <li><b>Phone:</b> point the camera at the QR code on the big screen and open the link.<span class="onl"> You can also open this website on the phone and type the 5-character code.</span></li>
+          <li>Someone else playing too? Scan the same code with a second phone. Then press <b>Continue</b>.</li>
           <li>Put both on the <b>same Wi-Fi</b>. The bat then follows your hand with the least delay.</li>
           <li class="hom">The first time, the browser may say the connection is not private. That is because the game runs on your own computer. Choose <b>Advanced</b>, then <b>Proceed</b>.</li>
           <li>Give yourself room: an arm and a bat's length on every side.</li>
@@ -22487,6 +22488,8 @@ TV_HTML = r"""<!DOCTYPE html>
   #pairSt.on i{background:#46d17a;animation:none}
   #pairSkip{margin-top:26px;padding:12px 24px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:none;color:#f4f1e6;font-weight:600;font-size:20px;letter-spacing:.06em;cursor:pointer}
   #pairSkip:hover,#pairSkip:focus{border-color:#ffd54a;color:#ffd54a;outline:none}
+  #pairSkip.go{background:#ffd54a;border-color:#ffd54a;color:#10200f;font-weight:700;font-size:28px;padding:16px 56px}
+  #pairSkip.go:hover,#pairSkip.go:focus{background:#ffe27d;color:#10200f}
   @media (max-width:860px){#pairIn{flex-direction:column}#pairL{margin:0 0 28px}#pairH{font-size:46px}#pairCode{font-size:64px;min-height:70px}}
   /* ---------------- new main menu + team select ---------------- */
   #menu{background:#06120c;font-family:"Barlow","Trebuchet MS",system-ui,sans-serif}
@@ -22856,7 +22859,7 @@ TV_HTML = r"""<!DOCTYPE html>
   <div id="pairIn">
     <div id="pairL">
       <div class="mxh" id="pairH">Connect your phone</div>
-      <p>Scan this with your phone's camera. Your phone becomes the bat.</p>
+      <p id="pairP">Scan this with your phone's camera. Your phone becomes the bat.</p>
       <div id="pairCodeBox"><p>Or open <b id="pairUrl"></b> on your phone and type</p><div id="pairCode" class="mxh"></div></div>
       <div id="pairSt"><i></i><span id="pairTxt">Waiting for your phone</span></div>
       <button id="pairSkip" class="mxh">Look around without a phone</button>
@@ -25893,8 +25896,8 @@ loadThreeWithFallback(0, function(THREE) {
   function sendState() {
     send({type:"state", canBowl:canBowl(), runs:score.runs, wkts:score.wkts, balls:score.balls, last:score.last, done:score.done,
       mode:menuOpen ? "menu" : finalOpen ? "final" : "play", cam:camMode,
-      vs:two() ? 1 : 0, co:coState(), sides:menuOpen && menu.screen === "setup" ? {t:[TEAMS[menu.tl].name, TEAMS[menu.tr].name], p:[menu.mine, menu.mine2], two:sel.vs ? 1 : 0} : null, bat:batPl(), bowl:bowlPl(), plan:planState(), rel:S.phase === "runup" && bowlTurn() && !S.rel ? 1 : 0, run:S.canRun ? 1 : 0, skip:aiBat() ? 1 : 0,
-      menu:menuOpen ? {title:MENU_TITLES[menu.screen], idx:menu.idx, rows:menuRows().map(function(r) { return {l:r.l, v:r.v || "", ed:r.t === "cname" ? 1 : 0}; })} : null,
+      vs:two() ? 1 : 0, co:coState(), sides:menuOpen && !pairOpen && menu.screen === "setup" ? {t:[TEAMS[menu.tl].name, TEAMS[menu.tr].name], p:[menu.mine, menu.mine2], two:sel.vs ? 1 : 0} : null, bat:batPl(), bowl:bowlPl(), plan:planState(), rel:S.phase === "runup" && bowlTurn() && !S.rel ? 1 : 0, run:S.canRun ? 1 : 0, skip:aiBat() ? 1 : 0,
+      menu:menuOpen && pairOpen ? {title:"PHONE CONNECTED", idx:0, rows:[{l:"CONTINUE", v:"", ed:0}]} : menuOpen ? {title:MENU_TITLES[menu.screen], idx:menu.idx, rows:menuRows().map(function(r) { return {l:r.l, v:r.v || "", ed:r.t === "cname" ? 1 : 0}; })} : null,
       res:score.result, target:score.target, again:career.on || tour.active ? "CONTINUE" : "PLAY AGAIN", who:finalOpen ? $("fRes").textContent : "", sub:finalOpen ? $("fSub").textContent : ""});
     $("bowlBtn").disabled = !canBowl();
     $("bowlBtn").textContent = menuOpen ? "SELECT (B)" : score.done ? "NEW MATCH (B)" : bowlTurn() ? (S.phase === "runup" ? "LET GO (B)" : "RUN IN (B)") : "BOWL (B)";
@@ -28124,11 +28127,19 @@ loadThreeWithFallback(0, function(THREE) {
   var pairOpen = false, pairT = 0;
   function pairShow(on) {
     pairOpen = on; $("pair").className = on ? "show" : "";
+    if (pairT) { clearTimeout(pairT); pairT = 0; }
+    if (ws) sendState();                                     // the phone shows a Continue button while this screen is open
   }
+  /* the QR screen stays open after the first phone, so a second player can scan too. With two phones nobody else fits: it goes on by itself */
   function setPhone(on) {
-    $("pairTxt").textContent = on ? "Phone connected" : "Waiting for your phone";
+    var both = phones[1] && phones[2];
+    $("pairH").textContent = both ? "Both phones connected" : on ? "Phone connected" : "Connect your phone";
+    $("pairP").textContent = both ? "Two players are ready." : on ? "Does someone else want to play? Scan the same code with a second phone now. If not, press Continue." : "Scan this with your phone's camera. Your phone becomes the bat.";
+    $("pairTxt").textContent = both ? "Player 1 and Player 2 connected" : on ? "Player " + (phones[2] ? 2 : 1) + " connected, one more can join" : "Waiting for your phone";
     $("pairSt").className = on ? "on" : "";
-    if (on && pairOpen && !pairT) pairT = setTimeout(function() { pairT = 0; pairShow(false); }, 900);
+    $("pairSkip").textContent = on ? "Continue" : "Look around without a phone"; $("pairSkip").className = on ? "mxh go" : "mxh";
+    if (both && pairOpen && !pairT) pairT = setTimeout(function() { pairT = 0; pairShow(false); }, 1500);
+    if (!both && pairT) { clearTimeout(pairT); pairT = 0; }
     $("pdot").className = on ? "dot on" : "dot";
     $("pstat").textContent = on ? "Phone bat connected" : "Phone not connected";
     $("mxPhoneTxt").textContent = on ? "Phone bat connected" : "Phone not connected"; $("mxPhone").className = on ? "on" : "";
@@ -28162,6 +28173,10 @@ loadThreeWithFallback(0, function(THREE) {
     };
   }
   function phoneMsg(m) {
+      if (pairOpen && (m.type === "menu" || m.type === "bowl")) {      // the phone's buttons work the QR screen, not the menu behind it
+        if (m.type === "bowl" || m.a === "ok" || m.a === "pick" || m.a === "back" || m.a === "menu") pairShow(false);
+        return;
+      }
       if (m.type === "swing_start" || m.type === "bowl" || m.type === "calibrated") actPl = m.pl || 1;
       if (m.type === "bowl") { if (!bowlTurn() || okPl(m.pl, bowlPl())) { if (S.phase === "runup" && bowlTurn()) releaseBall(latencyOf(m.lat) + tvLatency); else bowl(); } }
       else if (m.type === "plan") { if (okPl(m.pl, bowlPl()) && (m.w === "k" || m.w === "line" || m.w === "len" || m.w === "side" || m.w === "sp" || m.w === "field") && isFiniteNum(m.v)) planSet(m.w, m.v); else if (okPl(m.pl, bowlPl()) && m.w === "man" && isFiniteNum(m.i) && isFiniteNum(m.x) && isFiniteNum(m.z)) moveMan(m.i, m.x, m.z); else if (okPl(m.pl, bowlPl()) && m.w === "aim" && isFiniteNum(m.x) && isFiniteNum(m.z) && planOk()) { setAim(m.x, m.z); sendState(); } }
