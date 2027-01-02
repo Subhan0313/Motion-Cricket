@@ -22234,6 +22234,8 @@ HOME_HTML = r"""<!DOCTYPE html>
           <li><b>Too early or too late:</b> you miss, or edge it to a fielder.</li>
           <li><b>Close:</b> the ball goes, but slower than you wanted.</li>
           <li><b>In the middle:</b> full power, right where you aimed.</li>
+          <li><b>On the edge:</b> the ball flies off the side of the bat it touched: outside edge to slip, inside edge past your legs, top edge up in the air.</li>
+          <li><b>Look at the length:</b> a yorker at your feet is too full to pull or cut. Play it straight.</li>
         </ul>
         <p>Fast bowlers give you less time. Spinners give you more, but the ball turns after it bounces.</p>
         <p class="tip">Try it: press Swing when the ball reaches the black line.</p></div>
@@ -22310,7 +22312,7 @@ HOME_HTML = r"""<!DOCTYPE html>
   <p class="sub">The phone shows a button for everything you need. These are the keys if you play on a keyboard.</p>
   <div class="cols">
     <div><table><tr><th>Batting</th><th></th></tr>
-      <tr><td><kbd>B</kbd></td><td>Next ball</td></tr><tr><td><kbd>S</kbd></td><td>Swing. Hold arrows to choose where:</td></tr><tr><td><kbd>Down</kbd></td><td>Straight</td></tr><tr><td><kbd>Right</kbd> <kbd>Down</kbd></td><td>Covers</td></tr><tr><td><kbd>Right</kbd></td><td>Cut</td></tr><tr><td><kbd>Right</kbd> <kbd>Up</kbd></td><td>Late cut</td></tr><tr><td><kbd>Left</kbd> <kbd>Down</kbd></td><td>On drive</td></tr><tr><td><kbd>Left</kbd></td><td>Pull or sweep</td></tr><tr><td><kbd>Left</kbd> <kbd>Up</kbd></td><td>Leg glance</td></tr><tr><td><kbd>Shift</kbd> <kbd>S</kbd></td><td>Hold Shift for a lofted shot</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr><tr><td><kbd>F</kbd></td><td>Run one more</td></tr><tr><td><kbd>F</kbd> <kbd>P</kbd></td><td>Same team: player 1 runs, player 2 runs</td></tr></table></div>
+      <tr><td><kbd>B</kbd></td><td>Next ball</td></tr><tr><td><kbd>S</kbd></td><td>Swing. Hold arrows to choose where:</td></tr><tr><td><kbd>Up</kbd></td><td>Straight</td></tr><tr><td><kbd>Right</kbd> <kbd>Up</kbd></td><td>Covers</td></tr><tr><td><kbd>Right</kbd></td><td>Cut</td></tr><tr><td><kbd>Right</kbd> <kbd>Down</kbd></td><td>Late cut</td></tr><tr><td><kbd>Left</kbd> <kbd>Up</kbd></td><td>On drive</td></tr><tr><td><kbd>Left</kbd></td><td>Pull or sweep</td></tr><tr><td><kbd>Left</kbd> <kbd>Down</kbd></td><td>Leg glance</td></tr><tr><td><kbd>Shift</kbd> <kbd>S</kbd></td><td>Hold Shift for a lofted shot</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr><tr><td><kbd>F</kbd></td><td>Run one more</td></tr><tr><td><kbd>F</kbd> <kbd>P</kbd></td><td>Same team: player 1 runs, player 2 runs</td></tr></table></div>
     <div><table><tr><th>Bowling</th><th></th></tr>
       <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Swing, in the run-up</td></tr><tr><td><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></td><td>Speed, in the run-up</td></tr><tr><td><kbd>O</kbd></td><td>Side of the wicket</td></tr><tr><td><kbd>P</kbd></td><td>Next field</td></tr><tr><td>Arrows or mouse</td><td>Move the circle</td></tr><tr><td>Arrows in the run-up</td><td>Bend the ball a little</td></tr><tr><td><kbd>B</kbd></td><td>Run in, then again to let go</td></tr><tr><td><kbd>F</kbd></td><td>Skip this over</td></tr><tr><td><kbd>J</kbd></td><td>Skip the innings</td></tr></table></div>
     <div><table><tr><th>Any time</th><th></th></tr>
@@ -22404,7 +22406,7 @@ HOME_HTML = r"""<!DOCTYPE html>
   };
 
   /* ---- shot wheel: 0 = straight, + = off side (right) ---- */
-  var SH = [["Cut", 112, 74, "Turn the back of the phone square to the right.", "Best against a short, wide ball.", "Right S"], ["Cover drive", 74, 40, "Point it well to the right of the bowler.", "Good for a full ball outside off stump.", "Right Down S"], ["Off drive", 40, 13, "Point it a little to the right.", "Good for a full ball on off stump.", ""], ["Straight", 13, -13, "Point it straight at the bowler.", "The safest way to hit a full ball at the stumps.", "Down S"], ["On drive", -13, -40, "Point it a little to the left.", "Good for a full ball on middle or leg stump.", "Left Down S"], ["Flick", -40, -70, "Turn your wrists and swing across to the left.", "Good for a ball at your pads.", ""], ["Pull", -70, -106, "Sweep your arm across your body to the left.", "A pull against a short ball, a sweep against spin.", "Left S"], ["Glance", -106, -146, "Turn it round behind you on the left.", "Lets a leg-side ball run away fine.", "Left Up S"]];
+  var SH = [["Cut", 112, 74, "Turn the back of the phone square to the right.", "Best against a short, wide ball.", "Right S"], ["Cover drive", 74, 40, "Point it well to the right of the bowler.", "Good for a full ball outside off stump.", "Right Up S"], ["Off drive", 40, 13, "Point it a little to the right.", "Good for a full ball on off stump.", ""], ["Straight", 13, -13, "Point it straight at the bowler.", "The safest way to hit a full ball at the stumps.", "Up S"], ["On drive", -13, -40, "Point it a little to the left.", "Good for a full ball on middle or leg stump.", "Left Up S"], ["Flick", -40, -70, "Turn your wrists and swing across to the left.", "Good for a ball at your pads.", ""], ["Pull", -70, -106, "Sweep your arm across your body to the left.", "A pull against a short ball, a sweep against spin.", "Left S"], ["Glance", -106, -146, "Turn it round behind you on the left.", "Lets a leg-side ball run away fine.", "Left Down S"]];
   var NS = "http://www.w3.org/2000/svg", W = $("wheel"), secs = [];
   function el(n, at, par) { var e = document.createElementNS(NS, n), k; for (k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
   function pt(a, r) { a *= Math.PI / 180; return [(180 + r * Math.sin(a)).toFixed(1), (180 - r * Math.cos(a)).toFixed(1)]; }
@@ -22989,8 +22991,8 @@ TV_HTML = r"""<!DOCTYPE html>
   <b>Keyboard testing</b><br>
   B / Enter: bowl<br>
   S: swing. Hold the arrows to choose where:<br>
-  Down straight &middot; Right + Down covers &middot; Right cut &middot; Right + Up late cut<br>
-  Left + Down on drive &middot; Left pull/sweep &middot; Left + Up or Up leg glance<br>
+  Up straight &middot; Right + Up covers &middot; Right cut &middot; Right + Down late cut<br>
+  Left + Up on drive &middot; Left pull/sweep &middot; Left + Down or Down leg glance<br>
   Hold Shift: lofted shot &middot; Space: block<br>
   C: change camera (broadcast / first person / sky) &middot; drag mouse: look around<br>
   V: reset look &middot; K: commentary (voice + text / text only / off)<br>
@@ -23226,14 +23228,42 @@ var CK = (function() {
     if (d.line === "Leg" && angle > 55) err += 0.035;
     if (cls === "block") err -= 0.03;
     if (d.wide) err += 0.03;
-    var result = "miss";
-    if (Math.abs(d.sx) < 1.25 && Math.abs(dt) <= 0.23 * DIFF.tw) {
-      if (err <= 0.085 * DIFF.tw) result = "perfect";
-      else if (err <= 0.16 * DIFF.tw) result = "good";
-      else result = "edge";
+    /* how high the ball is when it gets to the bat, against the height this shot swings at: a yorker goes under a pull or a cut, a bouncer over a sweep */
+    var z = clamp(CONTACT_Z + dt * 3, 8.4, 9.4), tc = timeAtZ(d, z), y = deliveryPos(d, tc).y, name = cls === "block" ? "" : shotName(angle, cls), R, gap = 0, why = "";
+    if (name === "Sweep" && y > 0.85) name = "Pull";                                       // nobody sweeps a bouncer
+    R = REACH[name];
+    if (R) {
+      gap = y < R[0] ? y - R[0] : y > R[1] ? y - R[1] : 0;
+      if (name === "Sweep" && gap < 0 && BOWL_TYPES[d.type] && BOWL_TYPES[d.type].spin) gap = Math.min(0, gap + 0.15);      // sweeping a full spinner is a real shot
+      err += Math.abs(gap) * 0.5;
+      if (Math.abs(gap) > 0.12) why = "too " + (gap < 0 ? "full" : "high") + " to " + name.toLowerCase();
     }
+    /* off = how far from the middle of the bat the ball meets it: under 0.53 the middle, 1 = the edge of the blade, over 1.5 past it */
+    var off = err / (0.16 * DIFF.tw), result = "miss";
+    if (Math.abs(d.sx) < 1.25 && Math.abs(dt) <= 0.23 * DIFF.tw && off <= 1.5 && gap > -0.28) result = err <= 0.085 * DIFF.tw ? "perfect" : off <= 1 ? "good" : "edge";
     var timing = Math.abs(dt) < 0.06 ? "Perfect" : dt < 0 ? (dt < -0.23 ? "Too early" : "Early") : (dt > 0.23 ? "Too late" : "Late");
-    return {result:result, cls:cls, angle:angle, timing:timing, dt:dt, err:err / DIFF.tw};
+    return {result:result, cls:cls, angle:angle, timing:timing, dt:dt, err:err / DIFF.tw, off:off, part:batPart(d, R, gap, y, angle, dt), tc:tc, why:why, name:name || "Defensive block"};
+  }
+  /* shots with a flat bat, and the ball heights (metres) they can reach */
+  var REACH = {"Pull":[0.5, 1.5], "Cut":[0.45, 1.45], "Sweep":[0.35, 0.85]};
+  /* which side of the blade an off-centre ball meets. Flat bat: top or bottom. Straight bat: a ball that leaves him or a late drive finds the outside, one that comes in the inside. */
+  function batPart(d, R, gap, y, angle, dt) {
+    if (R) return (gap < 0 ? -1 : gap > 0 ? 1 : (y - (R[0] + R[1]) / 2) + dt * 4 + rand(-0.4, 0.4)) > 0 ? "top" : "bottom";
+    var m = clamp((d.turn || 0) * 0.5 + (d.ax || 0) * 0.15, -0.6, 0.6) + clamp(dt * 6, -0.5, 0.5) * (angle < -12 ? -1 : 1);
+    if (d.line === "Off" || d.line === "Outside off") m += 0.2; else if (d.line === "Leg") m -= 0.2;
+    return m + rand(-0.45, 0.45) > 0 ? "outside" : "inside";
+  }
+  /* an edge: the ball keeps most of its own way and only glances off the side of the bat it touched. Where the bat was going hardly matters.
+     back = degrees away from straight behind the batter. A thick edge (off just over 1) turns it more than a thin one. */
+  function edgeOff(d, j) {
+    var thick = clamp((1.5 - j.off) / 0.5, 0, 1), vb = d.out.vz, big = j.cls === "six", s, back, v, el;
+    if (j.part === "top") { s = j.angle < 0 ? -1 : 1; back = rand(8, 30) + thick * rand(10, 50); el = s < 0 ? rand(30, 68) : rand(14, 50); v = vb * 0.5 + rand(3, 9); }
+    else if (j.part === "bottom") { s = j.angle < 0 ? -1 : 1; back = rand(0, 40) + thick * rand(20, 70); el = rand(-35, -8); v = vb * rand(0.25, 0.45); }
+    else {
+      s = j.part === "outside" ? 1 : -1; back = rand(3, 14) + thick * rand(15, 65); v = vb * (0.88 - 0.35 * thick);
+      el = big ? rand(8, 50) : s > 0 ? rand(-6, 14) : rand(-14, 6); if (j.cls === "block") v *= 0.7;
+    }
+    return {a:s * (180 - back), el:el, v:v};
   }
 
   /* the ball after it leaves the bat. The path stops at the rope or where it comes to rest; what it does past the rope is in path.after. */
@@ -23376,7 +23406,8 @@ var CK = (function() {
     r = Math.random() * tot; cls = "one"; for (i = 0; i < W.length; i++) { r -= W[i][1]; if (r <= 0) { cls = W[i][0]; break; } }
     dir = d.line === "Off" || d.line === "Outside off" ? rand(-45, 92) : d.line === "Leg" ? rand(-112, 45) : rand(-105, 88);
     if (d.length === "Short" && dir > -18 && dir < 55 && Math.random() < 0.7) dir = Math.random() < 0.5 ? rand(-100, -25) : rand(60, 95);
-    r = dir + rand(-70, 70); if (cls !== "block" && r > -112 && r < 95 && Math.random() < 0.2 && gapAt(r, cls === "four" || cls === "six") > gapAt(dir, cls === "four" || cls === "six")) dir = r;      // he looks for a gap in your field
+    if (d.length === "Yorker") dir = clamp(dir, -62, 66) * 0.9;                            // too full to pull or cut
+    r = dir + rand(-70, 70); if (d.length !== "Yorker" && cls !== "block" && r > -112 && r < 95 && Math.random() < 0.2 && gapAt(r, cls === "four" || cls === "six") > gapAt(dir, cls === "four" || cls === "six")) dir = r;      // he looks for a gap in your field
     for (i = 0; i < 6; i++) dt += Math.random();
     return {peak:{block:12, one:17.5, two:22, three:27, four:rand(31, 37), six:rand(39, 48)}[cls], yaw:0, roll:0, dir:dir, dt:(dt - 3) * 1.414 * sig * (d.length === "Yorker" ? 1.2 : 1)};
   }
@@ -23408,13 +23439,11 @@ var CK = (function() {
   function strike(d, swing) {
     var j = judgeContact(d, swing);
     if (j.result === "miss") return j;
-    var contact = deliveryPos(d, d.tContact);
+    var contact = deliveryPos(d, j.tc);
     var angle = j.angle, v, el;
     if (j.result === "edge") {
-      /* a mistimed hit still goes roughly where the bat was pointing, just weaker and more in the air */
-      v = rand(11, 22); el = rand(-3, 20);
-      angle += rand(-14, 14);
-      j.shot = (j.cls === "block" ? "Defensive block" : shotName(angle, j.cls)) + " (edge)";
+      var g = edgeOff(d, j); v = g.v; el = g.el; angle = g.a;
+      j.shot = j.name + " (" + j.part + " edge)";
     } else {
       var pw = POWER[j.cls];
       v = pw.v[0] + (pw.v[1] - pw.v[0]) * clamp((swing.peak - pw.pk[0]) / (pw.pk[1] - pw.pk[0]), 0, 1); el = rand(pw.el[0], pw.el[1]);
@@ -23425,14 +23454,20 @@ var CK = (function() {
       }
       if (j.cls === "six") { var off = clamp((j.err - 0.035) / 0.1, 0, 1); v *= 1 - 0.31 * off; el += rand(2, 18) * off; }      // the worse the timing, the shorter and higher it goes: a catch in the deep
       angle += rand(-2, 2);
-      j.shot = j.cls === "block" ? "Defensive block" : shotName(angle, j.cls) + (j.cls === "six" ? " (lofted)" : "");
+      j.shot = j.name + (j.cls === "six" ? " (lofted)" : "");
+      var far = clamp((j.off - 0.53) / 0.47, 0, 1);                                                     // out of the middle it goes where the bat goes, nearer the edge it drifts to that side
+      if (j.cls !== "block") { if (j.part === "outside") angle += 12 * far; else if (j.part === "inside") angle -= 12 * far; else if (j.cls !== "six") el += (j.part === "top" ? 7 : -5) * far; }
     }
     var a = angle * Math.PI / 180, e = el * Math.PI / 180;
     var vel = {x:Math.sin(a) * Math.cos(e) * v, y:Math.sin(e) * v, z:-Math.cos(a) * Math.cos(e) * v};
     var sp = j.result === "edge" ? rand(-60, 60) : POWER[j.cls].spin, side = j.result === "edge" ? rand(-120, 120) : clamp(angle, -90, 90) * 0.5;      // square shots curl a little
     j.spin = {x:Math.cos(a) * sp, y:side, z:Math.sin(a) * sp};
     j.path = simulateFlight(contact, vel, j.spin);
-    j.outcome = resolveFlight(j.path, {cls:j.cls});
+    if (j.result === "edge") for (var n = 1; n < j.path.length && j.path[n].z > j.path[n - 1].z; n++) if (j.path[n].z >= STUMP_Z) {      // off the edge and onto his own stumps?
+      if (Math.abs(j.path[n].x) <= STUMP_HALF + BALL_R && j.path[n].y <= STUMP_H + BALL_R) j.dragOn = {x:j.path[n].x, y:j.path[n].y, i:n};
+      break;
+    }
+    j.outcome = resolveFlight(j.path, {cls:j.result === "edge" && (j.cls === "two" || j.cls === "three") ? "one" : j.cls});      // an edge is not worth what he swung for
     return j;
   }
 
@@ -23531,7 +23566,7 @@ loadThreeWithFallback(0, function(THREE) {
     var glx = renderer.getContext(), dbg = glx.getExtension("WEBGL_debug_renderer_info");
     if (dbg && /swiftshader|llvmpipe|software|basic render/i.test(String(glx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)))) LOW = true;
   } catch (e) {}
-  renderer.setPixelRatio(LOW ? 0.9 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW ? 1 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
@@ -24872,7 +24907,7 @@ loadThreeWithFallback(0, function(THREE) {
      sel.bat / sel.bowl are always the sides batting and bowling right now. mt remembers who you are.
      sup is the super over after a tie. warm is the short practice before a new player's first match. */
   var mt = {on:false, vs:false, n:1, you:0, opp:1, par:8, inn1:null}, sup = null, warm = null, toss = {st:"call"}, brk = "", plan = {k:0, sp:1, last:1, x:-0.03, z:4, tx:0.1, key:"", side:-1, field:0, hist:[]}, NEUTRAL = {pace:1, swing:1.1, field:1, tw:1, catchAdd:0};
-  var LINES = ["Outside off", "Off", "Middle", "Leg"], LENS = ["Yorker", "Good length", "Short"], AI_SIG = [0.082, 0.07, 0.06, 0.052], phones = [false, false, false];
+  var LINES = ["Outside off", "Off", "Middle", "Leg"], LENS = ["Yorker", "Good length", "Short"], AI_SIG = [0.078, 0.0665, 0.057, 0.0495], phones = [false, false, false];
   function fullOn() { return (sel.full || sel.vs) && FORMATS[sel.fmt].k !== "test"; }
   function aiBat() { return mt.on && !mt.vs && sel.bat !== mt.you; }                       // the computer is batting, you bowl
   function bowlTurn() { return mt.on && (mt.vs || sel.bowl === mt.you); }                  // a person bowls this ball
@@ -25232,9 +25267,7 @@ loadThreeWithFallback(0, function(THREE) {
   function batPoseFor(name) {
     var key = "Edge";
     if (name) {
-      if (name.indexOf("Edge") === -1 && name.indexOf("edge") === -1) {
-        for (var k in BAT_POSES) if (name.indexOf(k) !== -1) key = k;
-      }
+      for (var k in BAT_POSES) if (name.indexOf(k) !== -1) key = k;
     }
     var pose = BAT_POSES[key], f = pose.f.slice();
     if (name && name.indexOf("lofted") !== -1) { f[1] += 0.7; f[2] -= 0.25; }   // lofted shots finish higher
@@ -26990,7 +27023,7 @@ loadThreeWithFallback(0, function(THREE) {
     dressAll();
   }
   function forceIdle() {
-    S.phase = "idle"; S.flight = null; S.pending = null; S.judge = null; S.swung = false; S.pad = 0; S.rel = null; S.run = S.push = S.canRun = false; shotMotion = null; mapShot = null; aimMark.visible = false; co = null; $("coP").className = "";
+    S.phase = "idle"; S.flight = null; S.hit = null; S.pending = null; S.judge = null; S.swung = false; S.pad = 0; S.rel = null; S.run = S.push = S.canRun = false; shotMotion = null; mapShot = null; aimMark.visible = false; co = null; $("coP").className = "";
     hideBanner(); placeBall({x:0, y:-5, z:0}, true); $("moveTag").className = "panel";
     resetCine();
   }
@@ -27088,7 +27121,7 @@ loadThreeWithFallback(0, function(THREE) {
     S.runup = mineB ? (cb.t === "fast" ? 4 : cb.t === "medium" ? 3.6 : 3.2) : cb.t === "fast" ? 1.7 : cb.t === "medium" ? 1.4 : 1.0;      // yours is long: swing and speed are chosen in it
     S.runStart = runMark(cb.t);
     mfx.stepN = 0; vc.fired = false; vc.ball++; if (!mineB) vc.delivery(S.d);
-    S.phase = "runup"; S.t = 0; S.pending = null; S.swung = false; S.judge = null; S.flight = null; S.ft = 0;
+    S.phase = "runup"; S.t = 0; S.hit = null; S.pending = null; S.swung = false; S.judge = null; S.flight = null; S.ft = 0;
     shotMotion = null; mapShot = null;
     celeb = null; umpire.armR.rotation.set(0, 0, 0);
     applyPP(); resetStumps(); resetField(); dressAll(); drawScreen(); hideBanner(); renderBoard(); sendState();
@@ -27116,10 +27149,10 @@ loadThreeWithFallback(0, function(THREE) {
     S.pending = {id:id, dt:dt, expires:now() + 0.5};
   }
 
-  function startShot(name, peak) {
+  function startShot(name, peak, lead) {
     S.shot = {name:name, peak:peak};
     var power = CK.clamp((peak - 12) / 32, 0, 1);               // 0 = defensive tap, 1 = full power
-    shotMotion = {name:name, t:0, profile:shotProfile(name), power:power, pose:batPoseFor(name)};
+    shotMotion = {name:name, t:lead === undefined ? 0 : CK.clamp(0.1 - lead, 0, 0.07), lead:Math.max(0.1, lead || 0), profile:shotProfile(name), power:power, pose:batPoseFor(name)};      // lead = seconds until the bat meets the ball
     $("shotName").textContent = String(name).toUpperCase();
     $("shotTag").className = "panel show";
   }
@@ -27145,19 +27178,25 @@ loadThreeWithFallback(0, function(THREE) {
     var j = CK.strike(S.d, swing);
     S.judge = j;
     $("timing").textContent = j.timing + " (" + (j.dt >= 0 ? "+" : "") + Math.round(j.dt * 1000) + " ms)";
-    if (j.result === "miss") { S.pad = padHit(S.d); startShot(j.cls === "block" ? "Defensive block" : CK.shotName(j.angle, j.cls), swing.peak); return; }
+    if (j.result === "miss") { S.pad = padHit(S.d); startShot(j.name, swing.peak); return; }
+    S.hitAt = S.release + j.tc / CK.TIME_SCALE; S.hit = j; S.hitPeak = swing.peak;
+    startShot(j.shot.replace(/ \(\w+ edge\)/, ""), swing.peak, S.hitAt - now());
+    if (now() >= S.hitAt - 0.008) batOnBall();
+  }
+  /* the ball is at the bat now: from here it goes where the contact sends it */
+  function batOnBall() {
+    var j = S.hit, name = j.part.charAt(0).toUpperCase() + j.part.slice(1) + " edge"; S.hit = null;
     if (j.dragOn) {
       if (!mfx.dragOn()) noise(0.07, 2400, 0.8);
-      blastStumps(-0.05, 18); placeBall({x:-0.05, y:0.35, z:CK.STUMP_Z}, false); offStumps(ball.position, 0.2);
-      finish({wicket:true, big:"BOWLED!", sub:"Inside edge onto the stumps", last:"Bowled (inside edge)", kind:"bowled"});
+      blastStumps(j.dragOn.x, 14); placeBall({x:j.dragOn.x, y:j.dragOn.y, z:CK.STUMP_Z}, false); offStumps(ball.position, 0.2);
+      finish({wicket:true, big:"BOWLED!", sub:name + " onto the stumps", last:"Bowled (" + name.toLowerCase() + ")", kind:"bowled"});
       return;
     }
     if (inNets()) netShot(j);
     S.flight = j; S.phase = "hit"; S.ft = 0; if (co && coOn()) { coStart(); sendState(); } mfx.bi = 0; mfx.lastBnc = -99; mfx.predict(j);
-    startShot(j.shot, swing.peak);
+    S.shot = {name:j.shot, peak:S.hitPeak}; $("shotName").textContent = j.shot.toUpperCase();
     noteHit(j);
     mapShot = {path:j.full || j.path, upto:0, color:"#ffd54a"};
-    swingAnim.shot = j.shot;
     placeBall(j.path[0], true);
     var hard = j.result === "edge" ? 0.4 : j.cls === "block" ? 0.35 : 1;
     if (!mfx.hit(j)) noise(0.09, j.result === "edge" ? 3500 : 1300, hard);
@@ -27229,17 +27268,18 @@ loadThreeWithFallback(0, function(THREE) {
 
   function timingTip() {
     var j = S.judge; if (!j) return S.swung ? "" : "  \u00B7  swing as the ball reaches you";
+    if (j.why) return "  \u00B7  " + j.why;
     return Math.abs(j.dt) < 0.06 ? "  \u00B7  perfect timing" : j.dt < 0 ? "  \u00B7  too early, wait a little" : "  \u00B7  too late, swing sooner";
   }
   /* ---------- replay of a wicket or a six, slowly, from the side ---------- */
   function replayOf(r) {
-    var j = S.flight, d = S.d, end = S.pad || (r.kind === "stumped" ? CK.timeAtZ(d, CK.FIELDERS[0].z - 0.5) : d.tStumps), q = {kind:"replay", skippable:true, t:0, d:d, j:j, shot:S.shot && S.swung ? S.shot : null, wk:r.wicket ? r.kind : "", t0:d.tContact - 0.32, end:end, from:null};
+    var j = S.flight, d = S.d, end = S.pad || (r.kind === "stumped" ? CK.timeAtZ(d, CK.FIELDERS[0].z - 0.5) : d.tStumps), q = {kind:"replay", skippable:true, t:0, d:d, j:j, shot:S.shot && S.swung ? S.shot : null, wk:r.wicket ? r.kind : "", t0:(j ? j.tc : d.tContact) - 0.32, end:end, from:null};
     q.rate = j && r.wicket ? 0.85 : 0.5; q.dur = j ? 1.6 + Math.min(4.4, j.outcome.i / 120 / q.rate) : (end - q.t0) / 0.32 + 1.6;
     return q;
   }
   function replaying() { return S.phase === "cine" && cine && cine.kind === "replay" ? cine : null; }
   function stepReplay(q, step) {
-    q.t += step; var d = q.d, j = q.j, sim = q.t0 + q.t * 0.32, tc = d.tContact, i, o, f, h, k, p;
+    q.t += step; var d = q.d, j = q.j, sim = q.t0 + q.t * 0.32, tc = j ? j.tc : d.tContact, i, o, f, h, k, p;
     if (q.shot && !q.swung && sim > tc - 0.05) { q.swung = true; shotMotion = {name:q.shot.name, t:0, profile:shotProfile(q.shot.name), power:CK.clamp((q.shot.peak - 12) / 32, 0, 1), pose:batPoseFor(q.shot.name)}; }
     if (j && sim >= tc) {
       if (!q.hit) { q.hit = true; mfx.hit(j); }
@@ -27407,7 +27447,7 @@ loadThreeWithFallback(0, function(THREE) {
     } else if (co && coOn() && coBye()) { /* running a bye */
     } else {
       loose = {k:"past", t:Math.max(d.tStumps, (now() - S.release) * CK.TIME_SCALE), end:CK.timeAtZ(d, CK.FIELDERS[0].z - 0.3)};
-      var sub = j ? "Swing and a miss (" + j.timing.toLowerCase() + ")" : "Left alone";
+      var sub = j ? "Swing and a miss (" + (j.why || j.timing.toLowerCase()) + ")" : "Left alone";
       finish({runs:0, big:j ? "MISSED!" : "DOT BALL", sub:sub, last:j ? "Miss" : "Leave", kind:"miss"});
     }
   }
@@ -27516,7 +27556,7 @@ loadThreeWithFallback(0, function(THREE) {
       want.twist = -0.28 * ready; want.crouch += 0.05 * ready + Math.sin(S.t * 2.2) * 0.006; want.z = 0.05 * ready; want.x = 0.05 * ready; want.lift = ready;
     }
     if (shotMotion) {
-      shotMotion.t += dt;
+      shotMotion.t += shotMotion.lead > 0.1 && shotMotion.t < 0.1 ? dt * 0.1 / shotMotion.lead : dt;
       var t = shotMotion.t, p = shotMotion.profile, pw = shotMotion.power;
       var into = smooth01(t / 0.16);                            // step into the shot
       var out = 1 - smooth01((t - 0.8) / 0.45);                 // then recover
@@ -27528,7 +27568,7 @@ loadThreeWithFallback(0, function(THREE) {
       want.rise = p.up * (0.08 + 0.5 * pw) * swingK;           // arms higher with power
       want.reach = p.reach * (0.5 + pw) * swingK; want.sweep = p.sweep * (0.5 + pw) * swingK;
       if (rigOn) {
-        var low2 = /Sweep/.test(shotMotion.name), stiff = /block|edge/i.test(shotMotion.name), fo = Math.max(0, p.front);
+        var low2 = /Sweep/.test(shotMotion.name), stiff = /block/i.test(shotMotion.name), fo = Math.max(0, p.front);
         want.crouch = 0.08 + into * out * (low2 ? 0.34 : 0.05 + 0.09 * fo) - swingK * 0.04;
         want.bend = 0.36 + (low2 ? 0.2 : 0) * k - (stiff ? -0.06 : (p.z < 0 ? 0.2 : 0.14) + 0.14 * pw) * swingK;      // chest comes up through the follow-through
         want.twist = -0.28 * (1 - smooth01(t / 0.14)) * out + (stiff ? 0 : -0.35 * p.turn * (0.5 + 0.7 * pw) * swingK);
@@ -27861,7 +27901,7 @@ loadThreeWithFallback(0, function(THREE) {
   }
 
   /* auto quality: if the screen can't hold about 36 fps, lower the render resolution (then the shadow size) a step at a time */
-  var aq = {lvl:0, acc:0, n:0, start:0}, AQ_PR = LOW ? [0.9, 0.9, 0.85, 0.78] : [2, 1.5, 1.25, 1, 0.85];      // low mode gives up grass first, then shadows, and sharpness last: much below 0.8 everything looks blocky
+  var aq = {lvl:0, acc:0, n:0, start:0}, AQ_PR = LOW ? [1, 1, 1, 0.9, 0.8] : [2, 1.5, 1.25, 1, 0.85];      // low mode draws every pixel of the screen (less is stretched, which looks blurred and blocky). It gives up grass first, then shadows, and sharpness last
   function applyQ() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, AQ_PR[aq.lvl]));
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -27879,7 +27919,8 @@ loadThreeWithFallback(0, function(THREE) {
       var avg = aq.acc / aq.n; aq.acc = 0; aq.n = 0;
       if (avg > 0.0205) {                                        // under about 49 frames a second
         if (!aq.first) { aq.first = avg; aq.from = aq.lvl; }
-        if (aq.lvl < AQ_PR.length - 1) { aq.lvl++; applyQ(); aq.start = now(); }
+        if (aq.lvl < (LOW && avg < 0.045 ? 2 : AQ_PR.length - 1)) { aq.lvl++;      // low mode: a blurred picture only when it is really slow (under 22)
+          applyQ(); aq.start = now(); }
         else { aq.stop = true; if (avg > aq.first * 0.93) { aq.lvl = aq.from; applyQ(); } }      // nothing helped (a 30 Hz screen, a slow processor): keep the better picture
       }
     }
@@ -27894,16 +27935,20 @@ loadThreeWithFallback(0, function(THREE) {
     var s = renderer.getDrawingBufferSize(new THREE.Vector2()), rev = parseInt(THREE.REVISION, 10);
     try {
       if (!fx) {
-        fx = {cam:new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc:new THREE.Scene(), at:new THREE.Vector2(0, 0), U:{t:{value:null}, px:{value:new THREE.Vector2()}}};
+        fx = {cam:new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc:new THREE.Scene(), at:new THREE.Vector2(0, 0), U:{t:{value:null}, sh:{value:0.6}, px:{value:new THREE.Vector2()}}};
         fx.sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms:fx.U, depthTest:false, depthWrite:false, toneMapped:false,
           vertexShader:"varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-          fragmentShader:"uniform sampler2D t; uniform vec2 px; varying vec2 v; const vec3 L = vec3(0.299, 0.587, 0.114);\n" +
-            "void main() { vec3 m = texture2D(t, v).rgb; float a = dot(texture2D(t, v + vec2(-px.x, px.y)).rgb, L), b = dot(texture2D(t, v + px).rgb, L), c = dot(texture2D(t, v - px).rgb, L), d = dot(texture2D(t, v + vec2(px.x, -px.y)).rgb, L), e = dot(m, L);\n" +
-            "float lo = min(e, min(min(a, b), min(c, d))), hi = max(e, max(max(a, b), max(c, d)));\n" +
-            "if (hi - lo < max(0.05, hi * 0.15)) { gl_FragColor = vec4(m, 1.0); return; }\n" +
-            "vec2 g = vec2(-((a + b) - (c + d)), (a + c) - (b + d)); float q = max((a + b + c + d) * 0.03, 0.008); g = clamp(g / (min(abs(g.x), abs(g.y)) + q), -6.0, 6.0) * px;\n" +
-            "vec3 A = 0.5 * (texture2D(t, v - g * 0.1667).rgb + texture2D(t, v + g * 0.1667).rgb), B = A * 0.5 + 0.25 * (texture2D(t, v - g * 0.5).rgb + texture2D(t, v + g * 0.5).rgb); float k = dot(B, L);\n" +
-            "gl_FragColor = vec4(k < lo || k > hi ? A : B, 1.0); }"})));
+          fragmentShader:"uniform sampler2D t; uniform float sh; uniform vec2 px; varying vec2 v; float Y(vec2 p) { return dot(texture2D(t, p).rgb, vec3(0.299, 0.587, 0.114)); }\n" +
+            "void main() { vec3 m = texture2D(t, v).rgb; float e = dot(m, vec3(0.299, 0.587, 0.114)), n = Y(v + vec2(0.0, px.y)), s = Y(v - vec2(0.0, px.y)), r = Y(v + vec2(px.x, 0.0)), l = Y(v - vec2(px.x, 0.0));\n" +
+            "float lo = min(e, min(min(n, s), min(r, l))), hi = max(e, max(max(n, s), max(r, l))), c = hi - lo;\n" +
+            "if (c < max(0.04, hi * 0.125)) { gl_FragColor = vec4(m + clamp((e - (n + s + r + l) * 0.25) * sh, -0.05, 0.05), 1.0); return; }\n" +
+            "float a = Y(v + vec2(-px.x, px.y)), b = Y(v + px), d = Y(v - px), f = Y(v + vec2(px.x, -px.y));\n" +
+            "bool H = abs(a + d - 2.0 * l) + 2.0 * abs(n + s - 2.0 * e) + abs(b + f - 2.0 * r) >= abs(a + b - 2.0 * n) + 2.0 * abs(l + r - 2.0 * e) + abs(d + f - 2.0 * s);\n" +
+            "float p = H ? s : l, q = H ? n : r, st = H ? px.y : px.x, g = 0.25 * max(abs(p - e), abs(q - e)), mid; if (abs(p - e) >= abs(q - e)) { st = -st; mid = 0.5 * (p + e); } else mid = 0.5 * (q + e);\n" +
+            "vec2 up = H ? vec2(0.0, st) : vec2(st, 0.0), al = H ? vec2(px.x, 0.0) : vec2(0.0, px.y), o = v + up * 0.5; float i1 = 1.0, i2 = 1.0, e1 = 0.0, e2 = 0.0; bool k1 = false, k2 = false;\n" +
+            "for (int i = 0; i < 7; i++) { if (!k1) { e1 = Y(o - al * i1) - mid; k1 = abs(e1) >= g; } if (!k2) { e2 = Y(o + al * i2) - mid; k2 = abs(e2) >= g; } if (k1 && k2) break; float w = i < 3 ? 1.0 : i < 5 ? 2.0 : 4.0; if (!k1) i1 += w; if (!k2) i2 += w; }\n" +
+            "float w = i1 < i2 ? e1 : e2, of = (e < mid) != (w < 0.0) ? 0.5 - min(i1, i2) / (i1 + i2) : 0.0, u = clamp(abs((2.0 * (n + s + r + l) + a + b + d + f) / 12.0 - e) / c, 0.0, 1.0); of = max(of, u * 0.55);\n" +
+            "gl_FragColor = vec4(texture2D(t, v + up * of).rgb, 1.0); }"})));
         fx.sc.children[0].frustumCulled = false;
       }
       if (fx.w !== s.x || fx.h !== s.y) {
@@ -27945,10 +27990,11 @@ loadThreeWithFallback(0, function(THREE) {
         bounced = true; if (!mfx.play("bnc", 0.6, 0.95 + Math.random() * 0.1, 0, [0, 1, 3, 4][Math.floor(Math.random() * 4)])) noise(0.05, 300, 0.35);
         bounceMark.position.set(CK.deliveryPos(S.d, S.d.t1).x, 0.025, S.d.bounceZ); bounceMark.material.opacity = 0.9; puff(bounceMark.position.x, S.d.bounceZ, 7, 0xd8bf8a, 1);
       }
-      if (S.ai && !S.swung && sim >= S.d.tContact - 0.01) { p = S.ai; S.ai = null; playShot(p); }
+      if (S.ai && !S.swung && sim >= S.d.tContact - 0.08) { p = S.ai; S.ai = null; playShot(p); }
       var grace = aiBat() ? 0 : Math.min(0.25, tvLatency + 0.09);
+      if (S.hit && S.phase === "flight" && time >= S.hitAt - 0.008) batOnBall();
       var deadline = S.release + S.d.tStumps / CK.TIME_SCALE + (S.swung ? 0.06 : grace);
-      if (S.phase === "flight" && time >= deadline && !S.pending) passedBat();
+      if (S.phase === "flight" && time >= deadline && !S.pending && !S.hit) passedBat();
     } else if (S.phase === "hit") {
       var j = S.flight, o = j.outcome;
       S.ft += step * 1.05;
@@ -28278,9 +28324,9 @@ loadThreeWithFallback(0, function(THREE) {
   };
 
   var keyId = 0;
-  /* batting: S swings, the arrows held at that moment choose where. Down = straight, right = off side, left = leg side (as seen on the screen), up = behind the batter. Shift held = lofted.
+  /* batting: S swings, the arrows held at that moment choose where. Up = straight, right = off side, left = leg side (as seen on the screen), down = behind the batter. Shift held = lofted.
      Key = left/right (-1, 0, 1) and down/up (-1, 0, 1). Nothing held = straight. */
-  var KEY_DIR = {"0,0":0, "0,-1":0, "1,-1":55, "1,0":95, "1,1":125, "-1,-1":-28, "-1,0":-85, "-1,1":-120, "0,1":-140}, keyAim = {d:0, at:-9};
+  var KEY_DIR = {"0,0":0, "0,1":0, "1,1":55, "1,0":95, "1,-1":125, "-1,1":-28, "-1,0":-85, "-1,-1":-120, "0,-1":-140}, keyAim = {d:0, at:-9};
   function arrowsBowl() { return bowlTurn() && !(mt.vs && phones[bowlPl()]); }      // the bowler has a phone: the arrows are for the batter
   function heldDir() { return KEY_DIR[(held.ArrowRight ? 1 : 0) - (held.ArrowLeft ? 1 : 0) + "," + ((held.ArrowUp ? 1 : 0) - (held.ArrowDown ? 1 : 0))]; }
   function anyArrow() { return !!(held.ArrowLeft || held.ArrowRight || held.ArrowUp || held.ArrowDown); }
